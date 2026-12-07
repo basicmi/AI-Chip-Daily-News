@@ -20,6 +20,7 @@
         <a class="active" href="./">每日简报</a>
         <a href="#archive">历史档案</a>
         <a href="#productExplorerSection">产品数据库</a>
+        <a href="#technologyExplorerSection">技术生态</a>
         <a href="https://github.com/basicmi/AI-Chip-Daily-News" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
@@ -137,6 +138,28 @@
           <div id="productCompareTable" class="product-compare-table" hidden></div>
           <div id="productGrid" class="product-grid"><p class="trend-loading">正在载入产品目录…</p></div>
           <p id="productCatalogFootnote" class="product-catalog-footnote"></p>
+        </section>
+
+        <section id="technologyExplorerSection" class="technology-explorer" aria-labelledby="technologyExplorerTitle">
+          <div class="brief-section-heading">
+            <div><span class="section-kicker">ARCHITECTURE · SOFTWARE · MODELS · BENCHMARKS</span><h3 id="technologyExplorerTitle">技术能力与软件生态</h3></div>
+            <span id="technologyExplorerSummary" class="brief-reading-time">正在载入技术档案…</span>
+          </div>
+          <p class="technology-explorer-note">将芯片架构、软件栈、模型适配和独立性能证据分开记录。厂商声明、项目 release、社区插件与第三方验证具有不同证据等级；缺失信息不作推断。</p>
+          <div class="technology-tabs" role="group" aria-label="技术档案分类">
+            <button type="button" class="technology-tab active" data-tech-view="architecture" aria-pressed="true">架构与系统</button>
+            <button type="button" class="technology-tab" data-tech-view="software" aria-pressed="false">软件栈</button>
+            <button type="button" class="technology-tab" data-tech-view="models" aria-pressed="false">模型适配</button>
+            <button type="button" class="technology-tab" data-tech-view="benchmarks" aria-pressed="false">Benchmark</button>
+          </div>
+          <div class="technology-explorer-controls">
+            <label class="sr-only" for="technologySearch">搜索技术档案</label>
+            <input id="technologySearch" type="search" placeholder="搜索架构、组件、模型或 benchmark…" autocomplete="off">
+            <label class="sr-only" for="technologyVendorFilter">按厂商筛选技术档案</label>
+            <select id="technologyVendorFilter"><option value="all">全部厂商</option></select>
+          </div>
+          <div id="technologyExplorerContent" class="technology-explorer-content"><p class="trend-loading">正在载入技术能力档案…</p></div>
+          <p id="technologyExplorerFootnote" class="technology-explorer-footnote"></p>
         </section>
 
         <div class="section-toolbar">
