@@ -531,6 +531,241 @@
         }
       ],
       "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "nvidia-h200-gpu",
+      "vendor": "NVIDIA",
+      "name": "NVIDIA H200 Tensor Core GPU",
+      "family": "Hopper",
+      "productType": "GPU",
+      "productForm": "SXM / PCIe accelerator variants",
+      "generation": "Hopper",
+      "architecture": "NVIDIA Hopper",
+      "processNode": null,
+      "status": "shipping",
+      "statusNote": "NVIDIA 官方产品页披露 H200 的 HBM3e 容量、带宽和互联规格；不同 SXM / NVL / PCIe 形态的功耗与互联需分别核实。",
+      "memory": {
+        "capacity": 141,
+        "unit": "GB",
+        "type": "HBM3e",
+        "bandwidth": 4.8,
+        "bandwidthUnit": "TB/s"
+      },
+      "interconnect": {
+        "scaleUp": "第四代 NVLink",
+        "bandwidth": 900,
+        "bandwidthUnit": "GB/s per GPU"
+      },
+      "software": [
+        "CUDA",
+        "TensorRT-LLM",
+        "NCCL",
+        "vLLM"
+      ],
+      "useCases": [
+        "大模型训练",
+        "推理",
+        "HPC"
+      ],
+      "specs": [
+        {
+          "key": "memory_capacity",
+          "label": "显存容量",
+          "value": 141,
+          "unit": "GB HBM3e",
+          "precision": null,
+          "scope": "单 GPU",
+          "claimType": "vendor_spec",
+          "sourceId": "nvidia-h200"
+        },
+        {
+          "key": "memory_bandwidth",
+          "label": "显存带宽",
+          "value": 4.8,
+          "unit": "TB/s",
+          "precision": null,
+          "scope": "单 GPU",
+          "claimType": "vendor_spec",
+          "sourceId": "nvidia-h200"
+        },
+        {
+          "key": "scaleup_bandwidth",
+          "label": "NVLink 带宽",
+          "value": 900,
+          "unit": "GB/s per GPU",
+          "precision": null,
+          "scope": "H200 SXM",
+          "claimType": "vendor_spec",
+          "sourceId": "nvidia-h200"
+        }
+      ],
+      "sources": [
+        {
+          "id": "nvidia-h200",
+          "label": "NVIDIA H200 官方产品页",
+          "url": "https://www.nvidia.com/en-us/data-center/h200/",
+          "publishedAt": null,
+          "sourceType": "vendor_product"
+        }
+      ],
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "nvidia-gb300-gpu",
+      "vendor": "NVIDIA",
+      "name": "NVIDIA Blackwell Ultra GPU (GB300)",
+      "family": "Blackwell Ultra",
+      "productType": "GPU",
+      "productForm": "GB300 NVL72 / HGX B300 平台 GPU",
+      "generation": "Blackwell Ultra",
+      "architecture": "NVIDIA Blackwell Ultra",
+      "processNode": null,
+      "status": "shipping",
+      "statusNote": "产品规格取自 NVIDIA Blackwell Ultra 官方数据表。GB300 NVL72 是整机平台名称；Benchmark 报告中可能只测试 4-GPU SUT，不能把平台名称当作实际测试 GPU 数量。",
+      "memory": {
+        "capacity": 279,
+        "unit": "GB",
+        "type": "HBM3E",
+        "bandwidth": 8,
+        "bandwidthUnit": "TB/s"
+      },
+      "interconnect": {
+        "scaleUp": "第五代 NVLink",
+        "bandwidth": 1800,
+        "bandwidthUnit": "GB/s per GPU"
+      },
+      "software": [
+        "CUDA",
+        "TensorRT-LLM",
+        "NCCL",
+        "vLLM",
+        "Dynamo"
+      ],
+      "useCases": [
+        "大模型训练",
+        "推理",
+        "Agentic AI"
+      ],
+      "specs": [
+        {
+          "key": "memory_capacity",
+          "label": "显存容量",
+          "value": 279,
+          "unit": "GB HBM3E",
+          "precision": null,
+          "scope": "单 GPU",
+          "claimType": "vendor_spec",
+          "sourceId": "nvidia-gb300"
+        },
+        {
+          "key": "memory_bandwidth",
+          "label": "显存带宽",
+          "value": 8,
+          "unit": "TB/s",
+          "precision": null,
+          "scope": "单 GPU",
+          "claimType": "vendor_spec",
+          "sourceId": "nvidia-gb300"
+        },
+        {
+          "key": "scaleup_bandwidth",
+          "label": "NVLink 带宽",
+          "value": 1800,
+          "unit": "GB/s per GPU",
+          "precision": null,
+          "scope": "单 GPU",
+          "claimType": "vendor_spec",
+          "sourceId": "nvidia-gb300"
+        }
+      ],
+      "sources": [
+        {
+          "id": "nvidia-gb300",
+          "label": "NVIDIA Blackwell Ultra 官方数据表",
+          "url": "https://resources.nvidia.com/en-us-gpu-resources/blackwell-ultra-datasheet",
+          "publishedAt": null,
+          "sourceType": "vendor_specification"
+        }
+      ],
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "amd-instinct-mi300x",
+      "vendor": "AMD",
+      "name": "AMD Instinct MI300X",
+      "family": "Instinct MI300 Series",
+      "productType": "GPU",
+      "productForm": "OAM accelerator module",
+      "generation": "CDNA 3",
+      "architecture": "AMD CDNA 3",
+      "processNode": "TSMC 5nm + 6nm chiplet",
+      "status": "shipping",
+      "statusNote": "用于 MLPerf Endpoints v1.0 的公开 8-GPU MI300X 系统结果；产品规格取自 AMD 官方产品页。",
+      "memory": {
+        "capacity": 192,
+        "unit": "GB",
+        "type": "HBM3",
+        "bandwidth": 5.3,
+        "bandwidthUnit": "TB/s"
+      },
+      "interconnect": {
+        "scaleUp": "4th Gen AMD Infinity Architecture",
+        "bandwidth": 128,
+        "bandwidthUnit": "GB/s per Infinity Fabric link"
+      },
+      "software": [
+        "ROCm",
+        "AITER",
+        "RCCL",
+        "vLLM"
+      ],
+      "useCases": [
+        "大模型训练",
+        "推理",
+        "HPC"
+      ],
+      "specs": [
+        {
+          "key": "memory_capacity",
+          "label": "显存容量",
+          "value": 192,
+          "unit": "GB HBM3",
+          "precision": null,
+          "scope": "单 GPU OAM",
+          "claimType": "vendor_spec",
+          "sourceId": "amd-mi300x"
+        },
+        {
+          "key": "memory_bandwidth",
+          "label": "显存带宽",
+          "value": 5.3,
+          "unit": "TB/s",
+          "precision": null,
+          "scope": "单 GPU OAM",
+          "claimType": "vendor_spec",
+          "sourceId": "amd-mi300x"
+        },
+        {
+          "key": "scaleup_link_bandwidth",
+          "label": "Infinity Fabric 链路带宽",
+          "value": 128,
+          "unit": "GB/s",
+          "precision": null,
+          "scope": "单链路",
+          "claimType": "vendor_spec",
+          "sourceId": "amd-mi300x"
+        }
+      ],
+      "sources": [
+        {
+          "id": "amd-mi300x",
+          "label": "AMD Instinct MI300X 官方产品页",
+          "url": "https://www.amd.com/en/products/accelerators/instinct/mi300/mi300x.html",
+          "publishedAt": null,
+          "sourceType": "vendor_product"
+        }
+      ],
+      "updatedAt": "2026-12-07"
     }
   ]
 }

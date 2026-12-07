@@ -1,0 +1,674 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-07",
+  "methodology": "架构档案记录公开可核实的产品事实，不以缺失字段推断能力。软件状态区分正式发布、正式可用、开发预览和社区维护；版本必须与硬件、驱动、框架及容器组合一起理解。模型支持记录按明确的硬件范围和来源分类，不将框架后端可运行等同于所有模型均已验证。",
+  "architectureProfiles": [
+    {
+      "productId": "nvidia-rubin-gpu",
+      "vendor": "NVIDIA",
+      "architecture": "Rubin",
+      "compute": {
+        "engine": "GPU",
+        "precision": [
+          "NVFP4"
+        ],
+        "notes": "产品规格页列出 NVFP4 推理峰值；此处不将峰值推导为持续应用性能。"
+      },
+      "memory": {
+        "type": "HBM4",
+        "capacity": 288,
+        "capacityUnit": "GB",
+        "bandwidth": 22,
+        "bandwidthUnit": "TB/s"
+      },
+      "interconnect": {
+        "scaleUp": "第六代 NVLink",
+        "perAccelerator": 3000,
+        "unit": "GB/s",
+        "notes": "单 GPU NVLink 带宽口径；系统级拓扑和实际有效带宽取决于 NVLink Switch 配置。",
+        "bandwidthScope": "per GPU aggregate NVLink bandwidth"
+      },
+      "system": {
+        "scaleOut": "NVIDIA Quantum / Spectrum-X 网络与整机方案需按具体平台核实",
+        "notes": "本档案只将 NVLink 作为芯片级 scale-up 证据，不推断具体整机网络配置。"
+      },
+      "evidenceCoverage": "high",
+      "sources": [
+        "https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/",
+        "https://www.nvidia.com/en-us/data-center/nvlink/"
+      ]
+    },
+    {
+      "productId": "amd-instinct-mi355x",
+      "vendor": "AMD",
+      "architecture": "4th Gen CDNA",
+      "compute": {
+        "engine": "GPU / Matrix Core",
+        "precision": [
+          "FP16",
+          "BF16",
+          "FP8",
+          "MXFP4"
+        ],
+        "notes": "精度支持与峰值算力分别按 AMD 产品规格页记录；实际算子支持取决于 ROCm、库和模型路径。"
+      },
+      "memory": {
+        "type": "HBM3E",
+        "capacity": 288,
+        "capacityUnit": "GB",
+        "bandwidth": 8,
+        "bandwidthUnit": "TB/s"
+      },
+      "interconnect": {
+        "scaleUp": "4th Gen AMD Infinity Architecture",
+        "notes": "公开资料未在本档案中给出可直接对照的单卡链路有效带宽数值。"
+      },
+      "system": {
+        "scaleOut": "ROCm RCCL 与多节点网络",
+        "notes": "AMD 文档描述 RCCL 支持单机及多节点 collective；拓扑、NIC 和交换网络需按具体系统核实。"
+      },
+      "evidenceCoverage": "high",
+      "sources": [
+        "https://www.amd.com/en/products/accelerators/instinct/mi350.html",
+        "https://rocm.docs.amd.com/en/latest/about/release-notes.html",
+        "https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/optimization/workload-optimization.html"
+      ]
+    },
+    {
+      "productId": "google-tpu7x-ironwood",
+      "vendor": "Google",
+      "architecture": "TPU 7th generation / Ironwood",
+      "compute": {
+        "engine": "TPU systolic / matrix accelerator",
+        "precision": [
+          "BF16",
+          "FP8"
+        ],
+        "notes": "TPU7x 型号、拓扑和可用性需按 Cloud TPU machine series 与区域确认。"
+      },
+      "memory": {
+        "type": "HBM",
+        "capacity": 192,
+        "capacityUnit": "GiB",
+        "bandwidth": 7.38,
+        "bandwidthUnit": "TB/s"
+      },
+      "interconnect": {
+        "scaleUp": "ICI",
+        "perAccelerator": 1200,
+        "unit": "GB/s",
+        "notes": "采用 Google Cloud TPU 文档的芯片级 ICI 口径。",
+        "bandwidthScope": "per TPU chip ICI bandwidth"
+      },
+      "system": {
+        "scaleOut": "Multi-host TPU slices / GKE / llm-d distributed serving",
+        "notes": "TorchTPU supports DDP/FSDP2/DTensor and topology-aware meshes; llm-d manages prefix-aware routing, prefill/decode pools and tiered KV cache."
+      },
+      "evidenceCoverage": "high",
+      "sources": [
+        "https://docs.cloud.google.com/docs/compute-area/tpus",
+        "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/tpus?hl=en"
+      ]
+    },
+    {
+      "productId": "aws-trainium3",
+      "vendor": "AWS",
+      "architecture": "Trainium3 / NeuronCore",
+      "compute": {
+        "engine": "Trainium ASIC",
+        "precision": [
+          "FP8",
+          "MXFP8"
+        ],
+        "notes": "Neuron SDK 2.34 公布 Trn3 MXFP8 训练路径；精度和 kernel 支持依赖 Neuron SDK 与 NKI 版本。"
+      },
+      "memory": {
+        "type": "HBM3e",
+        "capacity": 144,
+        "capacityUnit": "GB",
+        "bandwidth": 4.9,
+        "bandwidthUnit": "TB/s"
+      },
+      "interconnect": {
+        "scaleUp": "Trainium inter-chip fabric",
+        "notes": "系统互联应以 Trn3 UltraServer / UltraCluster 的具体拓扑和配置为准。"
+      },
+      "system": {
+        "scaleOut": "EC2 Trn3 UltraServer / UltraCluster",
+        "notes": "本档案不把系统级聚合带宽折算为单芯片带宽。"
+      },
+      "evidenceCoverage": "high",
+      "sources": [
+        "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/neuron-architecture/trainium3.html",
+        "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/whats-new.html"
+      ]
+    },
+    {
+      "productId": "moore-threads-mtt-s5000",
+      "vendor": "Moore Threads",
+      "architecture": "PH100 / PingHu",
+      "compute": {
+        "engine": "Universal GPU",
+        "precision": [
+          "FP8",
+          "FP16",
+          "BF16",
+          "FP32",
+          "FP64"
+        ],
+        "notes": "精度范围来自厂商产品声明；算子覆盖和性能须结合具体 MUSA / torch_musa / vLLM-MUSA 版本。"
+      },
+      "memory": {
+        "type": null,
+        "capacity": null,
+        "capacityUnit": null,
+        "bandwidth": null,
+        "bandwidthUnit": null
+      },
+      "interconnect": {
+        "scaleUp": "MTLink 第二代",
+        "notes": "公开产品资料未提供可用于本表横向比较的带宽值。"
+      },
+      "system": {
+        "scaleOut": "多卡与多节点部署；vLLM-MUSA cookbook 提供 TP/PP/EP 配置",
+        "notes": "具体模型并行配方与镜像版本应成套使用。"
+      },
+      "evidenceCoverage": "medium",
+      "sources": [
+        "https://en.mthreads.com/product/S5000",
+        "https://github.com/MooreThreads/vllm-musa/releases",
+        "https://github.com/MooreThreads/torch_musa/releases"
+      ]
+    },
+    {
+      "productId": "metax-cloud-c600",
+      "vendor": "MetaX",
+      "architecture": "曦云 C600 / GPGPU",
+      "compute": {
+        "engine": "GPGPU",
+        "precision": [],
+        "notes": "官方公开产品页未提供足够细节建立完整计算微架构档案；此处不补写未公开的执行单元或精度指标。"
+      },
+      "memory": {
+        "type": null,
+        "capacity": null,
+        "capacityUnit": null,
+        "bandwidth": null,
+        "bandwidthUnit": null
+      },
+      "interconnect": {
+        "scaleUp": "MetaXLink / MetaXLink-E",
+        "notes": "厂商产品页宣称支持最高 128 卡超节点，未在此处推断具体有效带宽。"
+      },
+      "system": {
+        "scaleOut": "最高 128 卡超节点（厂商声明）",
+        "notes": "产品宣传口径，尚需独立系统测试验证。"
+      },
+      "evidenceCoverage": "limited",
+      "sources": [
+        "https://www.metax-tech.com/prod.html?cid=107&id=68",
+        "https://github.com/MetaX-MACA/vLLM-metax"
+      ]
+    },
+    {
+      "productId": "nvidia-h200-gpu",
+      "vendor": "NVIDIA",
+      "architecture": "Hopper",
+      "compute": {
+        "engine": "GPU / Tensor Core",
+        "precision": [
+          "FP8",
+          "FP16",
+          "BF16"
+        ],
+        "notes": "公开资料列出 H200 Tensor Core 性能；不同 SXM、NVL 和 PCIe 形态的规格与功耗需要分别核对。"
+      },
+      "memory": {
+        "type": "HBM3e",
+        "capacity": 141,
+        "capacityUnit": "GB",
+        "bandwidth": 4.8,
+        "bandwidthUnit": "TB/s"
+      },
+      "interconnect": {
+        "scaleUp": "NVLink",
+        "perAccelerator": 900,
+        "unit": "GB/s",
+        "notes": "此处为 H200 SXM 产品口径；具体服务器 SKU 需要核实。",
+        "bandwidthScope": "per H200 SXM GPU NVLink bandwidth"
+      },
+      "system": {
+        "scaleOut": "HGX / MGX H200 systems",
+        "notes": "本档案不把系统级网络带宽折算成单 GPU 带宽。"
+      },
+      "evidenceCoverage": "high",
+      "sources": [
+        "https://www.nvidia.com/en-us/data-center/h200/"
+      ]
+    },
+    {
+      "productId": "nvidia-gb300-gpu",
+      "vendor": "NVIDIA",
+      "architecture": "Blackwell Ultra",
+      "compute": {
+        "engine": "GPU / Tensor Core",
+        "precision": [
+          "FP4",
+          "FP8",
+          "FP6",
+          "BF16"
+        ],
+        "notes": "Blackwell Ultra 数据表将部分峰值以稀疏口径列示；本档案不将稀疏峰值等同于 dense 实测性能。"
+      },
+      "memory": {
+        "type": "HBM3E",
+        "capacity": 279,
+        "capacityUnit": "GB",
+        "bandwidth": 8,
+        "bandwidthUnit": "TB/s"
+      },
+      "interconnect": {
+        "scaleUp": "第五代 NVLink",
+        "perAccelerator": 1800,
+        "unit": "GB/s",
+        "notes": "单 GPU NVLink 口径；NVL72 系统总带宽为另一层级指标。",
+        "bandwidthScope": "per GPU NVLink bandwidth"
+      },
+      "system": {
+        "scaleOut": "GB300 NVL72 / HGX B300",
+        "notes": "GB300 NVL72 是系统平台，实际 Benchmark SUT 的 GPU 数量需按具体报告记录。"
+      },
+      "evidenceCoverage": "high",
+      "sources": [
+        "https://resources.nvidia.com/en-us-gpu-resources/blackwell-ultra-datasheet"
+      ]
+    },
+    {
+      "productId": "amd-instinct-mi300x",
+      "vendor": "AMD",
+      "architecture": "CDNA 3",
+      "compute": {
+        "engine": "GPU / Matrix Core",
+        "precision": [
+          "FP8",
+          "BF16",
+          "FP16",
+          "FP32",
+          "FP64"
+        ],
+        "notes": "精度和峰值能力来自 AMD 官方 MI300X 产品资料；实际算子路径依赖 ROCm 与库版本。"
+      },
+      "memory": {
+        "type": "HBM3",
+        "capacity": 192,
+        "capacityUnit": "GB",
+        "bandwidth": 5.3,
+        "bandwidthUnit": "TB/s"
+      },
+      "interconnect": {
+        "scaleUp": "4th Gen AMD Infinity Architecture",
+        "perAccelerator": 128,
+        "unit": "GB/s per Infinity Fabric link",
+        "notes": "单链路带宽，不代表所有链路可同时达到该值。",
+        "bandwidthScope": "per Infinity Fabric link"
+      },
+      "system": {
+        "scaleOut": "8-GPU MI300X OAM platform; RCCL and host/network fabric",
+        "notes": "公开产品平台列出 8× MI300X OAM；系统间扩展依赖具体网络。"
+      },
+      "evidenceCoverage": "high",
+      "sources": [
+        "https://www.amd.com/en/products/accelerators/instinct/mi300/mi300x.html",
+        "https://www.amd.com/en/products/accelerators/instinct/mi300/platform.html"
+      ]
+    }
+  ],
+  "softwareComponents": [
+    {
+      "id": "nvidia-cuda",
+      "vendor": "NVIDIA",
+      "productIds": [
+        "nvidia-rubin-gpu",
+        "nvidia-h200-gpu",
+        "nvidia-gb300-gpu"
+      ],
+      "layer": "编程平台 / Runtime",
+      "name": "CUDA",
+      "version": null,
+      "status": "production",
+      "role": "GPU 编程模型、驱动运行时与开发工具基础层。",
+      "evidence": "official_documentation",
+      "source": "https://developer.nvidia.com/cuda-toolkit"
+    },
+    {
+      "id": "nvidia-tensorrt-llm",
+      "vendor": "NVIDIA",
+      "productIds": [
+        "nvidia-rubin-gpu",
+        "nvidia-h200-gpu",
+        "nvidia-gb300-gpu"
+      ],
+      "layer": "LLM Compiler / Runtime",
+      "name": "TensorRT-LLM",
+      "version": "1.x release line",
+      "status": "production",
+      "role": "LLM engine 构建与推理运行时，提供多 GPU / 多节点、批处理、Paged KV Cache 和量化支持。具体 GPU、模型及版本支持以 support matrix 为准。",
+      "evidence": "official_documentation",
+      "source": "https://docs.nvidia.com/tensorrt-llm/index.html"
+    },
+    {
+      "id": "nvidia-nccl",
+      "vendor": "NVIDIA",
+      "productIds": [
+        "nvidia-rubin-gpu",
+        "nvidia-h200-gpu",
+        "nvidia-gb300-gpu"
+      ],
+      "layer": "Collective Communication",
+      "name": "NCCL",
+      "version": null,
+      "status": "production",
+      "role": "GPU 集合通信库；实际性能依赖 NVLink、NIC、拓扑和通信算法。",
+      "evidence": "official_documentation",
+      "source": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/"
+    },
+    {
+      "id": "nvidia-vllm-dynamo",
+      "vendor": "NVIDIA",
+      "productIds": [
+        "nvidia-rubin-gpu",
+        "nvidia-h200-gpu",
+        "nvidia-gb300-gpu"
+      ],
+      "layer": "Serving / Distributed Runtime",
+      "name": "vLLM + NVIDIA Dynamo",
+      "version": "Dynamo 1.6.0.dev (MLPerf published configuration)",
+      "status": "benchmark_verified",
+      "role": "MLPerf Endpoints v1.0 Rubin 报告使用 vLLM 与 Dynamo 组合；该记录是具体 benchmark 配置，不代表唯一推荐软件栈。",
+      "evidence": "independent_benchmark_disclosure",
+      "source": "https://results.mlcommons.org/endpoints/report?run=300e02f0-9b79-43c1-afd7-f6d8ac23b1d9&source=phase2&submission=535bb487-f9c0-4427-8777-a24717f8cd28"
+    },
+    {
+      "id": "amd-rocm",
+      "vendor": "AMD",
+      "productIds": [
+        "amd-instinct-mi355x",
+        "amd-instinct-mi300x"
+      ],
+      "layer": "编程平台 / Runtime",
+      "name": "ROCm",
+      "version": "10.x",
+      "status": "production",
+      "role": "Instinct GPU 的编译器、运行时、库和工具链；MI350 系列 LLVM target 为 gfx950。",
+      "evidence": "official_release",
+      "source": "https://rocm.docs.amd.com/en/latest/about/release-notes.html"
+    },
+    {
+      "id": "amd-aiter",
+      "vendor": "AMD",
+      "productIds": [
+        "amd-instinct-mi355x",
+        "amd-instinct-mi300x"
+      ],
+      "layer": "Kernel Library",
+      "name": "AITER (AI Tensor Engine for ROCm)",
+      "version": null,
+      "status": "production",
+      "role": "面向 Instinct 的优化算子与融合 kernel；ROCm AI ecosystem 文档包含 vLLM V1 集成与使用开关。",
+      "evidence": "official_documentation",
+      "source": "https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/optimization/vllm-v1-optimization.html"
+    },
+    {
+      "id": "amd-rccl",
+      "vendor": "AMD",
+      "productIds": [
+        "amd-instinct-mi355x",
+        "amd-instinct-mi300x"
+      ],
+      "layer": "Collective Communication",
+      "name": "RCCL",
+      "version": null,
+      "status": "production",
+      "role": "支持 all-reduce、all-gather、reduce-scatter、all-to-all 等单机及多节点 collective。",
+      "evidence": "official_documentation",
+      "source": "https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/optimization/workload-optimization.html"
+    },
+    {
+      "id": "amd-aims",
+      "vendor": "AMD",
+      "productIds": [
+        "amd-instinct-mi355x",
+        "amd-instinct-mi300x"
+      ],
+      "layer": "Model Serving / Reference Stack",
+      "name": "AMD Inference Microservices (AIMs)",
+      "version": "2.6",
+      "status": "production",
+      "role": "模型目录和可部署推理微服务；2026-11-13 发布的 2.6 将 MI350P profiles 迁移到 ROCm 10。注意 MI350P profile 与 MI355X profile 并非同一硬件配置。",
+      "evidence": "official_release",
+      "source": "https://enterprise-ai.docs.amd.com/en/latest/release-notes.html"
+    },
+    {
+      "id": "google-jax-libtpu",
+      "vendor": "Google",
+      "productIds": [
+        "google-tpu7x-ironwood"
+      ],
+      "layer": "Framework / Compiler / Runtime",
+      "name": "JAX + XLA + libtpu",
+      "version": "JAX 0.8.1 recommended for TPU7x in GKE docs",
+      "status": "production",
+      "role": "libtpu 集成 XLA compiler、TPU runtime 和 driver；TPU7x 文档给出 JAX AI image / jax[tpu] 版本要求。",
+      "evidence": "official_documentation",
+      "source": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/tpus?hl=en"
+    },
+    {
+      "id": "google-torchtpu",
+      "vendor": "Google",
+      "productIds": [
+        "google-tpu7x-ironwood"
+      ],
+      "layer": "PyTorch Framework Backend",
+      "name": "TorchTPU",
+      "version": null,
+      "status": "production",
+      "role": "PyTorch-native TPU backend；Google 2026-12-03 文档建议新项目使用 TorchTPU，替代已弃用的 PyTorch/XLA。支持 eager execution、torch.compile、custom Pallas kernels、torch.distributed 与多主机 slice。",
+      "evidence": "official_documentation",
+      "source": "https://docs.cloud.google.com/tpu/docs/pytorch-on-tpu"
+    },
+    {
+      "id": "google-vllm-sglang",
+      "vendor": "Google",
+      "productIds": [
+        "google-tpu7x-ironwood"
+      ],
+      "layer": "Serving",
+      "name": "vLLM-TorchTPU / SGLang-TorchTPU",
+      "version": null,
+      "status": "production",
+      "role": "Google Cloud 文档明确列出两种 TorchTPU serving backend，支持 Qwen、DeepSeek、GLM、Kimi、GPT-OSS、Gemma 4 等开源模型家族；支持 TP/DP/EP/PP/CP、MTP、EAGLE-3、DFlash、DSpark、FP8 KV cache 和 MXFP4/NVFP4 checkpoint。具体模型 recipe 仍需按 TPU generation 与软件版本核实。",
+      "evidence": "official_documentation",
+      "source": "https://docs.cloud.google.com/tpu/docs/pytorch-on-tpu"
+    },
+    {
+      "id": "aws-neuron",
+      "vendor": "AWS",
+      "productIds": [
+        "aws-trainium3"
+      ],
+      "layer": "SDK / Compiler / Runtime",
+      "name": "AWS Neuron SDK",
+      "version": "2.34.0",
+      "status": "production",
+      "role": "Neuron compiler、runtime、profiling 和开发工具；2.34.0 增加 Trn3 MXFP8 训练及 NKI 动态控制流。",
+      "evidence": "official_release",
+      "source": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/whats-new.html"
+    },
+    {
+      "id": "aws-nki",
+      "vendor": "AWS",
+      "productIds": [
+        "aws-trainium3"
+      ],
+      "layer": "Kernel Programming",
+      "name": "Neuron Kernel Interface (NKI)",
+      "version": "0.8.0",
+      "status": "production",
+      "role": "Trainium 自定义 kernel 编程接口；2.34.0 引入动态控制流和运行时分支/循环。",
+      "evidence": "official_release",
+      "source": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/whats-new.html"
+    },
+    {
+      "id": "aws-vllm-neuron",
+      "vendor": "AWS",
+      "productIds": [
+        "aws-trainium3"
+      ],
+      "layer": "LLM Serving",
+      "name": "vLLM Neuron",
+      "version": "0.32.0.1.3.0 (Neuron 2.34)",
+      "status": "generally_available",
+      "role": "2026-11-30 起正式 GA；支持多 LoRA、CPU KV cache offload、KV-aware routing、speculative decoding 和 disaggregated inference。",
+      "evidence": "official_release",
+      "source": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/whats-new.html"
+    },
+    {
+      "id": "aws-torchtitan",
+      "vendor": "AWS",
+      "productIds": [
+        "aws-trainium3"
+      ],
+      "layer": "Training Framework",
+      "name": "TorchTitan Neuron",
+      "version": "0.2.2+neuron.2 (Neuron 2.34)",
+      "status": "production",
+      "role": "提供 Trn3 MXFP8 dense / MoE 训练配方，包括 Qwen3 系列。",
+      "evidence": "official_release",
+      "source": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/whats-new.html"
+    },
+    {
+      "id": "mthreads-musa",
+      "vendor": "Moore Threads",
+      "productIds": [
+        "moore-threads-mtt-s5000"
+      ],
+      "layer": "编程平台 / Runtime",
+      "name": "MUSA SDK",
+      "version": "5.2.0 (vLLM-MUSA development stack)",
+      "status": "production",
+      "role": "摩尔线程 GPU 软件平台；具体功能覆盖需匹配 MUSA SDK、driver 和 torch_musa 版本。",
+      "evidence": "vendor_and_project_release",
+      "source": "https://github.com/MooreThreads/vllm-musa"
+    },
+    {
+      "id": "mthreads-torch-musa",
+      "vendor": "Moore Threads",
+      "productIds": [
+        "moore-threads-mtt-s5000"
+      ],
+      "layer": "Framework Backend",
+      "name": "torch_musa",
+      "version": "2.13.0.post1",
+      "status": "production",
+      "role": "PyTorch 2.13 MUSA 后端；公开 release notes 包含 FSDP2、collective、Inductor/AOTI 与算子更新。",
+      "evidence": "project_release",
+      "source": "https://github.com/MooreThreads/torch_musa/releases"
+    },
+    {
+      "id": "mthreads-vllm",
+      "vendor": "Moore Threads",
+      "productIds": [
+        "moore-threads-mtt-s5000"
+      ],
+      "layer": "LLM Serving",
+      "name": "vLLM-MUSA",
+      "version": "0.28.0 stable; 0.32.0-dev upgrade candidate",
+      "status": "production",
+      "role": "S5000 cookbook 提供模型级配置；0.32.0-dev 使用 PyTorch/torch_musa 2.13 + MUSA 5.2，但开发分支需额外验证，不等同稳定发行版。",
+      "evidence": "project_release",
+      "source": "https://github.com/MooreThreads/vllm-musa/releases"
+    },
+    {
+      "id": "mthreads-torchada",
+      "vendor": "Moore Threads",
+      "productIds": [
+        "moore-threads-mtt-s5000"
+      ],
+      "layer": "Compatibility Layer",
+      "name": "torchada",
+      "version": "0.1.115 (vLLM-MUSA pinned stack)",
+      "status": "production",
+      "role": "将部分 torch.cuda API 映射到 torch.musa，降低现有 PyTorch CUDA 代码迁移成本；仍需核对 API 覆盖和版本兼容性。",
+      "evidence": "project_documentation",
+      "source": "https://github.com/MooreThreads/torchada"
+    },
+    {
+      "id": "metax-maca",
+      "vendor": "MetaX",
+      "productIds": [
+        "metax-cloud-c600"
+      ],
+      "layer": "编程平台 / Runtime",
+      "name": "MACA / MXMACA",
+      "version": null,
+      "status": "vendor_documentation",
+      "role": "MetaX GPU 软件平台。公开资料尚不足以在本版本中建立完整 compiler、kernel、collective 和 runtime 版本矩阵。",
+      "evidence": "vendor_product",
+      "source": "https://www.metax-tech.com/prod.html?cid=107&id=68"
+    },
+    {
+      "id": "metax-vllm",
+      "vendor": "MetaX",
+      "productIds": [
+        "metax-cloud-c600"
+      ],
+      "layer": "LLM Serving",
+      "name": "vLLM-metax",
+      "version": null,
+      "status": "community_maintained",
+      "role": "社区维护的 vLLM 硬件插件；README 标注面向 MetaX C-series，Docker 镜像可用，不能据此推断厂商官方支持等级或所有模型覆盖。",
+      "evidence": "community_project",
+      "source": "https://github.com/MetaX-MACA/vLLM-metax"
+    },
+    {
+      "id": "google-llmd",
+      "vendor": "Google",
+      "productIds": [
+        "google-tpu7x-ironwood"
+      ],
+      "layer": "Distributed Serving / Routing",
+      "name": "llm-d",
+      "version": "CNCF Sandbox project",
+      "status": "vendor_documentation",
+      "role": "Kubernetes fleet-level inference routing and orchestration; prefix-aware routing, disaggregated prefill/decode, MoE sharding and tiered KV cache. It is a system runtime layer, not a device kernel library.",
+      "evidence": "official_documentation",
+      "source": "https://docs.cloud.google.com/tpu/docs/pytorch-on-tpu"
+    },
+    {
+      "id": "google-torchtitan",
+      "vendor": "Google",
+      "productIds": [
+        "google-tpu7x-ironwood"
+      ],
+      "layer": "Training Framework",
+      "name": "TorchTitan on TPU",
+      "version": null,
+      "status": "vendor_documentation",
+      "role": "PyTorch training reference stack with TPU sharding passes, custom kernels and model recipes; documented examples include Llama 3, Qwen 3, MuseGlimmer 30B and Qwen3-235B MoE up to 8,192 TPU7x chips.",
+      "evidence": "official_documentation",
+      "source": "https://docs.cloud.google.com/tpu/docs/pytorch-on-tpu"
+    }
+  ],
+  "evidenceCoverageDefinitions": {
+    "high": "架构和关键内存/互联规格有官方技术文档或规格表支持；核心软件路径有明确官方文档或独立验证",
+    "medium": "主要架构和部分软件事实有来源，但关键系统参数或实际部署证据不完整",
+    "limited": "公开资料不足以建立完整微架构、软件版本或系统能力矩阵；未披露字段不作推测"
+  },
+  "softwareStatusDefinitions": {
+    "production": "正式发布并面向生产使用",
+    "generally_available": "厂商明确宣布 GA",
+    "benchmark_verified": "在明确列出的第三方验证测试配置中出现",
+    "community_maintained": "社区维护，不等于厂商正式认证",
+    "vendor_documentation": "有厂商产品或开发文档，但本档案不据此推断生产成熟度"
+  }
+}

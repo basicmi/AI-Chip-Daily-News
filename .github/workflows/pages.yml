@@ -30,6 +30,9 @@ jobs:
           python3 -m json.tool data/index.json >/dev/null
           python3 -m json.tool data/companies.json >/dev/null
           python3 -m json.tool data/products.json >/dev/null
+          python3 -m json.tool data/technology.json >/dev/null
+          python3 -m json.tool data/model-support.json >/dev/null
+          python3 -m json.tool data/benchmarks.json >/dev/null
 
   deploy:
     if: github.event_name != 'pull_request'

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var state = { index: null, edition: null, category: "all", query: "", readingView: "management", companyCoverageRows: [], companyQuery: "", companySegment: "all", productCatalog: null, productQuery: "", productVendor: "all", productType: "all", comparedProducts: [] };
+  var state = { index: null, edition: null, category: "all", query: "", readingView: "management", companyCoverageRows: [], companyQuery: "", companySegment: "all", productCatalog: null, productQuery: "", productVendor: "all", productType: "all", comparedProducts: [], technology: null, modelSupport: null, benchmarks: null, techView: "architecture", techQuery: "", techVendor: "all", comparedArchitectureProfiles: [] };
   var $ = function (selector) { return document.querySelector(selector); };
 
   function escapeHtml(value) {
@@ -480,6 +480,169 @@
     renderProductCards();
   }
 
+  var technologyStatusLabels = {
+    production:"正式可用", generally_available:"正式 GA", benchmark_verified:"第三方基准已验证",
+    community_maintained:"社区维护", vendor_documentation:"厂商文档", catalog_profile:"厂商目录 Profile",
+    documented_recipe:"有文档配方", framework_path:"框架后端路径", community_plugin:"社区插件"
+  };
+
+  async function loadTechnologyExplorer() {
+    var content = $("#technologyExplorerContent");
+    try {
+      var responses = await Promise.all([
+        fetch("data/technology.json", {cache:"no-store"}),
+        fetch("data/model-support.json", {cache:"no-store"}),
+        fetch("data/benchmarks.json", {cache:"no-store"}),
+        fetch("data/products.json", {cache:"no-store"})
+      ]);
+      for (var i = 0; i < responses.length; i++) {
+        if (!responses[i].ok) throw new Error("技术档案读取失败（" + responses[i].status + "）");
+      }
+      state.technology = await responses[0].json();
+      state.modelSupport = await responses[1].json();
+      state.benchmarks = await responses[2].json();
+      state.productCatalog = state.productCatalog || await responses[3].json();
+      var vendors = Array.from(new Set(
+        (state.technology.architectureProfiles || []).map(function (x) { return x.vendor; })
+          .concat((state.technology.softwareComponents || []).map(function (x) { return x.vendor; }))
+          .concat((state.modelSupport.records || []).map(function (x) { return x.vendor; }))
+          .concat((state.benchmarks.results || []).map(function (x) { return x.submitter; }))
+      )).sort();
+      $("#technologyVendorFilter").innerHTML = '<option value="all">全部厂商</option>' + vendors.map(function (vendor) {
+        return '<option value="' + escapeHtml(vendor) + '">' + escapeHtml(vendor) + '</option>';
+      }).join("");
+      $("#technologyExplorerSummary").textContent =
+        (state.technology.architectureProfiles || []).length + " 个架构档案 · " +
+        (state.technology.softwareComponents || []).length + " 个软件组件 · " +
+        (state.modelSupport.records || []).length + " 条模型记录 · " +
+        (state.benchmarks.results || []).length + " 条验证结果";
+      renderTechnologyExplorer();
+    } catch (error) {
+      content.innerHTML = '<p class="trend-empty">技术档案暂不可用：' + escapeHtml(error.message || "请稍后重试") + '</p>';
+      $("#technologyExplorerSummary").textContent = "技术档案暂不可用";
+    }
+  }
+
+  function techMatches(item, vendor) {
+    if (state.techVendor !== "all" && vendor !== state.techVendor) return false;
+    if (!state.techQuery) return true;
+    return JSON.stringify(item).toLocaleLowerCase().indexOf(state.techQuery.toLocaleLowerCase()) >= 0;
+  }
+
+  function renderTechnologyExplorer() {
+    if (!state.technology || !state.modelSupport || !state.benchmarks) return;
+    var view = state.techView;
+    var content = $("#technologyExplorerContent");
+    content.classList.toggle("benchmark-view", view === "benchmarks");
+    var html = "";
+    if (view === "architecture") {
+      var products = (state.technology.architectureProfiles || []).filter(function (profile) {
+        return techMatches(profile, profile.vendor);
+      });
+      html = products.map(function (profile) {
+        var selectedForCompare = state.comparedArchitectureProfiles.indexOf(profile.productId) >= 0;
+        var product = (state.productCatalog.products || []).find(function (item) { return item.id === profile.productId; }) || {};
+        var memory = profile.memory || {}, link = profile.interconnect || {}, system = profile.system || {};
+        var sources = (profile.sources || []).map(function (url) {
+          return '<a href="' + escapeHtml(safeUrl(url)) + '" target="_blank" rel="noopener noreferrer">技术来源 ↗</a>';
+        }).join("");
+        function fact(value, unit) { return value == null || value === "" ? "未公开" : escapeHtml(String(value) + (unit ? " " + unit : "")); }
+        return '<article class="technology-card"><div class="technology-card-top"><div><span class="technology-eyebrow">' + escapeHtml(profile.vendor) + ' · ' + escapeHtml(product.productType || "Accelerator") + '</span><h4>' + escapeHtml(product.name || profile.productId) + '</h4><p>' + escapeHtml(profile.architecture || "架构资料待补") + '</p></div><span class="technology-evidence">' + escapeHtml(profile.evidenceCoverage || "未分级") + ' evidence</span></div>' +
+          '<div class="technology-fact-grid"><div><small>计算引擎</small><strong>' + escapeHtml(profile.compute.engine || "未公开") + '</strong></div><div><small>已记录精度</small><strong>' + escapeHtml((profile.compute.precision || []).join(" / ") || "未公开") + '</strong></div><div><small>显存 / 内存</small><strong>' + fact(memory.capacity, memory.capacityUnit) + (memory.type ? " · " + escapeHtml(memory.type) : "") + '</strong></div><div><small>内存带宽</small><strong>' + fact(memory.bandwidth, memory.bandwidthUnit) + '</strong></div><div><small>Scale-up</small><strong>' + escapeHtml(link.scaleUp || "未公开") + '</strong></div><div><small>互联带宽</small><strong>' + fact(link.perAccelerator, link.unit) + '</strong></div></div>' +
+          '<p class="technology-detail-note">' + escapeHtml(profile.compute.notes || "") + '</p><p class="technology-detail-note">' + escapeHtml(link.notes || "") + '</p><p class="technology-detail-note">' + escapeHtml(system.scaleOut || "系统扩展信息未公开") + ' · ' + escapeHtml(system.notes || "") + '</p><div class="technology-source-links">' + sources + '</div><button type="button" class="technology-compare-toggle' + (selectedForCompare ? " selected" : "") + '" data-tech-compare-id="' + escapeHtml(profile.productId) + '" aria-pressed="' + (selectedForCompare ? "true" : "false") + '">' + (selectedForCompare ? "已加入架构对比 ✓" : "加入架构对比 +") + '</button></article>';
+      }).join("");
+      if (!products.length) html = '<p class="trend-empty">没有匹配的架构档案。</p>';
+      var evidence = state.technology.evidenceCoverageDefinitions || {};
+      $("#technologyExplorerFootnote").textContent = (state.technology.methodology || "") + " 证据等级：High — " + (evidence.high || "") + "；Medium — " + (evidence.medium || "") + "；Limited — " + (evidence.limited || "") + "。";
+    } else if (view === "software") {
+      var components = (state.technology.softwareComponents || []).filter(function (item) { return techMatches(item, item.vendor); });
+      html = components.map(function (item) {
+        return '<article class="technology-card software-card"><div class="technology-card-top"><div><span class="technology-eyebrow">' + escapeHtml(item.vendor) + ' · ' + escapeHtml(item.layer) + '</span><h4>' + escapeHtml(item.name) + '</h4><p>' + escapeHtml(item.version || "版本未披露") + '</p></div><span class="technology-status">' + escapeHtml(technologyStatusLabels[item.status] || item.status) + '</span></div><p class="technology-detail-note">' + escapeHtml(item.role || "") + '</p><div class="technology-source-links"><a href="' + escapeHtml(safeUrl(item.source)) + '" target="_blank" rel="noopener noreferrer">版本 / 技术文档 ↗</a></div></article>';
+      }).join("");
+      if (!components.length) html = '<p class="trend-empty">没有匹配的软件组件。</p>';
+      $("#technologyExplorerFootnote").textContent = "软件栈的成熟度并非单一分数。正式发布、预览分支、社区插件和特定 benchmark 配置必须分开看待；驱动、编译器、框架、kernel 和容器版本需要整体锁定。";
+    } else if (view === "models") {
+      var models = (state.modelSupport.records || []).filter(function (item) { return techMatches(item, item.vendor); });
+      html = models.map(function (item) {
+        var product = item.productId && state.productCatalog ? (state.productCatalog.products || []).find(function (p) { return p.id === item.productId; }) : null;
+        return '<article class="technology-card model-card"><div class="technology-card-top"><div><span class="technology-eyebrow">' + escapeHtml(item.vendor) + ' · ' + escapeHtml(item.workload) + '</span><h4>' + escapeHtml(item.model) + '</h4><p>' + escapeHtml(product ? product.name : (item.hardware || "硬件范围未注明")) + '</p></div><span class="technology-status">' + escapeHtml(technologyStatusLabels[item.status] || item.status) + '</span></div><div class="model-recipe-grid"><div><small>框架 / Runtime</small><strong>' + escapeHtml(item.framework || "未披露") + '</strong></div><div><small>精度</small><strong>' + escapeHtml(item.precision || "未披露") + '</strong></div><div><small>硬件 / 并行</small><strong>' + escapeHtml(item.hardware || "未披露") + ' · ' + escapeHtml(item.parallelism || "并行策略未披露") + '</strong></div></div><p class="technology-detail-note">' + escapeHtml(item.notes || "") + '</p><div class="technology-source-links"><a href="' + escapeHtml(safeUrl(item.source)) + '" target="_blank" rel="noopener noreferrer">配方 / 原始证据 ↗</a></div></article>';
+      }).join("");
+      if (!models.length) html = '<p class="trend-empty">没有匹配的模型适配记录。</p>';
+      $("#technologyExplorerFootnote").textContent = "状态只代表来源明确支持的范围。MI350P profile 不自动等同于 MI355X；社区插件可用不等于厂商正式认证；框架后端存在也不意味着任意模型均已通过验证。";
+    } else {
+      var definitions = (state.benchmarks.benchmarkDefinitions || []).filter(function (item) { return techMatches(item, item.owner); });
+      var results = (state.benchmarks.results || []).filter(function (item) { return techMatches(item, item.submitter); });
+      var definitionHtml = definitions.map(function (item) {
+        return '<article class="benchmark-definition"><span class="technology-eyebrow">' + escapeHtml(item.owner) + ' · ' + escapeHtml(item.type) + '</span><h4>' + escapeHtml(item.name) + '</h4><p>' + escapeHtml(item.methodology || "") + '</p><div class="benchmark-metric-tags">' + (item.metrics || []).map(function (metric) { return '<span>' + escapeHtml(metric) + '</span>'; }).join("") + '</div><a href="' + escapeHtml(safeUrl(item.source)) + '" target="_blank" rel="noopener noreferrer">Benchmark 方法与官方结果 ↗</a></article>';
+      }).join("");
+      var resultRows = results.map(function (item) {
+        return '<tr><td><strong>' + escapeHtml(item.system) + '</strong><small>' + escapeHtml(item.submitter + ' · ' + item.acceleratorCount + ' accelerators · ' + item.nodeCount + ' nodes') + '</small></td><td>' + escapeHtml(item.model) + '<small>' + escapeHtml(item.precision || "精度未披露") + ' · ' + escapeHtml(item.dataset) + '</small></td><td class="numeric-cell">' + escapeHtml(item.concurrency.toLocaleString("en-US")) + '</td><td class="numeric-cell">' + escapeHtml(item.systemTps.toLocaleString("en-US")) + '</td><td class="numeric-cell">' + escapeHtml(item.ttftP90ms.toLocaleString("en-US")) + ' ms</td><td class="numeric-cell">' + escapeHtml(item.interactivityTps.toLocaleString("en-US")) + '</td><td class="numeric-cell">' + escapeHtml(item.systemPowerKw.toLocaleString("en-US")) + ' kW<small>' + escapeHtml(item.powerMethod) + '</small></td><td><a href="' + escapeHtml(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">Verified ↗</a><small>' + escapeHtml(item.publishedAt) + '</small></td></tr>';
+      }).join("");
+      html = '<div class="benchmark-definition-grid">' + (definitionHtml || '<p class="trend-empty">没有匹配的 benchmark 定义。</p>') + '</div>' +
+        '<div class="benchmark-results-heading"><h4>公开验证结果 · MLPerf Endpoints v1.0</h4><span>' + results.length + ' 个 operating points</span></div>' +
+        (results.length ? '<div class="benchmark-table-scroll"><table class="benchmark-table"><thead><tr><th>系统 / 提交方</th><th>模型 / 数据集</th><th>并发</th><th>System TPS (tok/s)</th><th>TTFT P90</th><th>交互速度<br>tok/s/user</th><th>功耗</th><th>来源</th></tr></thead><tbody>' + resultRows + '</tbody></table></div>' : '<p class="trend-empty">没有匹配的 benchmark 结果。</p>');
+      $("#technologyExplorerFootnote").textContent = state.benchmarks.methodology || "";
+    }
+    content.innerHTML = html;
+    renderArchitectureComparison();
+  }
+
+  function renderArchitectureComparison() {
+    var bar = $("#technologyCompareBar");
+    var table = $("#technologyCompareTable");
+    var active = state.techView === "architecture";
+    var selected = state.comparedArchitectureProfiles.map(function (id) {
+      return (state.technology.architectureProfiles || []).find(function (profile) { return profile.productId === id; });
+    }).filter(Boolean);
+    bar.hidden = !active || selected.length === 0;
+    $("#technologyCompareCount").textContent = "已选择 " + selected.length + " / 3 个架构";
+    if (!active || selected.length === 0) {
+      table.hidden = true;
+      table.innerHTML = "";
+      return;
+    }
+    if (selected.length < 2) {
+      table.hidden = false;
+      table.innerHTML = '<p class="technology-compare-hint">再选择至少一个架构，即可并排比较计算、内存、互联与软件栈。最多选择 3 个。</p>';
+      return;
+    }
+    function getSoftware(profile) {
+      return (state.technology.softwareComponents || []).filter(function (item) {
+        return (item.productIds || []).indexOf(profile.productId) >= 0;
+      }).map(function (item) { return item.name + (item.version ? " (" + item.version + ")" : ""); }).join("、") || "未公开";
+    }
+    var rows = [
+      {label:"架构",value:function (p) { return p.architecture || "未公开"; }},
+      {label:"计算引擎",value:function (p) { return (p.compute || {}).engine || "未公开"; }},
+      {label:"支持精度",value:function (p) { return ((p.compute || {}).precision || []).join(" / ") || "未公开"; }},
+      {label:"内存类型",value:function (p) { return (p.memory || {}).type || "未公开"; }},
+      {label:"内存容量",value:function (p) { var m=p.memory||{};return m.capacity==null?"未公开":m.capacity+" "+(m.capacityUnit||""); }},
+      {label:"内存带宽",value:function (p) { var m=p.memory||{};return m.bandwidth==null?"未公开":m.bandwidth+" "+(m.bandwidthUnit||""); }},
+      {label:"Scale-up",value:function (p) { return (p.interconnect || {}).scaleUp || "未公开"; }},
+      {label:"互联带宽（口径）",value:function (p) { var x=p.interconnect||{};return x.perAccelerator==null?"未公开":x.perAccelerator+" "+(x.unit||"")+(x.bandwidthScope?" · "+x.bandwidthScope:""); }},
+      {label:"系统扩展",value:function (p) { return (p.system || {}).scaleOut || "未公开"; }},
+      {label:"软件栈",value:getSoftware}
+    ];
+    table.hidden = false;
+    table.innerHTML = '<div class="technology-compare-scroll"><table><thead><tr><th>技术维度</th>' + selected.map(function (p) {
+      var product=(state.productCatalog.products||[]).find(function (item) { return item.id===p.productId; });
+      return '<th>' + escapeHtml(p.vendor + " / " + (product ? product.name : p.productId)) + '</th>';
+    }).join("") + '</tr></thead><tbody>' + rows.map(function (row) {
+      return '<tr><th>' + escapeHtml(row.label) + '</th>' + selected.map(function (p) { return '<td>' + escapeHtml(row.value(p)) + '</td>'; }).join("") + '</tr>';
+    }).join("") + '</tbody></table></div><p class="technology-compare-hint">只并列展示来源公开的规格，不生成综合得分或排名。不同芯片形态、内存层级、互联拓扑和软件版本不应被简化成单一数值优劣。</p>';
+  }
+
+  function toggleArchitectureCompare(productId) {
+    var index = state.comparedArchitectureProfiles.indexOf(productId);
+    if (index >= 0) state.comparedArchitectureProfiles.splice(index,1);
+    else if (state.comparedArchitectureProfiles.length < 3) state.comparedArchitectureProfiles.push(productId);
+    else {
+      $("#technologyCompareCount").textContent = "最多选择 3 个架构";
+      return;
+    }
+    renderTechnologyExplorer();
+  }
+
   function renderEditionNavigation() {
     var editions = state.index.editions || [];
     var current = editions.findIndex(function (item) { return item.date === state.edition.date; });
@@ -547,6 +710,7 @@
 
   async function load() {
     renderProductExplorer();
+    loadTechnologyExplorer();
     try {
       var response = await fetch("data/index.json", { cache: "no-store" });
       if (!response.ok) throw new Error("无法读取日报索引（" + response.status + "）");
@@ -606,6 +770,36 @@
   $("#clearProductCompare").addEventListener("click", function () {
     state.comparedProducts = [];
     renderProductCards();
+  });
+
+  $("#technologySearch").addEventListener("input", function (event) {
+    state.techQuery = event.target.value.trim();
+    renderTechnologyExplorer();
+  });
+  $("#technologyVendorFilter").addEventListener("change", function (event) {
+    state.techVendor = event.target.value;
+    renderTechnologyExplorer();
+  });
+  $("#technologyExplorerSection").addEventListener("click", function (event) {
+    var compareButton = event.target.closest("[data-tech-compare-id]");
+    if (compareButton) {
+      toggleArchitectureCompare(compareButton.getAttribute("data-tech-compare-id"));
+      return;
+    }
+    var button = event.target.closest("[data-tech-view]");
+    if (!button) return;
+    state.techView = button.getAttribute("data-tech-view");
+    $("#technologyExplorerSection").querySelectorAll("[data-tech-view]").forEach(function (tab) {
+      var active = tab === button;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    renderTechnologyExplorer();
+  });
+
+  $("#clearTechnologyCompare").addEventListener("click", function () {
+    state.comparedArchitectureProfiles = [];
+    renderTechnologyExplorer();
   });
 
   $("#companyCoverageSearch").addEventListener("input", function (event) {
