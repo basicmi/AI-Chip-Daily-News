@@ -218,6 +218,20 @@
       "parallelism": "TP / serving configuration varies by published run",
       "notes": "MLPerf Endpoints v1.0 includes stock vLLM, Krai MoE kernels and Krai MoE+sparseMLA variants. Results must be compared at matched concurrency, model recipe and dataset.",
       "source": "https://results.mlcommons.org/endpoints"
+    },
+    {
+      "id": "h200-deepseek-v4-flash",
+      "vendor": "NVIDIA",
+      "productId": "nvidia-h200-gpu",
+      "model": "deepseek-v4_1-flash",
+      "workload": "Agentic inference",
+      "status": "benchmark_verified",
+      "framework": "vLLM v0.32.0 + custom patch (Krai published configuration)",
+      "precision": null,
+      "hardware": "8× H200-SXM-141GB on HPE Cray XD670",
+      "parallelism": null,
+      "notes": "MLPerf Endpoints v1.0 published H200 system result; report marks system power as MLCommons estimated power. Treat as a benchmark configuration, not universal model compatibility.",
+      "source": "https://results.mlcommons.org/endpoints/report?source=phase2&submission=bf6ac0d5-28f0-4b30-ba12-0c47bd5bcb0e"
     }
   ]
 }
