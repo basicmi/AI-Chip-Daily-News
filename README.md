@@ -60,8 +60,8 @@ node tests/browser-smoke.cjs
 | `data/products.json` | GPU / TPU / ASIC 产品目录与规格事实 |
 | `data/technology.json` | 芯片架构档案和软件组件注册表 |
 | `data/model-support.json` | 模型适配、部署配方及硬件范围 |
-| `data/benchmarks.json` | Benchmark 方法、定义与公开结果 |
-| `scripts/validate.py` | 日报、产品、技术、模型和 Benchmark 数据质量门禁 |
+| `data/benchmarks.json` | Benchmark 方法、定义与公开结果 |\n| `data/source-registry.json` | 统一来源登记、核验状态、复核周期和数据引用关系 |
+| `scripts/validate.py` | 日报、产品、技术、模型和 Benchmark 数据质量门禁 |\n| `scripts/source_health.py` | 来源引用完整性检查与数据新鲜度报告 |
 | `.github/workflows/pages.yml` | GitHub Actions 验证与 GitHub Pages 部署 |
 
 ## 技术能力档案（V1.0）
@@ -102,6 +102,27 @@ node tests/browser-smoke.cjs
 每条结果应保留完整系统、模型、数据集、精度、并发、软件栈、加速器数量、TTFT、System TPS、用户侧交互速度和功耗测量口径。System TPS 是整套系统的总吞吐，不等于单卡吞吐。
 
 **禁止直接比较不同并发点、不同模型/数据集、不同精度、不同系统规模或不同功耗口径的结果。** InferenceX 的 AgentX、固定序列 serving 与 MLPerf Endpoints 的 workload 也不能混成同一排行榜。Benchmark 结果应优先链接到原始 run、日志和报告。
+
+
+## 来源登记与新鲜度（V1.1）
+
+`data/source-registry.json` 是跨数据集的统一来源索引。每个来源有稳定 ID、规范 URL、发布方、来源类别、引用位置、复核周期和核验状态。产品规格、架构档案、软件组件、模型适配、Benchmark 定义/结果及日报新闻的来源都必须在这里登记。
+
+核验状态：
+- `unverified`：来源已登记，但尚未人工或受控流程核验。**这不等于来源已过期。**
+- `verified`：已核对来源内容及其支持的具体声明，必须填写 `lastVerifiedAt`。
+- `needs_review`：出现内容变化、冲突或证据范围不清，等待复核。
+- `retired`：来源已失效或被正式替代，不应再作为当前结论的唯一依据。
+
+`reviewIntervalDays` 默认 90 天；`nextReviewAt` 可显式指定下次复核日期。已验证来源超过复核日期后会标记为 overdue。**登记、URL 可访问、内容核验是三件不同的事**：CI 不会把 HTTP 可访问误当成内容正确，也不会自动将来源标成 verified。
+
+来源健康报告由 `scripts/source_health.py` 生成。它会检查：
+- 每个被数据集引用的 URL 是否已登记；
+- 登记的来源和引用是否存在重复、缺失、URL 不匹配或孤立记录；
+- 核验状态、日期和复核周期是否合法；
+- 未核验、待复核、即将到期和已逾期来源的数量。
+
+GitHub Actions 会把 `source-health-report` 作为构建工件保存。当前报告覆盖的是来源登记与复核状态，不执行外网可用性扫描。人工复核后，应更新来源的 `verificationStatus`、`lastVerifiedAt` 和必要时的 `nextReviewAt`，并确认该来源仍支持对应声明的硬件、软件版本和测试口径。
 
 ## 产品目录规则
 
