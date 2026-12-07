@@ -12,6 +12,7 @@
 - 为管理者说明竞争格局、商业化进度、资本强度、供应风险与潜在战略影响，区分事实与推断
 - 双层阅读：管理层速览（3–5 分钟）与技术深读（15–20 分钟），共享同一事实与来源
 - 将待核实线索与正式收录新闻分开显示
+- 近 30 日趋势雷达：仅从正式新闻统计主题与公司/机构的出现期数，不将提及频次误读为市场份额或技术领先程度
 - 当日没有高置信度新闻时，明确显示空状态，不凑数
 
 ## 本地预览
@@ -30,7 +31,7 @@ python3 -m http.server 8000
 2. 在 \`data/index.json\` 的 \`editions\` 数组中增加该日期记录，并更新 \`latest\`。
 3. 提交到 \`main\`。GitHub Actions 会自动部署 GitHub Pages。
 
-日报数据必须与当日实际核实的研究结果一致。不要为了填满五条而降低门槛；低置信度信息应放入 \`signals\`，并明确标注待核实。
+趋势标注：每条正式新闻尽量提供 1–3 个 `themes` 和 0–5 个 `entities`。主题建议使用稳定标签，例如 `accelerator-architecture`、`memory-hbm`、`advanced-packaging`、`networking-interconnect`、`serving-inference`、`compiler-kernel`、`hyperscaler-capex`、`supply-chain`、`competition`、`funding-ma`、`policy-energy`。`entities` 使用公司/机构的规范名称。趋势雷达只统计正式收录新闻，按“出现于多少期日报”排序；不统计待核实线索，不推断市场份额、技术领先程度或趋势强度。旧档案缺少这些字段时应兼容。\n\n日报数据必须与当日实际核实的研究结果一致。不要为了填满五条而降低门槛；低置信度信息应放入 \`signals\`，并明确标注待核实。
 
 ## 日报 JSON 结构
 
@@ -43,12 +44,22 @@ python3 -m http.server 8000
   "title": "AI 芯片每日简报",
   "subtitle": "面向 AI 芯片与系统架构研发",
   "executiveSummary": "本期核心观察。",
+  "managementBrief": {
+    "headline": "本期管理层核心判断。",
+    "demand": "需求与市场变化；没有新增证据时明确说明。",
+    "competition": "竞争格局与客户部署。",
+    "capital": "资本开支与商业化。",
+    "supplyChain": "供应链与交付。",
+    "policy": "政策与外部风险。"
+  },
   "emptyMessage": "今日无更多高置信度重要信号。",
   "stories": [
     {
       "id": "unique-story-id",
       "title": "结论式标题",
       "category": "GPU / ASIC",
+      "themes": ["accelerator-architecture", "hyperscaler-capex"],
+      "entities": ["NVIDIA", "Google"],
       "confidence": "high",
       "publishedAt": "2026-12-08",
       "imageUrl": "https://example.com/image.jpg",
