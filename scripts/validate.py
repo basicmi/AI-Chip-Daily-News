@@ -1,42 +1,95 @@
 import json, pathlib, re
 from urllib.parse import urlparse
-root=pathlib.Path(__file__).resolve().parents[1]
-def require(ok,msg):
-    if not ok: raise SystemExit(msg)
-def read(path): return json.loads((root/path).read_text(encoding="utf-8"))
-def valid_url(s): return isinstance(s,str) and urlparse(s).scheme in ("http","https") and bool(urlparse(s).netloc)
-idx=read("data/index.json")
-dates=[e["date"] for e in idx["editions"]]
-require(bool(dates) and dates==sorted(set(dates),reverse=True),"Archive dates must be unique and descending")
-require(idx["latest"]==dates[0],"Latest date mismatch")
-for e in idx["editions"]:
-    date=e["date"]
-    require(bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}",date)),f"Invalid date: {date}")
-    require(e["path"]==f"data/news/{date}.json",f"Invalid path: {date}")
-    d=read(e["path"])
-    require(d["date"]==date and d["schemaVersion"]==1,f"Edition metadata mismatch: {date}")
-    stories=d["stories"]
-    require(len(stories)<=5 and len(stories)==e["storyCount"],f"Story count mismatch: {date}")
-    require(len(d.get("signals",[]))==e["signalCount"],f"Signal count mismatch: {date}")
-    if date==idx["latest"]:
-        brief=d.get("managementBrief",{})
-        require(bool(brief.get("headline")),f"Missing managementBrief.headline: {date}")
-        require(all(bool(brief.get(k)) for k in ("demand","competition","capital","supplyChain","policy")),f"Incomplete managementBrief: {date}")
-    ids=[s["id"] for s in stories]
-    require(len(ids)==len(set(ids)),f"Duplicate story IDs: {date}")
-    for s in stories:
-        for k in ("title","category","summary","whyItMatters","impact","publishedAt"):
-            require(bool(s.get(k)),f"Missing {k}: {date}/{s['id']}")
-        require(s["confidence"] in ("high","medium"),f"Unverified formal story: {date}")
-        require(bool(s.get("sources")) and all(valid_url(x["url"]) for x in s["sources"]),f"Invalid source: {date}")
-        require(not s.get("themes") or (isinstance(s["themes"],list) and all(isinstance(x,str) and x.strip() for x in s["themes"])),f"Invalid themes: {date}/{s['id']}")
-        require(not s.get("entities") or (isinstance(s["entities"],list) and all(isinstance(x,str) and x.strip() for x in s["entities"])),f"Invalid entities: {date}/{s['id']}")
-        require(not s.get("imageUrl") or valid_url(s["imageUrl"]),f"Invalid image URL: {date}")
-    for s in d["signals"]:
-        require(all(s.get(k) for k in ("title","status","note")),f"Invalid signal: {date}")
-        require(not s.get("source") or valid_url(s["source"]["url"]),f"Invalid signal source: {date}")
-html=(root/"index.html").read_text(encoding="utf-8")
-js=(root/"assets/js/app.js").read_text(encoding="utf-8")
-for marker in ("managementViewButton","technicalViewButton","managementBrief","trendRadarGrid"):
-    require(marker in html and marker in js,f"Missing frontend binding: {marker}")
-print(f"Validated {len(dates)} daily editions and executive/trend UI bindings")
+
+root = pathlib.Path(__file__).resolve().parents[1]
+
+def require(ok, message):
+    if not ok:
+        raise SystemExit(message)
+
+def read(path):
+    return json.loads((root / path).read_text(encoding="utf-8"))
+
+def valid_url(value):
+    if not isinstance(value, str):
+        return False
+    parsed = urlparse(value)
+    return parsed.scheme in ("http", "https") and bool(parsed.netloc)
+
+def valid_date(value):
+    return isinstance(value, str) and bool(re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", value))
+
+def summary_count(summary):
+    if isinstance(summary, list):
+        return len([part for part in summary if isinstance(part, str) and part.strip()])
+    if isinstance(summary, str):
+        return len(re.findall(r"[。！？!?]+", summary))
+    return 0
+
+idx = read("data/index.json")
+dates = [entry["date"] for entry in idx["editions"]]
+require(bool(dates), "Archive must contain at least one edition")
+require(dates == sorted(set(dates), reverse=True), "Archive dates must be unique and descending")
+require(idx["latest"] == dates[0], "Latest date mismatch")
+
+event_stages = {"announced", "validation", "sampling", "production", "deployment", "financials", "regulatory", "ongoing"}
+
+for entry in idx["editions"]:
+    date = entry["date"]
+    require(valid_date(date), f"Invalid edition date: {date}")
+    require(entry["path"] == f"data/news/{date}.json", f"Invalid archive path: {date}")
+    require(bool(entry.get("title")) and bool(entry.get("summary")), f"Missing archive title/summary: {date}")
+    data = read(entry["path"])
+    require(data["date"] == date and data["schemaVersion"] == 1, f"Edition metadata mismatch: {date}")
+    stories = data.get("stories", [])
+    signals = data.get("signals", [])
+    require(len(stories) <= 5 and len(stories) == entry["storyCount"], f"Story count mismatch: {date}")
+    require(len(signals) == entry["signalCount"], f"Signal count mismatch: {date}")
+
+    if date == idx["latest"]:
+        brief = data.get("managementBrief", {})
+        require(bool(brief.get("headline")), f"Missing managementBrief.headline: {date}")
+        required_brief = ("demand", "competition", "capital", "supplyChain", "policy")
+        require(all(bool(brief.get(key)) for key in required_brief), f"Incomplete managementBrief: {date}")
+
+    story_ids = [story.get("id") for story in stories]
+    story_titles = [story.get("title") for story in stories]
+    require(len(story_ids) == len(set(story_ids)), f"Duplicate story IDs: {date}")
+    require(len(story_titles) == len(set(story_titles)), f"Duplicate story titles: {date}")
+
+    for story in stories:
+        story_id = story.get("id", "unknown")
+        for key in ("title", "category", "summary", "whyItMatters", "impact", "publishedAt"):
+            require(bool(story.get(key)), f"Missing {key}: {date}/{story_id}")
+        require(story["confidence"] in ("high", "medium"), f"Invalid confidence: {date}/{story_id}")
+        require(valid_date(story["publishedAt"][:10]), f"Invalid publishedAt: {date}/{story_id}")
+        count = summary_count(story["summary"])
+        require(2 <= count <= 4, f"Summary must contain 2–4 sentences: {date}/{story_id}")
+        sources = story.get("sources", [])
+        require(bool(sources), f"Missing source: {date}/{story_id}")
+        require(all(bool(source.get("label")) and valid_url(source.get("url")) for source in sources), f"Invalid source: {date}/{story_id}")
+        require(not story.get("imageUrl") or valid_url(story["imageUrl"]), f"Invalid image URL: {date}/{story_id}")
+        themes = story.get("themes", [])
+        entities = story.get("entities", [])
+        require(isinstance(themes, list) and len(themes) <= 3 and all(isinstance(item, str) and item.strip() for item in themes), f"Invalid themes: {date}/{story_id}")
+        require(isinstance(entities, list) and len(entities) <= 5 and all(isinstance(item, str) and item.strip() for item in entities), f"Invalid entities: {date}/{story_id}")
+        if date == idx["latest"]:
+            require(bool(story.get("managementRelevance")), f"Missing management relevance: {date}/{story_id}")
+        event_id = story.get("eventId")
+        event_stage = story.get("eventStage")
+        require(not event_id or bool(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", event_id)), f"Invalid eventId: {date}/{story_id}")
+        require(not event_id or event_stage in event_stages, f"Invalid eventStage: {date}/{story_id}")
+        require(not event_stage or bool(event_id), f"eventStage requires eventId: {date}/{story_id}")
+
+    signal_titles = {signal.get("title") for signal in signals}
+    require(not (set(story_titles) & signal_titles), f"Formal story duplicated as a signal: {date}")
+    for signal in signals:
+        require(all(signal.get(key) for key in ("title", "status", "note")), f"Invalid signal: {date}")
+        source = signal.get("source")
+        require(not source or (bool(source.get("label")) and valid_url(source.get("url"))), f"Invalid signal source: {date}")
+
+html = (root / "index.html").read_text(encoding="utf-8")
+js = (root / "assets/js/app.js").read_text(encoding="utf-8")
+for marker in ("managementViewButton", "technicalViewButton", "managementBrief", "trendRadarGrid", "newerEdition", "olderEdition"):
+    require(marker in html and marker in js, f"Missing frontend binding: {marker}")
+print(f"Validated {len(dates)} daily editions, story quality gates, event tracking and frontend bindings")
