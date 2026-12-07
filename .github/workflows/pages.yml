@@ -12,7 +12,8 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  # Avoid interrupting an in-flight Pages deployment while its artifact is being finalized.
+  cancel-in-progress: false
 
 jobs:
   deploy:
