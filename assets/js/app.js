@@ -533,6 +533,7 @@
     if (!state.technology || !state.modelSupport || !state.benchmarks) return;
     var view = state.techView;
     var content = $("#technologyExplorerContent");
+    content.classList.toggle("benchmark-view", view === "benchmarks");
     var html = "";
     if (view === "architecture") {
       var products = (state.technology.architectureProfiles || []).filter(function (profile) {
