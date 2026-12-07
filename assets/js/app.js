@@ -204,6 +204,31 @@
       '<div class="trend-group"><div class="trend-group-heading">公司与机构 <span>按出现日报期数</span></div><div class="trend-cards">' + cards(entities,"机构") + '</div></div>';
   }
 
+  function renderEditionNavigation() {
+    var editions = state.index.editions || [];
+    var current = editions.findIndex(function (item) { return item.date === state.edition.date; });
+    var newer = current > 0 ? editions[current - 1] : null;
+    var older = current >= 0 && current < editions.length - 1 ? editions[current + 1] : null;
+    function setLink(selector, entry, label) {
+      var node = $(selector);
+      if (!entry) {
+        node.href = "#";
+        node.textContent = label;
+        node.setAttribute("aria-disabled", "true");
+        node.setAttribute("tabindex", "-1");
+        node.classList.add("disabled");
+      } else {
+        node.href = "?date=" + encodeURIComponent(entry.date);
+        node.textContent = label + " · " + entry.date;
+        node.removeAttribute("aria-disabled");
+        node.removeAttribute("tabindex");
+        node.classList.remove("disabled");
+      }
+    }
+    setLink("#newerEdition", newer, "← 更新一期");
+    setLink("#olderEdition", older, "更早一期 →");
+  }
+
   function renderEdition() {
     var edition = state.edition;
     document.title = "AI Chip Daily News · " + edition.date;
@@ -233,6 +258,7 @@
     renderSignals();
     setReadingView("management");
     renderArchive();
+    renderEditionNavigation();
     renderTrendRadar();
   }
 
