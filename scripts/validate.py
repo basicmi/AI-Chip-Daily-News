@@ -17,7 +17,7 @@ def valid_url(value):
     return parsed.scheme in ("http", "https") and bool(parsed.netloc)
 
 def valid_date(value):
-    return isinstance(value, str) and bool(re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", value))
+    return isinstance(value, str) and bool(re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value))
 
 def summary_count(summary):
     if isinstance(summary, list):
