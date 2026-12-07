@@ -17,6 +17,11 @@ for e in idx["editions"]:
     require(d["date"]==date and d["schemaVersion"]==1,f"Edition metadata mismatch: {date}")
     stories=d["stories"]
     require(len(stories)<=5 and len(stories)==e["storyCount"],f"Story count mismatch: {date}")
+    require(len(d.get("signals",[]))==e["signalCount"],f"Signal count mismatch: {date}")
+    if date==idx["latest"]:
+        brief=d.get("managementBrief",{})
+        require(bool(brief.get("headline")),f"Missing managementBrief.headline: {date}")
+        require(all(bool(brief.get(k)) for k in ("demand","competition","capital","supplyChain","policy")),f"Incomplete managementBrief: {date}")
     ids=[s["id"] for s in stories]
     require(len(ids)==len(set(ids)),f"Duplicate story IDs: {date}")
     for s in stories:
@@ -24,8 +29,14 @@ for e in idx["editions"]:
             require(bool(s.get(k)),f"Missing {k}: {date}/{s['id']}")
         require(s["confidence"] in ("high","medium"),f"Unverified formal story: {date}")
         require(bool(s.get("sources")) and all(valid_url(x["url"]) for x in s["sources"]),f"Invalid source: {date}")
+        require(not s.get("themes") or (isinstance(s["themes"],list) and all(isinstance(x,str) and x.strip() for x in s["themes"])),f"Invalid themes: {date}/{s['id']}")
+        require(not s.get("entities") or (isinstance(s["entities"],list) and all(isinstance(x,str) and x.strip() for x in s["entities"])),f"Invalid entities: {date}/{s['id']}")
         require(not s.get("imageUrl") or valid_url(s["imageUrl"]),f"Invalid image URL: {date}")
     for s in d["signals"]:
         require(all(s.get(k) for k in ("title","status","note")),f"Invalid signal: {date}")
         require(not s.get("source") or valid_url(s["source"]["url"]),f"Invalid signal source: {date}")
-print(f"Validated {len(dates)} daily editions")
+html=(root/"index.html").read_text(encoding="utf-8")
+js=(root/"assets/js/app.js").read_text(encoding="utf-8")
+for marker in ("managementViewButton","technicalViewButton","managementBrief","trendRadarGrid"):
+    require(marker in html and marker in js,f"Missing frontend binding: {marker}")
+print(f"Validated {len(dates)} daily editions and executive/trend UI bindings")
