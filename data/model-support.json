@@ -232,6 +232,34 @@
       "parallelism": null,
       "notes": "MLPerf Endpoints v1.0 published H200 system result; report marks system power as MLCommons estimated power. Treat as a benchmark configuration, not universal model compatibility.",
       "source": "https://results.mlcommons.org/endpoints/report?source=phase2&submission=bf6ac0d5-28f0-4b30-ba12-0c47bd5bcb0e"
+    },
+    {
+      "id": "google-tpu-torchtpu-serving",
+      "vendor": "Google",
+      "productId": "google-tpu7x-ironwood",
+      "model": "Qwen / DeepSeek / GLM / Kimi / GPT-OSS / Gemma 4",
+      "workload": "LLM inference / serving",
+      "status": "framework_path",
+      "framework": "vLLM-TorchTPU / SGLang-TorchTPU",
+      "precision": "FP8 / MXFP4 / NVFP4 where supported by model/backend",
+      "hardware": "Cloud TPU including TPU7x; verify generation-specific recipes",
+      "parallelism": "TP / DP / EP / PP / CP; MTP / EAGLE-3 / DFlash / DSpark documented",
+      "notes": "Google Cloud PyTorch on TPU documentation lists these open model families and backend capabilities. This is a documented framework/model family path, not a guarantee that every checkpoint and feature combination is validated on every TPU generation.",
+      "source": "https://docs.cloud.google.com/tpu/docs/pytorch-on-tpu"
+    },
+    {
+      "id": "google-tpu-torchtitan-training",
+      "vendor": "Google",
+      "productId": "google-tpu7x-ironwood",
+      "model": "Llama 3 / Qwen 3 / MuseGlimmer 30B / Qwen3-235B MoE",
+      "workload": "Pre-training / fine-tuning / post-training",
+      "status": "documented_recipe",
+      "framework": "TorchTitan on TPU",
+      "precision": null,
+      "hardware": "Cloud TPU; Qwen3-235B MoE recipe documented up to 8,192 TPU7x chips",
+      "parallelism": "TPU sharding / HSDP / multislice",
+      "notes": "Google documents reference recipes and topology/compiler settings; specific chip counts and training recipe versions should be pinned for reproducibility.",
+      "source": "https://docs.cloud.google.com/tpu/docs/pytorch-on-tpu"
     }
   ]
 }
