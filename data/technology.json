@@ -101,8 +101,8 @@
         "bandwidthScope": "per TPU chip ICI bandwidth"
       },
       "system": {
-        "scaleOut": "多主机 TPU slice / GKE workload policy",
-        "notes": "Ironwood TPU7x 支持多主机 slice；GKE 通过 workload policy 和 TPU topology 调度。"
+        "scaleOut": "Multi-host TPU slices / GKE / llm-d distributed serving",
+        "notes": "TorchTPU supports DDP/FSDP2/DTensor and topology-aware meshes; llm-d manages prefix-aware routing, prefill/decode pools and tiered KV cache."
       },
       "evidenceCoverage": "high",
       "sources": [
@@ -472,9 +472,9 @@
       "name": "TorchTPU",
       "version": null,
       "status": "production",
-      "role": "Google 推荐的新 PyTorch TPU 路径；PyTorch/XLA 已弃用并于 2026-11-15 归档。新项目应使用 TorchTPU。",
+      "role": "PyTorch-native TPU backend；Google 2026-12-03 文档建议新项目使用 TorchTPU，替代已弃用的 PyTorch/XLA。支持 eager execution、torch.compile、custom Pallas kernels、torch.distributed 与多主机 slice。",
       "evidence": "official_documentation",
-      "source": "https://docs.pytorch.org/xla/"
+      "source": "https://docs.cloud.google.com/tpu/docs/pytorch-on-tpu"
     },
     {
       "id": "google-vllm-sglang",
@@ -483,12 +483,12 @@
         "google-tpu7x-ironwood"
       ],
       "layer": "Serving",
-      "name": "vLLM / SGLang TPU backends",
+      "name": "vLLM-TorchTPU / SGLang-TorchTPU",
       "version": null,
       "status": "production",
-      "role": "Cloud TPU 推理文档列出 JAX 与 PyTorch 后端组合：vllm-jax、vllm-torchtpu、sglang-jax、sglang-torchtpu。单个模型仍需检查对应 recipe。",
+      "role": "Google Cloud 文档明确列出两种 TorchTPU serving backend，支持 Qwen、DeepSeek、GLM、Kimi、GPT-OSS、Gemma 4 等开源模型家族；支持 TP/DP/EP/PP/CP、MTP、EAGLE-3、DFlash、DSpark、FP8 KV cache 和 MXFP4/NVFP4 checkpoint。具体模型 recipe 仍需按 TPU generation 与软件版本核实。",
       "evidence": "official_documentation",
-      "source": "https://docs.cloud.google.com/tpu/docs/tpu-inference"
+      "source": "https://docs.cloud.google.com/tpu/docs/pytorch-on-tpu"
     },
     {
       "id": "aws-neuron",
@@ -629,6 +629,34 @@
       "role": "社区维护的 vLLM 硬件插件；README 标注面向 MetaX C-series，Docker 镜像可用，不能据此推断厂商官方支持等级或所有模型覆盖。",
       "evidence": "community_project",
       "source": "https://github.com/MetaX-MACA/vLLM-metax"
+    },
+    {
+      "id": "google-llmd",
+      "vendor": "Google",
+      "productIds": [
+        "google-tpu7x-ironwood"
+      ],
+      "layer": "Distributed Serving / Routing",
+      "name": "llm-d",
+      "version": "CNCF Sandbox project",
+      "status": "production",
+      "role": "Kubernetes fleet-level inference routing and orchestration; prefix-aware routing, disaggregated prefill/decode, MoE sharding and tiered KV cache. It is a system runtime layer, not a device kernel library.",
+      "evidence": "official_documentation",
+      "source": "https://docs.cloud.google.com/tpu/docs/pytorch-on-tpu"
+    },
+    {
+      "id": "google-torchtitan",
+      "vendor": "Google",
+      "productIds": [
+        "google-tpu7x-ironwood"
+      ],
+      "layer": "Training Framework",
+      "name": "TorchTitan on TPU",
+      "version": null,
+      "status": "production",
+      "role": "PyTorch training reference stack with TPU sharding passes, custom kernels and model recipes; documented examples include Llama 3, Qwen 3, MuseGlimmer 30B and Qwen3-235B MoE up to 8,192 TPU7x chips.",
+      "evidence": "official_documentation",
+      "source": "https://docs.cloud.google.com/tpu/docs/pytorch-on-tpu"
     }
   ],
   "evidenceCoverageDefinitions": {
