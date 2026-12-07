@@ -142,7 +142,7 @@ for product in products:
 
 html = (root / "index.html").read_text(encoding="utf-8")
 js = (root / "assets/js/app.js").read_text(encoding="utf-8")
-for marker in ("managementViewButton", "technicalViewButton", "managementBrief", "trendRadarGrid", "newerEdition", "olderEdition", "companyCoverageGrid", "companyCoverageSummary", "companyCoverageSearch", "companyCoverageSegment", "productSearch", "productVendorFilter", "productTypeFilter", "productGrid", "productCompareTable"):
+for marker in ("managementViewButton", "technicalViewButton", "managementBrief", "trendRadarGrid", "newerEdition", "olderEdition", "companyCoverageGrid", "companyCoverageSummary", "companyCoverageSearch", "companyCoverageSegment", "productSearch", "productVendorFilter", "productTypeFilter", "productGrid", "productCompareBar", "productCompareTable", "clearProductCompare", "productCatalogFootnote"):
     require(marker in html and marker in js, f"Missing frontend binding: {marker}")
 require("function renderCompanyCoverage()" in js and "coverage.evidence.push" in js, "Missing company evidence aggregation/rendering")
 require("function renderProductExplorer()" in js and "function renderProductComparison()" in js, "Missing product explorer/comparison rendering")
