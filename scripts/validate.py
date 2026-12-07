@@ -88,8 +88,24 @@ for entry in idx["editions"]:
         source = signal.get("source")
         require(not source or (bool(source.get("label")) and valid_url(source.get("url"))), f"Invalid signal source: {date}")
 
+company_data = read("data/companies.json")
+require(company_data.get("schemaVersion") == 1, "Invalid company watchlist schema")
+companies = company_data.get("companies", [])
+company_names = [company.get("name") for company in companies]
+require(bool(companies) and len(company_names) == len(set(company_names)), "Company watchlist must have unique names")
+aliases_seen = {}
+for company in companies:
+    require(all(company.get(key) for key in ("name", "segment", "region")), f"Invalid company record: {company}")
+    aliases = company.get("aliases", [])
+    require(isinstance(aliases, list) and company["name"] in aliases, f"Company aliases must include canonical name: {company['name']}")
+    for alias in aliases:
+        normalized = alias.strip().lower()
+        require(bool(normalized), f"Empty company alias: {company['name']}")
+        require(normalized not in aliases_seen or aliases_seen[normalized] == company["name"], f"Ambiguous company alias: {alias}")
+        aliases_seen[normalized] = company["name"]
+
 html = (root / "index.html").read_text(encoding="utf-8")
 js = (root / "assets/js/app.js").read_text(encoding="utf-8")
-for marker in ("managementViewButton", "technicalViewButton", "managementBrief", "trendRadarGrid", "newerEdition", "olderEdition"):
+for marker in ("managementViewButton", "technicalViewButton", "managementBrief", "trendRadarGrid", "newerEdition", "olderEdition", "companyCoverageGrid", "companyCoverageSummary"):
     require(marker in html and marker in js, f"Missing frontend binding: {marker}")
-print(f"Validated {len(dates)} daily editions, story quality gates, event tracking and frontend bindings")
+print(f"Validated {len(dates)} daily editions, {len(companies)} company watchlist entries, story quality gates, event tracking and frontend bindings")

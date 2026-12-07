@@ -3,20 +3,41 @@ name: Deploy AI Chip Daily News
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
-  # Avoid interrupting an in-flight Pages deployment while its artifact is being finalized.
-  cancel-in-progress: false
+  group: pages-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  validate:
+    name: Validate archive and frontend
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate daily archive and company registry
+        run: python3 scripts/validate.py
+      - name: Check frontend syntax
+        run: node --check assets/js/app.js
+      - name: Validate JSON files
+        run: |
+          python3 -m json.tool data/index.json >/dev/null
+          python3 -m json.tool data/companies.json >/dev/null
+
   deploy:
+    if: github.event_name != 'pull_request'
+    needs: validate
+    name: Deploy GitHub Pages
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -24,10 +45,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Validate daily archive
-        run: python3 scripts/validate.py
-      - name: Check frontend syntax
-        run: node --check assets/js/app.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:

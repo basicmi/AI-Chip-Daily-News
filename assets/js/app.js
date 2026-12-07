@@ -157,10 +157,12 @@
 
   async function renderTrendRadar() {
     var container = $("#trendRadarGrid");
+    var companyContainer = $("#companyCoverageGrid");
     var editions = (state.index.editions || []).slice(0, 30);
     var themeMap = {};
     var entityMap = {};
     var eventMap = {};
+    var companyRegistry = [];
     function add(map, name, edition, story) {
       if (!name || typeof name !== "string") return;
       var key = name.trim();
@@ -169,6 +171,22 @@
       map[key].dates[edition.date] = true;
       if (map[key].recent.length < 4) map[key].recent.push({date:edition.date,title:story.title});
     }
+    function normalizeEntity(value) {
+      return String(value || "").trim().toLocaleLowerCase().replace(/\s+/g, " ");
+    }
+    var companyResponse = await fetch("data/companies.json", {cache:"no-store"}).catch(function () { return null; });
+    if (companyResponse && companyResponse.ok) {
+      try {
+        var companyData = await companyResponse.json();
+        companyRegistry = Array.isArray(companyData.companies) ? companyData.companies : [];
+      } catch (_) { companyRegistry = []; }
+    }
+    var aliasLookup = {};
+    companyRegistry.forEach(function (company) {
+      (company.aliases || []).concat([company.name]).forEach(function (alias) {
+        aliasLookup[normalizeEntity(alias)] = company;
+      });
+    });
     var results = await Promise.all(editions.map(async function (entry) {
       try {
         var response = await fetch(entry.path, {cache:"no-store"});
@@ -176,16 +194,37 @@
         return {entry:entry, data:await response.json()};
       } catch (_) { return null; }
     }));
+    var companyCoverage = {};
     results.filter(Boolean).forEach(function (result) {
       (result.data.stories || []).forEach(function (story) {
         var themes = Array.isArray(story.themes) && story.themes.length ? story.themes : (story.category ? [story.category] : []);
         themes.forEach(function (theme) { add(themeMap, theme, result.entry, story); });
-        (Array.isArray(story.entities) ? story.entities : []).forEach(function (entity) { add(entityMap, entity, result.entry, story); });
+        (Array.isArray(story.entities) ? story.entities : []).forEach(function (entity) {
+          add(entityMap, entity, result.entry, story);
+          var company = aliasLookup[normalizeEntity(entity)];
+          if (company) {
+            if (!companyCoverage[company.name]) companyCoverage[company.name] = {dates:{}, recent:[]};
+            var coverage = companyCoverage[company.name];
+            coverage.dates[result.entry.date] = true;
+            if (!coverage.recent.some(function (item) { return item.date === result.entry.date; })) {
+              coverage.recent.push({date:result.entry.date,title:story.title});
+            }
+          }
+        });
         if (story.eventId) {
-          if (!eventMap[story.eventId]) eventMap[story.eventId] = {id:story.eventId, title:story.title, stage:story.eventStage || "持续跟踪", dates:{}, timeline:[]};
+          if (!eventMap[story.eventId]) {
+            eventMap[story.eventId] = {id:story.eventId, title:story.title, dates:{}, byDate:{}, latestDate:"", latestStage:"ongoing"};
+          }
           var event = eventMap[story.eventId];
           event.dates[result.entry.date] = true;
-          if (event.timeline.length < 5) event.timeline.push({date:result.entry.date,title:story.title,stage:story.eventStage || "持续跟踪"});
+          if (!event.byDate[result.entry.date]) {
+            event.byDate[result.entry.date] = {date:result.entry.date,title:story.title,stage:story.eventStage || "ongoing"};
+          }
+          if (!event.latestDate || result.entry.date > event.latestDate) {
+            event.latestDate = result.entry.date;
+            event.title = story.title;
+            event.latestStage = story.eventStage || "ongoing";
+          }
         }
       });
     });
@@ -203,7 +242,7 @@
     var events = Object.keys(eventMap).map(function (key) {
       var item = eventMap[key];
       item.editionCount = Object.keys(item.dates).length;
-      item.latestDate = Object.keys(item.dates).sort().reverse()[0];
+      item.timeline = Object.keys(item.byDate).sort().reverse().slice(0,3).map(function (date) { return item.byDate[date]; });
       return item;
     }).sort(function (a,b) { return b.editionCount-a.editionCount || b.latestDate.localeCompare(a.latestDate); }).slice(0,5);
     function cards(items, label) {
@@ -216,14 +255,40 @@
     }
     var eventCards = events.length ? events.map(function (event) {
       var latest = event.timeline[0];
-      var timeline = event.timeline.slice(0,3).map(function (item) {
+      var timeline = event.timeline.map(function (item) {
         return '<li><time>' + escapeHtml(item.date) + '</time><span>' + escapeHtml(stageLabels[item.stage] || item.stage) + '</span></li>';
       }).join("");
-      return '<article class="event-track-card"><div class="event-track-meta"><span>' + event.editionCount + ' 期有更新</span><strong>' + escapeHtml(stageLabels[event.stage] || event.stage) + '</strong></div><h4>' + escapeHtml(event.title) + '</h4><ol>' + timeline + '</ol><a href="?date=' + encodeURIComponent(latest.date) + '">查看最近进展 ↗</a></article>';
+      return '<article class="event-track-card"><div class="event-track-meta"><span>' + event.editionCount + ' 期有更新</span><strong>' + escapeHtml(stageLabels[event.latestStage] || event.latestStage) + '</strong></div><h4>' + escapeHtml(event.title) + '</h4><ol>' + timeline + '</ol><a href="?date=' + encodeURIComponent(latest.date) + '">查看最近进展 ↗</a></article>';
     }).join("") : '<p class="trend-empty">尚无跨日报持续事件。对于持续推进的同一事件，后续日报使用相同 eventId 并更新 eventStage，即可自动形成进展时间线。</p>';
     container.innerHTML = '<div class="trend-group"><div class="trend-group-heading">持续事件 <span>同一 eventId 的跨日报更新</span></div><div class="event-track-grid">' + eventCards + '</div></div>' +
       '<div class="trend-group"><div class="trend-group-heading">主题热度 <span>按出现日报期数</span></div><div class="trend-cards">' + cards(themes,"主题") + '</div></div>' +
       '<div class="trend-group"><div class="trend-group-heading">公司与机构 <span>按出现日报期数</span></div><div class="trend-cards">' + cards(entities,"机构") + '</div></div>';
+
+    var coverageRows = companyRegistry.map(function (company) {
+      var coverage = companyCoverage[company.name] || {dates:{},recent:[]};
+      var dates = Object.keys(coverage.dates).sort().reverse();
+      return {
+        name:company.name, segment:company.segment || "其他", region:company.region || "未分类",
+        editionCount:dates.length, latestDate:dates[0] || "",
+        latest:coverage.recent.length ? coverage.recent[0] : null
+      };
+    });
+    var activeCompanies = coverageRows.filter(function (company) { return company.editionCount > 0; });
+    $("#companyCoverageSummary").textContent = activeCompanies.length + " / " + coverageRows.length + " 家在近 30 期有正式新闻";
+    function companyCard(company) {
+      var latest = company.latest;
+      return '<article class="company-coverage-card' + (company.editionCount ? " has-coverage" : " no-coverage") + '">' +
+        '<div class="company-card-top"><strong>' + escapeHtml(company.name) + '</strong><span>' + escapeHtml(company.region) + '</span></div>' +
+        '<p>' + escapeHtml(company.segment) + '</p>' +
+        (latest ? '<div class="company-card-count">' + company.editionCount + ' <small>期有报道</small></div><time>' + escapeHtml(company.latestDate) + '</time><a href="?date=' + encodeURIComponent(latest.date) + '">' + escapeHtml(latest.title) + ' ↗</a>' :
+          '<div class="company-card-unseen">近 30 期暂无正式收录</div><small>不代表公司没有相关活动</small>') +
+        '</article>';
+    }
+    var activeHtml = activeCompanies.sort(function (a,b) { return b.editionCount-a.editionCount || a.name.localeCompare(b.name); }).map(companyCard).join("");
+    var quietCompanies = coverageRows.filter(function (company) { return company.editionCount === 0; });
+    var quietHtml = quietCompanies.length ? '<details class="company-unseen-details"><summary>查看 ' + quietCompanies.length + ' 家本窗口未见正式收录的监测对象</summary><div class="company-coverage-grid">' + quietCompanies.map(companyCard).join("") + '</div></details>' : "";
+    companyContainer.innerHTML = activeHtml ? '<div class="company-coverage-grid">' + activeHtml + '</div>' + quietHtml :
+      '<p class="trend-empty">近 30 期正式新闻尚未覆盖监测名单中的公司。随着日报持续积累，这里会按有来源支持的新闻自动更新；当前未覆盖不代表公司没有活动。</p>' + quietHtml;
   }
 
   function renderEditionNavigation() {
