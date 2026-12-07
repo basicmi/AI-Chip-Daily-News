@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var state = { index: null, edition: null, category: "all", query: "", readingView: "management" };
+  var state = { index: null, edition: null, category: "all", query: "", readingView: "management", companyCoverageRows: [], companyQuery: "", companySegment: "all" };
   var $ = function (selector) { return document.querySelector(selector); };
 
   function escapeHtml(value) {
@@ -203,11 +203,18 @@
           add(entityMap, entity, result.entry, story);
           var company = aliasLookup[normalizeEntity(entity)];
           if (company) {
-            if (!companyCoverage[company.name]) companyCoverage[company.name] = {dates:{}, recent:[]};
+            if (!companyCoverage[company.name]) companyCoverage[company.name] = {dates:{}, evidence:[]};
             var coverage = companyCoverage[company.name];
             coverage.dates[result.entry.date] = true;
-            if (!coverage.recent.some(function (item) { return item.date === result.entry.date; })) {
-              coverage.recent.push({date:result.entry.date,title:story.title});
+            var storyId = story.id || story.title;
+            if (!coverage.evidence.some(function (item) { return item.id === storyId && item.date === result.entry.date; })) {
+              coverage.evidence.push({
+                id:storyId, date:result.entry.date, title:story.title, category:story.category || "技术动态",
+                summary:Array.isArray(story.summary) ? story.summary.join(" ") : (story.summary || ""),
+                whyItMatters:story.whyItMatters || "", impact:story.impact || "",
+                themes:Array.isArray(story.themes) ? story.themes : [],
+                sources:Array.isArray(story.sources) ? story.sources : []
+              });
             }
           }
         });
@@ -264,31 +271,71 @@
       '<div class="trend-group"><div class="trend-group-heading">主题热度 <span>按出现日报期数</span></div><div class="trend-cards">' + cards(themes,"主题") + '</div></div>' +
       '<div class="trend-group"><div class="trend-group-heading">公司与机构 <span>按出现日报期数</span></div><div class="trend-cards">' + cards(entities,"机构") + '</div></div>';
 
-    var coverageRows = companyRegistry.map(function (company) {
-      var coverage = companyCoverage[company.name] || {dates:{},recent:[]};
+    state.companyCoverageRows = companyRegistry.map(function (company) {
+      var coverage = companyCoverage[company.name] || {dates:{},evidence:[]};
+      var evidence = coverage.evidence.slice().sort(function (a,b) { return b.date.localeCompare(a.date); });
       var dates = Object.keys(coverage.dates).sort().reverse();
       return {
-        name:company.name, segment:company.segment || "其他", region:company.region || "未分类",
-        editionCount:dates.length, latestDate:dates[0] || "",
-        latest:coverage.recent.length ? coverage.recent[0] : null
+        name:company.name, aliases:company.aliases || [], segment:company.segment || "其他", region:company.region || "未分类",
+        editionCount:dates.length, storyCount:evidence.length, latestDate:dates[0] || "", evidence:evidence
       };
     });
-    var activeCompanies = coverageRows.filter(function (company) { return company.editionCount > 0; });
-    $("#companyCoverageSummary").textContent = activeCompanies.length + " / " + coverageRows.length + " 家在近 30 期有正式新闻";
-    function companyCard(company) {
-      var latest = company.latest;
-      return '<article class="company-coverage-card' + (company.editionCount ? " has-coverage" : " no-coverage") + '">' +
-        '<div class="company-card-top"><strong>' + escapeHtml(company.name) + '</strong><span>' + escapeHtml(company.region) + '</span></div>' +
-        '<p>' + escapeHtml(company.segment) + '</p>' +
-        (latest ? '<div class="company-card-count">' + company.editionCount + ' <small>期有报道</small></div><time>' + escapeHtml(company.latestDate) + '</time><a href="?date=' + encodeURIComponent(latest.date) + '">' + escapeHtml(latest.title) + ' ↗</a>' :
-          '<div class="company-card-unseen">近 30 期暂无正式收录</div><small>不代表公司没有相关活动</small>') +
-        '</article>';
+    var segmentSelect = $("#companyCoverageSegment");
+    var segments = Array.from(new Set(state.companyCoverageRows.map(function (company) { return company.segment; }))).sort();
+    segmentSelect.innerHTML = '<option value="all">全部产业环节</option>' + segments.map(function (segment) {
+      return '<option value="' + escapeHtml(segment) + '">' + escapeHtml(segment) + '</option>';
+    }).join("");
+    renderCompanyCoverage();
+  }
+
+  function renderCompanyCoverage() {
+    var container = $("#companyCoverageGrid");
+    var rows = state.companyCoverageRows || [];
+    var query = String(state.companyQuery || "").trim().toLocaleLowerCase();
+    var filtered = rows.filter(function (company) {
+      if (state.companySegment !== "all" && company.segment !== state.companySegment) return false;
+      var text = [company.name, company.aliases.join(" "), company.segment, company.region].concat(company.evidence.map(function (item) {
+        return [item.title,item.category,item.summary,item.whyItMatters,item.impact,(item.themes || []).join(" ")].join(" ");
+      })).join(" ").toLocaleLowerCase();
+      return !query || text.indexOf(query) >= 0;
+    });
+    var active = filtered.filter(function (company) { return company.storyCount > 0; }).sort(function (a,b) {
+      return b.editionCount-a.editionCount || b.storyCount-a.storyCount || a.name.localeCompare(b.name);
+    });
+    var quiet = filtered.filter(function (company) { return company.storyCount === 0; }).sort(function (a,b) { return a.name.localeCompare(b.name); });
+    var activeCount = rows.filter(function (company) { return company.storyCount > 0; }).length;
+    var evidenceCount = rows.reduce(function (sum, company) { return sum + company.storyCount; }, 0);
+    $("#companyCoverageSummary").textContent = activeCount + " / " + rows.length + " 家有正式报道 · " + evidenceCount + " 条公司关联证据";
+    function evidenceItem(item) {
+      var summary = item.summary || item.whyItMatters || item.impact;
+      var themes = (item.themes || []).map(function (theme) { return '<span class="company-evidence-theme">' + escapeHtml(theme) + '</span>'; }).join("");
+      var sources = (item.sources || []).filter(function (source) { return source.url && safeUrl(source.url); }).map(function (source) {
+        return '<a href="' + escapeHtml(safeUrl(source.url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(source.label || "来源") + ' ↗</a>';
+      }).join("");
+      return '<li class="company-evidence-item"><div class="company-evidence-meta"><time>' + escapeHtml(item.date) + '</time><span>' + escapeHtml(item.category) + '</span></div>' +
+        '<a class="company-evidence-title" href="?date=' + encodeURIComponent(item.date) + '">' + escapeHtml(item.title) + ' ↗</a>' +
+        (summary ? '<p>' + escapeHtml(summary) + '</p>' : "") + (themes ? '<div class="company-evidence-themes">' + themes + '</div>' : "") +
+        (sources ? '<div class="company-evidence-sources">' + sources + '</div>' : "") + '</li>';
     }
-    var activeHtml = activeCompanies.sort(function (a,b) { return b.editionCount-a.editionCount || a.name.localeCompare(b.name); }).map(companyCard).join("");
-    var quietCompanies = coverageRows.filter(function (company) { return company.editionCount === 0; });
-    var quietHtml = quietCompanies.length ? '<details class="company-unseen-details"><summary>查看 ' + quietCompanies.length + ' 家本窗口未见正式收录的监测对象</summary><div class="company-coverage-grid">' + quietCompanies.map(companyCard).join("") + '</div></details>' : "";
-    companyContainer.innerHTML = activeHtml ? '<div class="company-coverage-grid">' + activeHtml + '</div>' + quietHtml :
-      '<p class="trend-empty">近 30 期正式新闻尚未覆盖监测名单中的公司。随着日报持续积累，这里会按有来源支持的新闻自动更新；当前未覆盖不代表公司没有活动。</p>' + quietHtml;
+    function companyCard(company) {
+      if (!company.storyCount) {
+        return '<article class="company-coverage-card no-coverage"><div class="company-card-top"><strong>' + escapeHtml(company.name) + '</strong><span>' + escapeHtml(company.region) + '</span></div><p>' + escapeHtml(company.segment) + '</p><div class="company-card-unseen">近 30 期暂无正式新闻证据</div><small>待跟踪线索不计入此统计</small></article>';
+      }
+      var latest = company.evidence[0];
+      var recent = company.evidence.slice(0,5).map(evidenceItem).join("");
+      return '<article class="company-coverage-card has-coverage"><div class="company-card-top"><strong>' + escapeHtml(company.name) + '</strong><span>' + escapeHtml(company.region) + '</span></div>' +
+        '<p>' + escapeHtml(company.segment) + '</p><div class="company-card-metrics"><strong>' + company.editionCount + '<small> 期有报道</small></strong><strong>' + company.storyCount + '<small> 条新闻</small></strong></div>' +
+        '<time>最近更新：' + escapeHtml(company.latestDate) + '</time><a class="company-card-latest" href="?date=' + encodeURIComponent(latest.date) + '">' + escapeHtml(latest.title) + ' ↗</a>' +
+        '<details class="company-evidence-details"><summary>查看证据时间线（最近 ' + Math.min(company.storyCount,5) + ' 条）</summary><ol>' + recent + '</ol></details></article>';
+    }
+    if (!filtered.length) {
+      container.innerHTML = '<p class="trend-empty">没有匹配的监测公司。请调整搜索词或产业环节。</p>';
+      return;
+    }
+    var activeHtml = active.map(companyCard).join("");
+    var quietHtml = quiet.length ? '<details class="company-unseen-details"><summary>查看 ' + quiet.length + ' 家当前筛选范围内暂无正式报道的公司</summary><div class="company-coverage-grid">' + quiet.map(companyCard).join("") + '</div></details>' : "";
+    container.innerHTML = (activeHtml ? '<div class="company-coverage-grid">' + activeHtml + '</div>' : '<p class="trend-empty">当前筛选范围内，近 30 期尚无正式新闻证据。线索与背景回顾不会计入。</p>') + quietHtml;
+  }
   }
 
   function renderEditionNavigation() {
@@ -395,6 +442,15 @@
   $("#categoryFilter").addEventListener("change", function (event) {
     state.category = event.target.value;
     if (state.edition) renderStories();
+  });
+
+  $("#companyCoverageSearch").addEventListener("input", function (event) {
+    state.companyQuery = event.target.value;
+    renderCompanyCoverage();
+  });
+  $("#companyCoverageSegment").addEventListener("change", function (event) {
+    state.companySegment = event.target.value;
+    renderCompanyCoverage();
   });
 
   load();
