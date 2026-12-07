@@ -105,7 +105,13 @@
             <div><span class="section-kicker">COMPANY COVERAGE</span><h3 id="companyCoverageTitle">重点公司情报覆盖</h3></div>
             <span id="companyCoverageSummary" class="brief-reading-time">近 30 期正式新闻</span>
           </div>
-          <p class="company-coverage-note">显示日报对固定监测名单的实际报道覆盖，不代表公司实力、市场份额或技术排名。没有记录仅表示本日报窗口内未收录相关正式新闻。</p>
+          <p class="company-coverage-note">只从最近 30 期正式新闻提取可追溯证据；待核实线索、背景回顾和未被正文明确涉及的公司不计入。报道次数不代表公司实力、市场份额或技术排名。</p>
+          <div class="company-coverage-controls">
+            <label class="sr-only" for="companyCoverageSearch">搜索公司或相关报道</label>
+            <input id="companyCoverageSearch" type="search" placeholder="搜索公司、产品或报道…" autocomplete="off">
+            <label class="sr-only" for="companyCoverageSegment">按产业环节筛选</label>
+            <select id="companyCoverageSegment"><option value="all">全部产业环节</option></select>
+          </div>
           <div id="companyCoverageGrid" class="company-coverage-grid"><p class="trend-loading">正在汇总公司与机构报道…</p></div>
         </section>
 
