@@ -336,7 +336,6 @@
     var quietHtml = quiet.length ? '<details class="company-unseen-details"><summary>查看 ' + quiet.length + ' 家当前筛选范围内暂无正式报道的公司</summary><div class="company-coverage-grid">' + quiet.map(companyCard).join("") + '</div></details>' : "";
     container.innerHTML = (activeHtml ? '<div class="company-coverage-grid">' + activeHtml + '</div>' : '<p class="trend-empty">当前筛选范围内，近 30 期尚无正式新闻证据。线索与背景回顾不会计入。</p>') + quietHtml;
   }
-  }
 
   function renderEditionNavigation() {
     var editions = state.index.editions || [];
