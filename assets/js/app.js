@@ -172,7 +172,7 @@
       if (map[key].recent.length < 4) map[key].recent.push({date:edition.date,title:story.title});
     }
     function normalizeEntity(value) {
-      return String(value || "").trim().toLocaleLowerCase().replace(/\\s+/g, " ");
+      return String(value || "").trim().toLocaleLowerCase().replace(/\s+/g, " ");
     }
     var companyResponse = await fetch("data/companies.json", {cache:"no-store"}).catch(function () { return null; });
     if (companyResponse && companyResponse.ok) {
