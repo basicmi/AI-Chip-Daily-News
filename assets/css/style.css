@@ -537,3 +537,60 @@ body[data-reading-view="technical"] #researchNote{display:block}
 }
 
 .technology-explorer-content.benchmark-view{display:block}
+
+
+/* V1.1 evidence explorer and claim-to-source traceability */
+.evidence-explorer{margin:0 0 28px;padding:18px;background:#fff;border:1px solid #e1e7ea;border-radius:5px}
+.evidence-explorer-note,.evidence-explorer-footnote{margin:8px 0 13px;color:#78858c;font-size:10px;line-height:1.75}
+.evidence-health-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.evidence-health-card{min-width:0;padding:11px 12px;background:#f7f9fa;border:1px solid #e5ebee;border-radius:4px}
+.evidence-health-card span{display:block;color:#77868e;font-size:9px}
+.evidence-health-card strong{display:block;margin:5px 0 2px;color:#29485f;font-size:23px;font-weight:700;font-variant-numeric:tabular-nums}
+.evidence-health-card small{display:block;color:#8b969c;font-size:9px;line-height:1.5}
+.evidence-explorer-controls{display:grid;grid-template-columns:minmax(180px,1fr) 190px 160px;gap:8px;margin:12px 0}
+.evidence-explorer-controls input,.evidence-explorer-controls select{min-width:0;min-height:37px;padding:7px 10px;border:1px solid #dce3e7;border-radius:3px;background:#fff;color:#3e5361;font-size:11px}
+.evidence-explorer-controls input:focus,.evidence-explorer-controls select:focus{outline:2px solid #9bb4c4;outline-offset:1px}
+.evidence-results-heading{display:flex;justify-content:space-between;gap:10px;margin:11px 0;color:#7b8990;font-size:9px}
+.evidence-results-heading span:first-child{color:#4c687c;font-weight:650}
+.evidence-explorer-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;min-width:0}
+.evidence-card{min-width:0;padding:12px;background:#f9fbfc;border:1px solid #e4eaed;border-radius:4px}
+.evidence-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.evidence-kind{color:#74858e;font-size:9px;letter-spacing:.025em}
+.evidence-status{flex:0 0 auto;padding:4px 7px;border-radius:3px;font-size:9px;white-space:nowrap;background:#f1f0e9;color:#81734d}
+.evidence-status-verified{background:#e8f1ec;color:#50745e}
+.evidence-status-needs_review{background:#f5eee3;color:#8a6c39}
+.evidence-status-retired{background:#eef0f1;color:#77828a}
+.evidence-card h4{margin:7px 0 5px;color:#29485f;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.evidence-claim{margin:0;color:#415d70;font-size:11px;line-height:1.65;overflow-wrap:anywhere}
+.evidence-context{margin:6px 0 0;color:#78868e;font-size:9px;line-height:1.65;overflow-wrap:anywhere}
+.evidence-source-meta{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid #e7edef;color:#7c8990;font-size:9px}
+.evidence-source-meta span{min-width:0;overflow-wrap:anywhere}
+.evidence-review-meta{margin-top:5px;color:#8a969c;font-size:9px;line-height:1.5}
+.evidence-card-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:9px}
+.evidence-card-actions a{color:#527a96;font-size:10px;text-decoration:underline;text-decoration-color:#cad7df;text-underline-offset:2px}
+.evidence-reference-details{margin-top:9px;padding-top:7px;border-top:1px solid #e7edef;color:#7b8990;font-size:9px}
+.evidence-reference-details summary{cursor:pointer;color:#6b8291}
+.evidence-reference-details p{margin:5px 0;line-height:1.5;overflow-wrap:anywhere}
+.evidence-reference-details .evidence-url{color:#88949a;word-break:break-all}
+@media(max-width:850px){
+ .evidence-explorer-content{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ .evidence-explorer{padding:13px}
+ .evidence-health-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .evidence-health-card{padding:10px}
+ .evidence-health-card span{font-size:10px}
+ .evidence-health-card strong{font-size:22px}
+ .evidence-health-card small{font-size:10px}
+ .evidence-explorer-controls{grid-template-columns:1fr;gap:7px}
+ .evidence-explorer-controls input,.evidence-explorer-controls select{width:100%;min-height:43px;font-size:15px}
+ .evidence-results-heading{align-items:flex-start;flex-direction:column;gap:3px;font-size:10px}
+ .evidence-card{padding:11px}
+ .evidence-kind,.evidence-status,.evidence-source-meta,.evidence-review-meta{font-size:10px}
+ .evidence-card h4{font-size:15px}
+ .evidence-claim{font-size:13px;line-height:1.7}
+ .evidence-context{font-size:11px}
+ .evidence-card-actions a{font-size:12px}
+ .evidence-reference-details{font-size:11px}
+ .evidence-explorer-note,.evidence-explorer-footnote{font-size:11px;line-height:1.75}
+}
