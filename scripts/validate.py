@@ -189,6 +189,7 @@ benchmark_id_set = set(benchmark_ids)
 for item in benchmark_results:
     require(all(item.get(key) is not None for key in ("id", "benchmarkId", "publishedAt", "submitter", "system", "accelerator", "acceleratorCount", "nodeCount", "model", "dataset", "concurrency", "systemTps", "ttftP90ms", "interactivityTps", "systemPowerKw", "powerMethod", "verification", "url")), f"Incomplete benchmark result: {item.get('id')}")
     require(item.get("benchmarkId") in benchmark_id_set and valid_date(item.get("publishedAt")), f"Invalid benchmark result metadata: {item.get('id')}")
+    require(item.get("productId") is None or item.get("productId") in product_id_set, f"Unknown benchmark product binding: {item.get('id')}")
     require(valid_url(item.get("url")), f"Invalid benchmark result URL: {item.get('id')}")
     for key in ("acceleratorCount", "nodeCount", "concurrency", "systemTps", "ttftP90ms", "interactivityTps", "systemPowerKw"):
         require(isinstance(item.get(key), (int, float)) and item[key] > 0, f"Invalid benchmark metric {key}: {item.get('id')}")
