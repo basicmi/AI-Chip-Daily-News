@@ -100,7 +100,7 @@ def collect_references():
         edition_data = read_json(edition.get("path", ""))
         for story in edition_data.get("stories", []):
             for source_index, source in enumerate(story.get("sources", [])):
-                add(source.get("url"), "news_story", story.get("id"),
+                add(source.get("url"), "news_story", str(edition.get("date")) + ":" + str(story.get("id")),
                     f"sources.{source_index}", story.get("title"))
 
     return expected
@@ -155,8 +155,13 @@ def main():
         require(all(source.get(key) for key in ("id", "publisher", "sourceClass", "verificationStatus")),
                 f"Incomplete source registry entry: {source_id}")
         require(valid_url(source.get("url")), f"Invalid source registry URL: {source_id}")
+        require(urlparse(source["url"]).hostname.lower() == source["publisher"].lower(),
+                f"Publisher must match source URL host: {source_id}")
         require(source.get("sourceClass") in VALID_CLASSES, f"Invalid source class: {source_id}")
         require(source.get("verificationStatus") in VALID_STATUSES, f"Invalid verification status: {source_id}")
+        require(isinstance(source.get("sourceTypes", []), list) and
+                all(isinstance(value, str) and value.strip() for value in source.get("sourceTypes", [])),
+                f"Invalid sourceTypes: {source_id}")
         interval = source.get("reviewIntervalDays")
         require(isinstance(interval, int) and not isinstance(interval, bool) and interval > 0,
                 f"Invalid reviewIntervalDays: {source_id}")
@@ -165,6 +170,11 @@ def main():
         parse_date(source.get("nextReviewAt"), f"{source_id}.nextReviewAt", allow_none=True)
         if source["verificationStatus"] == "verified":
             require(last_verified is not None, f"Verified source must have lastVerifiedAt: {source_id}")
+            require(last_verified <= today, f"lastVerifiedAt cannot be in the future: {source_id}")
+            next_review = parse_date(source.get("nextReviewAt"),
+                                     f"{source_id}.nextReviewAt", allow_none=True)
+            require(next_review is None or next_review > last_verified,
+                    f"nextReviewAt must be after lastVerifiedAt: {source_id}")
         refs = source.get("references", [])
         require(bool(refs), f"Orphan source registry entry has no references: {source_id}")
         for ref in refs:
