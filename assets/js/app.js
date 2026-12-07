@@ -199,6 +199,7 @@
     }
     var themes = sorted(themeMap);
     var entities = sorted(entityMap);
+    var stageLabels = {announced:"已宣布",validation:"验证中",sampling:"送样",production:"量产",deployment:"客户部署",financials:"财务兑现",regulatory:"监管进展",ongoing:"持续观察"};
     var events = Object.keys(eventMap).map(function (key) {
       var item = eventMap[key];
       item.editionCount = Object.keys(item.dates).length;
@@ -216,9 +217,9 @@
     var eventCards = events.length ? events.map(function (event) {
       var latest = event.timeline[0];
       var timeline = event.timeline.slice(0,3).map(function (item) {
-        return '<li><time>' + escapeHtml(item.date) + '</time><span>' + escapeHtml(item.stage) + '</span></li>';
+        return '<li><time>' + escapeHtml(item.date) + '</time><span>' + escapeHtml(stageLabels[item.stage] || item.stage) + '</span></li>';
       }).join("");
-      return '<article class="event-track-card"><div class="event-track-meta"><span>' + event.editionCount + ' 期有更新</span><strong>' + escapeHtml(event.stage) + '</strong></div><h4>' + escapeHtml(event.title) + '</h4><ol>' + timeline + '</ol><a href="?date=' + encodeURIComponent(latest.date) + '">查看最近进展 ↗</a></article>';
+      return '<article class="event-track-card"><div class="event-track-meta"><span>' + event.editionCount + ' 期有更新</span><strong>' + escapeHtml(stageLabels[event.stage] || event.stage) + '</strong></div><h4>' + escapeHtml(event.title) + '</h4><ol>' + timeline + '</ol><a href="?date=' + encodeURIComponent(latest.date) + '">查看最近进展 ↗</a></article>';
     }).join("") : '<p class="trend-empty">尚无跨日报持续事件。对于持续推进的同一事件，后续日报使用相同 eventId 并更新 eventStage，即可自动形成进展时间线。</p>';
     container.innerHTML = '<div class="trend-group"><div class="trend-group-heading">持续事件 <span>同一 eventId 的跨日报更新</span></div><div class="event-track-grid">' + eventCards + '</div></div>' +
       '<div class="trend-group"><div class="trend-group-heading">主题热度 <span>按出现日报期数</span></div><div class="trend-cards">' + cards(themes,"主题") + '</div></div>' +
