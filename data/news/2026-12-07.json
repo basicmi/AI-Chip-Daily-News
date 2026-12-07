@@ -5,7 +5,7 @@
   "window": "2026-12-06 09:08 — 2026-12-07 09:08（北京时间）",
   "title": "AI 芯片每日简报",
   "subtitle": "面向 AI 芯片与系统架构研发",
-  "executiveSummary": "今日重点观察 DRAM 制造对 EUV 设备需求的潜在影响，以及 Hyperscaler 自研 ASIC 的产品路线收敛。两项均为待核实线索，正式重大新增新闻为 0 条。",
+  "executiveSummary": "本期未核实到重大新增新闻。为方便阅读与观察版式，展示两项早间待核实线索及三项本周技术回顾，均不计入正式新闻。",
   "emptyMessage": "今日无更多高置信度重要信号。当天不足 5 条真正重要的消息时，宁可少报，不以低价值信息凑数。",
   "stories": [],
   "signals": [
@@ -18,7 +18,9 @@
       "source": {
         "label": "早间简报所列产业新闻汇总（待核实）",
         "url": "https://www.readaitime.com/digests/2026-12-07"
-      }
+      },
+      "visual": "memory",
+      "category": "DRAM / EUV"
     },
     {
       "title": "TPU 与 Trainium 的产品线分化及软件统一",
@@ -29,9 +31,50 @@
       "source": {
         "label": "AWS Trainium 产品入口（背景资料）",
         "url": "https://aws.amazon.com/machine-learning/trainium/"
+      },
+      "visual": "compute",
+      "category": "GPU / ASIC"
+    },
+    {
+      "title": "Persistent Kernel：模型级执行优化值得持续研究",
+      "status": "本周回顾 · 非今日新增",
+      "category": "Compiler / Kernel",
+      "visual": "kernel",
+      "note": "轻量 MoE 的细粒度算子执行可能使调度和同步开销占比上升。此条为此前日报中的研究主题回顾，不代表今天发布了新的性能结果。",
+      "whyItMatters": "减少调度开销可以改善低批量推理延迟。",
+      "impact": "比较 Persistent Kernel、Graph Replay 与普通算子执行的 TPOT、占用率和同步开销。",
+      "source": {
+        "label": "AMD ROCm 官方文档（背景资料）",
+        "url": "https://rocm.docs.amd.com/"
+      }
+    },
+    {
+      "title": "超大 Chiplet 封装：计算与 HBM 的物理集成",
+      "status": "本周回顾 · 非今日新增",
+      "category": "先进封装",
+      "visual": "package",
+      "note": "此前简报关注 EMIB 等多芯片集成技术。今天未获得新的量产证据，此处仅展示已有研究方向。",
+      "whyItMatters": "封装面积、互联密度、供电和散热共同限制系统规模。",
+      "impact": "在架构探索中联合评估 HBM 数量、Die-to-Die 带宽、良率和热设计。",
+      "source": {
+        "label": "Intel Foundry（背景资料）",
+        "url": "https://www.intel.com/content/www/us/en/foundry/overview.html"
+      }
+    },
+    {
+      "title": "P/D 异构推理：从资源池分离走向专用硬件",
+      "status": "本周回顾 · 非今日新增",
+      "category": "Serving / Runtime",
+      "visual": "system",
+      "note": "Prefill 与 Decode 的计算和存储需求不同，适合研究异构资源池。此条为技术专题回顾，不是今日新产品公告。",
+      "whyItMatters": "不同阶段的硬件专业化可能改善端到端效率，但存在状态传输成本。",
+      "impact": "使用 TTFT、TPOT、Goodput 和服务成本评估不同资源池比例。",
+      "source": {
+        "label": "NVIDIA Dynamo 开源项目（背景资料）",
+        "url": "https://github.com/ai-dynamo/dynamo"
       }
     }
   ],
   "researchNote": "硬件专业化、软件统一化：重点研究模型图分割、Compiler Lowering、设备侧调度及 SRAM/HBM 容量配比。此处为研发判断，不是厂商已经确认的产品路线。继续跟踪 InferenceX 的 TTFT、TPOT、吞吐和成本。",
-  "editorialNote": "本页整理自 2026-12-07 早间简报，未进行第二轮实时新闻检索。"
+  "editorialNote": "早间简报整理与本周技术回顾；未进行第二轮实时检索。示意图非产品实拍。"
 }
