@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172f49">
+  <meta name="description" content="面向 AI 芯片与系统架构研发的每日技术情报。">
+  <title>AI Chip Daily News</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="AI Chip Daily News 首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span><strong>AI CHIP</strong><small>DAILY NEWS</small></span>
+      </a>
+      <nav class="top-nav" aria-label="主导航">
+        <a class="active" href="./">每日简报</a>
+        <a href="#archive">历史档案</a>
+        <a href="https://github.com/basicmi/AI-Chip-Daily-News" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="masthead">
+      <div class="masthead-copy">
+        <div class="eyebrow"><span class="live-dot"></span> RESEARCH BRIEFING <span class="eyebrow-divider">/</span> 芯片开发者视角</div>
+        <h1>AI 芯片每日简报</h1>
+        <p class="masthead-subtitle">关注真正改变技术路线、系统效率与产业格局的信号。</p>
+      </div>
+      <div class="masthead-meta">
+        <span class="meta-label">LATEST EDITION</span>
+        <strong id="latestDate">—</strong>
+        <span id="latestWindow">过去 24 小时</span>
+      </div>
+    </section>
+
+    <section class="overview" aria-label="本期概览">
+      <div class="overview-item"><span class="overview-label">收录新闻</span><strong id="storyCount">—</strong><small>高价值新增信息</small></div>
+      <div class="overview-item"><span class="overview-label">高置信度</span><strong id="highConfidenceCount">—</strong><small>有一手证据支持</small></div>
+      <div class="overview-item"><span class="overview-label">待跟踪线索</span><strong id="signalCount">—</strong><small>尚待进一步核实</small></div>
+      <div class="overview-note"><span class="note-kicker">EDITORIAL RULE</span><p>宁缺毋滥。当天不足 5 条重要消息时，不以低价值内容凑数。</p></div>
+    </section>
+
+    <div class="content-layout">
+      <aside class="sidebar" id="archive">
+        <div class="sidebar-heading"><span>ARCHIVE</span><span class="sidebar-rule"></span></div>
+        <h2>历史简报</h2>
+        <label class="archive-search-label" for="archiveSearch">按日期或标题查找</label>
+        <input id="archiveSearch" class="archive-search" type="search" placeholder="搜索历史简报…" autocomplete="off">
+        <div id="archiveList" class="archive-list"><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+        <div class="sidebar-foot">每日更新 · 全球视角 · 一手来源优先</div>
+      </aside>
+
+      <section class="edition" aria-live="polite">
+        <div class="edition-heading">
+          <div>
+            <div class="section-kicker">DAILY INTELLIGENCE</div>
+            <h2 id="editionTitle">正在载入今日简报…</h2>
+            <p id="editionSubtitle" class="edition-subtitle"></p>
+          </div>
+          <div class="edition-date" id="editionDate">—</div>
+        </div>
+
+        <div class="executive-summary" id="executiveSummary">
+          <span class="summary-label">本期核心观察</span>
+          <p>正在载入内容…</p>
+        </div>
+
+        <div class="section-toolbar">
+          <div><span class="section-kicker">THE SIGNALS</span><h3>重要消息</h3></div>
+          <div class="toolbar-controls">
+            <label class="sr-only" for="newsSearch">搜索本期新闻</label>
+            <input id="newsSearch" class="news-search" type="search" placeholder="搜索本期…" autocomplete="off">
+            <select id="categoryFilter" aria-label="按领域筛选"><option value="all">全部领域</option></select>
+          </div>
+        </div>
+
+        <div id="storiesGrid" class="stories-grid"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-symbol">—</div>
+          <h3>今日无更多高置信度重要信号</h3>
+          <p>本期没有达到收录门槛的新增消息。我们选择保持空白，而不是用低价值信息填满版面。</p>
+        </div>
+
+        <section id="signalsSection" class="signals-section" hidden>
+          <div class="section-toolbar signal-toolbar">
+            <div><span class="section-kicker">WATCHLIST</span><h3>值得继续跟踪</h3></div>
+            <span class="watchlist-note">线索不等于已确认事实</span>
+          </div>
+          <div id="signalsList" class="signals-list"></div>
+        </section>
+
+        <section class="research-note" id="researchNote" hidden>
+          <span class="section-kicker">RESEARCHER'S NOTE</span>
+          <h3>研发观察</h3>
+          <p id="researchNoteText"></p>
+        </section>
+
+        <div class="edition-footer">
+          <span id="editionWindow"></span>
+          <a href="https://github.com/basicmi/AI-Chip-Daily-News" target="_blank" rel="noopener">查看项目与数据规范 ↗</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner"><span>AI CHIP DAILY NEWS</span><span>Independent technical intelligence · Built for chip & systems research</span></div>
+  </footer>
+</body>
+</html>
