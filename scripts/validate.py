@@ -152,6 +152,10 @@ for profile in technology_data.get("architectureProfiles", []):
     require(bool(profile.get("architecture")) and bool(profile.get("compute", {}).get("engine")), f"Incomplete architecture profile: {profile.get('productId')}")
     require(profile.get("evidenceCoverage") in {"high", "medium", "limited"}, f"Invalid evidence coverage: {profile.get('productId')}")
     require(bool(profile.get("sources")) and all(valid_url(url) for url in profile["sources"]), f"Invalid architecture source: {profile.get('productId')}")
+for profile in technology_data.get("architectureProfiles", []):
+    interconnect = profile.get("interconnect", {})
+    require(interconnect.get("perAccelerator") is None or bool(interconnect.get("bandwidthScope")), f"Interconnect bandwidth must declare scope: {profile.get('productId')}")
+
 software_components = technology_data.get("softwareComponents", [])
 software_ids = [item.get("id") for item in software_components]
 require(bool(software_ids) and len(software_ids) == len(set(software_ids)), "Software component IDs must be unique")
