@@ -90,6 +90,7 @@ for entry in idx["editions"]:
 
 company_data = read("data/companies.json")
 require(company_data.get("schemaVersion") == 1, "Invalid company watchlist schema")
+require(company_data.get("windowDays") == 30, "Company coverage window must be 30 editions")
 companies = company_data.get("companies", [])
 company_names = [company.get("name") for company in companies]
 require(bool(companies) and len(company_names) == len(set(company_names)), "Company watchlist must have unique names")
@@ -106,6 +107,7 @@ for company in companies:
 
 html = (root / "index.html").read_text(encoding="utf-8")
 js = (root / "assets/js/app.js").read_text(encoding="utf-8")
-for marker in ("managementViewButton", "technicalViewButton", "managementBrief", "trendRadarGrid", "newerEdition", "olderEdition", "companyCoverageGrid", "companyCoverageSummary"):
+for marker in ("managementViewButton", "technicalViewButton", "managementBrief", "trendRadarGrid", "newerEdition", "olderEdition", "companyCoverageGrid", "companyCoverageSummary", "companyCoverageSearch", "companyCoverageSegment"):
     require(marker in html and marker in js, f"Missing frontend binding: {marker}")
-print(f"Validated {len(dates)} daily editions, {len(companies)} company watchlist entries, story quality gates, event tracking and frontend bindings")
+require("function renderCompanyCoverage()" in js and "coverage.evidence.push" in js, "Missing company evidence aggregation/rendering")
+print(f"Validated {len(dates)} daily editions, {len(companies)} company watchlist entries, company evidence explorer, story quality gates, event tracking and frontend bindings")
