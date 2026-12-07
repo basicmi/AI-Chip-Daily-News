@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "latest": "2026-12-07",
+  "editions": [
+    {
+      "date": "2026-12-07",
+      "title": "AI 芯片每日简报",
+      "summary": "本期没有达到正式收录门槛的高置信度新增事件。",
+      "path": "data/news/2026-12-07.json",
+      "storyCount": 0
+    }
+  ]
+}
