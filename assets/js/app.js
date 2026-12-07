@@ -130,6 +130,7 @@
     setText("#storyCount", (edition.stories || []).length);
     setText("#highConfidenceCount", (edition.stories || []).filter(function (story) { return story.confidence === "high"; }).length);
     setText("#signalCount", (edition.signals || []).length);
+    if (edition.editorialNote) { $("#editionWindow").textContent += " · " + edition.editorialNote; }
     if (edition.researchNote) {
       $("#researchNote").hidden = false;
       setText("#researchNoteText", edition.researchNote);
