@@ -443,3 +443,6 @@ body[data-reading-view="technical"] #researchNote{display:block}
  .subtle-button{font-size:11px}
  .product-compare-hint{font-size:11px;line-height:1.7}
 }
+
+.product-spec-list li small a{color:#527a96;text-decoration:underline;text-decoration-color:#cad7df;text-underline-offset:2px;white-space:nowrap}
+@media(max-width:650px){.product-spec-list li small a{font-size:10px}}
