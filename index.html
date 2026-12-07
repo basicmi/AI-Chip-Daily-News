@@ -70,6 +70,24 @@
           <p>正在载入内容…</p>
         </div>
 
+        <div class="reading-switch" role="group" aria-label="选择阅读层次">
+          <button type="button" id="managementViewButton" class="reading-mode active" aria-pressed="true">
+            <strong>管理层速览</strong><span>3–5 分钟 · 产业与经营判断</span>
+          </button>
+          <button type="button" id="technicalViewButton" class="reading-mode" aria-pressed="false">
+            <strong>技术深读</strong><span>15–20 分钟 · 架构与研发细节</span>
+          </button>
+        </div>
+
+        <section id="managementBrief" class="management-brief" aria-labelledby="managementBriefTitle">
+          <div class="brief-section-heading">
+            <div><span class="section-kicker">EXECUTIVE BRIEF</span><h3 id="managementBriefTitle">管理层速览</h3></div>
+            <span class="brief-reading-time">3–5 分钟</span>
+          </div>
+          <p id="managementBriefHeadline" class="management-brief-headline"></p>
+          <div id="managementBriefGrid" class="management-brief-grid"></div>
+        </section>
+
         <div class="section-toolbar">
           <div><span class="section-kicker">THE SIGNALS</span><h3>重要消息</h3></div>
           <div class="toolbar-controls">
