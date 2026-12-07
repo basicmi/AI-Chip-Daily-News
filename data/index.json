@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "latest": "2026-12-07",
+  "latest": "2026-12-08",
   "editions": [
+    {
+      "date": "2026-12-08",
+      "title": "交付证据与资本风险",
+      "summary": "0 条正式新闻，4 项跟踪线索。",
+      "path": "data/news/2026-12-08.json",
+      "storyCount": 0,
+      "signalCount": 4
+    },
     {
       "date": "2026-12-07",
       "title": "制造约束与架构分工",
