@@ -204,6 +204,20 @@
       "parallelism": null,
       "notes": "Community-maintained plugin only; no complete public per-model validation matrix found for this catalog entry.",
       "source": "https://github.com/MetaX-MACA/vLLM-metax"
+    },
+    {
+      "id": "mi300x-deepseek-v4-flash",
+      "vendor": "AMD",
+      "productId": "amd-instinct-mi300x",
+      "model": "deepseek-v4_1-flash",
+      "workload": "Agentic inference",
+      "status": "benchmark_verified",
+      "framework": "vLLM (stock and Krai optimized variants)",
+      "precision": null,
+      "hardware": "8× MI300X-OAM-192GB on Dell PowerEdge XE9680",
+      "parallelism": "TP / serving configuration varies by published run",
+      "notes": "MLPerf Endpoints v1.0 includes stock vLLM, Krai MoE kernels and Krai MoE+sparseMLA variants. Results must be compared at matched concurrency, model recipe and dataset.",
+      "source": "https://results.mlcommons.org/endpoints"
     }
   ]
 }
