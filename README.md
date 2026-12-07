@@ -99,6 +99,12 @@ python3 -m http.server 8000
 }
 \`\`\`
 
+## 公司监测名单
+
+`data/companies.json` 保存固定监测名单、规范名称、别名、地区和观察分组。前端只统计正式新闻 `entities` 中能够匹配到规范名称/别名的实体；待跟踪线索和背景回顾不计入。未出现在统计结果中只表示近 30 期日报没有正式收录，不代表公司没有活动。修改名单时应检查别名冲突，并在正式新闻中优先使用规范名称。该名单不设置新闻配额，不要求每家公司每天都有报道。
+
+公司覆盖卡片显示的是日报报道覆盖期数和最近相关标题，不是公司排名、市场份额、营收排名或技术实力判断。
+
 ## GitHub Pages
 
 仓库包含 \`.github/workflows/pages.yml\`。首次启用时，在 GitHub 仓库的 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。之后推送到 \`main\` 或手动运行工作流即可部署。
