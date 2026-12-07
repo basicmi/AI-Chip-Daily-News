@@ -535,3 +535,5 @@ body[data-reading-view="technical"] #researchNote{display:block}
  .technology-compare-bar{font-size:12px}
  .technology-compare-hint{font-size:11px;line-height:1.7}
 }
+
+.technology-explorer-content.benchmark-view{display:block}
