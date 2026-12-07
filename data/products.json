@@ -1,0 +1,536 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-07",
+  "methodology": "本目录只记录有公开来源支持的产品事实。厂商规格、公司披露和独立基准必须分开标注；厂商理论峰值不等于实际应用性能，不同精度、稀疏口径、功耗边界和系统配置的数据不可直接排名。未公开字段留空，不根据行业惯例推测。状态只描述来源能够支持的产品阶段。",
+  "statusDefinitions": {
+    "announced": "已正式发布；不代表已经供货",
+    "listed": "已出现在厂商产品资料中；未据此推断供货状态",
+    "generally_available": "厂商明确宣布一般可用或正式商用",
+    "shipping": "厂商披露已开始出货",
+    "delivered": "厂商披露产品已交付；不代表终端系统已稳定投入生产"
+  },
+  "products": [
+    {
+      "id": "nvidia-rubin-gpu",
+      "vendor": "NVIDIA",
+      "name": "NVIDIA Rubin GPU",
+      "family": "Vera Rubin",
+      "productType": "GPU",
+      "productForm": "数据中心 GPU 芯片",
+      "generation": "Rubin",
+      "architecture": "NVIDIA Rubin",
+      "processNode": null,
+      "status": "shipping",
+      "statusNote": "NVIDIA 在 FY2027 第三季度业绩公告中称 Vera Rubin NVL72 已进入量产爬坡并开始出货。这里的 shipping 指平台级系统出货，不应误读为单独 GPU 零售供货。",
+      "memory": {
+        "capacity": 288,
+        "unit": "GB",
+        "type": "HBM4",
+        "bandwidth": 22,
+        "bandwidthUnit": "TB/s"
+      },
+      "interconnect": {
+        "scaleUp": "第六代 NVLink",
+        "bandwidth": 3000,
+        "bandwidthUnit": "GB/s per GPU"
+      },
+      "software": [
+        "CUDA",
+        "NVIDIA AI Enterprise",
+        "NVIDIA NeMo"
+      ],
+      "useCases": [
+        "大模型训练",
+        "长上下文推理",
+        "Agentic AI"
+      ],
+      "specs": [
+        {
+          "key": "nvfp4_inference",
+          "label": "NVFP4 推理峰值",
+          "value": 50,
+          "unit": "PFLOPS",
+          "precision": "NVFP4",
+          "scope": "单 GPU",
+          "claimType": "vendor_peak",
+          "sourceId": "nvidia-rubin-architecture"
+        },
+        {
+          "key": "memory_capacity",
+          "label": "显存容量",
+          "value": 288,
+          "unit": "GB HBM4",
+          "precision": null,
+          "scope": "单 GPU",
+          "claimType": "vendor_spec",
+          "sourceId": "nvidia-rubin-architecture"
+        },
+        {
+          "key": "memory_bandwidth",
+          "label": "显存带宽",
+          "value": 22,
+          "unit": "TB/s",
+          "precision": null,
+          "scope": "单 GPU",
+          "claimType": "vendor_spec",
+          "sourceId": "nvidia-rubin-architecture"
+        },
+        {
+          "key": "scaleup_bandwidth",
+          "label": "NVLink 6 带宽",
+          "value": 3000,
+          "unit": "GB/s",
+          "precision": null,
+          "scope": "单 GPU",
+          "claimType": "vendor_spec",
+          "sourceId": "nvidia-nvlink"
+        }
+      ],
+      "sources": [
+        {
+          "id": "nvidia-rubin-architecture",
+          "label": "NVIDIA Rubin GPU Architecture 技术博客",
+          "url": "https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/",
+          "publishedAt": "2026-07-21",
+          "sourceType": "vendor_technical"
+        },
+        {
+          "id": "nvidia-nvlink",
+          "label": "NVIDIA NVLink / NVLink Switch 规格",
+          "url": "https://www.nvidia.com/en-us/data-center/nvlink/",
+          "publishedAt": null,
+          "sourceType": "vendor_specification"
+        },
+        {
+          "id": "nvidia-rubin-shipping",
+          "label": "NVIDIA FY2027 Q3 财报公告（平台出货状态）",
+          "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/",
+          "publishedAt": "2026-11-20",
+          "sourceType": "company_disclosure"
+        }
+      ],
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "amd-instinct-mi355x",
+      "vendor": "AMD",
+      "name": "AMD Instinct MI355X",
+      "family": "Instinct MI350 Series",
+      "productType": "GPU",
+      "productForm": "OAM 加速器模组",
+      "generation": "MI350",
+      "architecture": "4th Gen CDNA",
+      "processNode": "TSMC 3nm + 6nm chiplet",
+      "status": "listed",
+      "statusNote": "已列入 AMD 官方加速器规格目录；此处不额外推断具体客户部署规模。",
+      "memory": {
+        "capacity": 288,
+        "unit": "GB",
+        "type": "HBM3E",
+        "bandwidth": 8,
+        "bandwidthUnit": "TB/s"
+      },
+      "interconnect": {
+        "scaleUp": "4th Gen AMD Infinity Architecture",
+        "bandwidth": null,
+        "bandwidthUnit": null
+      },
+      "software": [
+        "ROCm",
+        "AMD Inference Micro Services",
+        "AITER"
+      ],
+      "useCases": [
+        "大模型训练",
+        "推理",
+        "HPC"
+      ],
+      "specs": [
+        {
+          "key": "mxfp4_peak",
+          "label": "MXFP4 矩阵峰值",
+          "value": 10.1,
+          "unit": "PFLOPS",
+          "precision": "MXFP4",
+          "scope": "单 GPU",
+          "claimType": "vendor_peak",
+          "sourceId": "amd-mi350-product"
+        },
+        {
+          "key": "fp16_peak",
+          "label": "FP16/BF16 矩阵峰值",
+          "value": 2.5,
+          "unit": "PFLOPS",
+          "precision": "FP16/BF16",
+          "scope": "单 GPU",
+          "claimType": "vendor_peak",
+          "sourceId": "amd-mi350-product"
+        },
+        {
+          "key": "memory_capacity",
+          "label": "显存容量",
+          "value": 288,
+          "unit": "GB HBM3E",
+          "precision": null,
+          "scope": "单 GPU",
+          "claimType": "vendor_spec",
+          "sourceId": "amd-accelerator-specs"
+        },
+        {
+          "key": "memory_bandwidth",
+          "label": "显存带宽",
+          "value": 8,
+          "unit": "TB/s",
+          "precision": null,
+          "scope": "单 GPU",
+          "claimType": "vendor_spec",
+          "sourceId": "amd-accelerator-specs"
+        },
+        {
+          "key": "power",
+          "label": "总板功耗",
+          "value": 1400,
+          "unit": "W TBP",
+          "precision": null,
+          "scope": "单 GPU OAM",
+          "claimType": "vendor_spec",
+          "sourceId": "amd-accelerator-specs"
+        }
+      ],
+      "sources": [
+        {
+          "id": "amd-mi350-product",
+          "label": "AMD Instinct MI350 Series 官方产品页",
+          "url": "https://www.amd.com/en/products/accelerators/instinct/mi350.html",
+          "publishedAt": null,
+          "sourceType": "vendor_product"
+        },
+        {
+          "id": "amd-accelerator-specs",
+          "label": "AMD 官方加速器规格目录",
+          "url": "https://www.amd.com/en/products/specifications/accelerators.html",
+          "publishedAt": null,
+          "sourceType": "vendor_specification"
+        }
+      ],
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "google-tpu7x-ironwood",
+      "vendor": "Google",
+      "name": "Google TPU7x（Ironwood）",
+      "family": "7th-generation TPU",
+      "productType": "TPU",
+      "productForm": "云端 TPU 芯片 / tpu7x-standard",
+      "generation": "TPU v7",
+      "architecture": "Google TPU 7th generation",
+      "processNode": null,
+      "status": "generally_available",
+      "statusNote": "Google Cloud 官方文档将 TPU7x（Ironwood）列为支持的 machine series；规格按官方文档表格口径记录。",
+      "memory": {
+        "capacity": 192,
+        "unit": "GiB",
+        "type": null,
+        "bandwidth": 7.38,
+        "bandwidthUnit": "TB/s"
+      },
+      "interconnect": {
+        "scaleUp": "ICI",
+        "bandwidth": 1200,
+        "bandwidthUnit": "GB/s per chip",
+        "scaleOut": "DCN 100 Gbps per chip"
+      },
+      "software": [
+        "JAX",
+        "PyTorch/XLA",
+        "TensorFlow"
+      ],
+      "useCases": [
+        "大模型训练",
+        "推理",
+        "Reasoning"
+      ],
+      "specs": [
+        {
+          "key": "bf16_peak",
+          "label": "BF16 峰值算力",
+          "value": 2307,
+          "unit": "TFLOPS",
+          "precision": "BF16",
+          "scope": "单芯片",
+          "claimType": "vendor_spec",
+          "sourceId": "google-tpu-docs"
+        },
+        {
+          "key": "fp8_peak",
+          "label": "FP8 峰值算力",
+          "value": 4614,
+          "unit": "TFLOPS",
+          "precision": "FP8",
+          "scope": "单芯片",
+          "claimType": "vendor_spec",
+          "sourceId": "google-tpu-docs"
+        },
+        {
+          "key": "memory_capacity",
+          "label": "TPU 内存容量",
+          "value": 192,
+          "unit": "GiB",
+          "precision": null,
+          "scope": "单芯片",
+          "claimType": "vendor_spec",
+          "sourceId": "google-tpu-docs"
+        },
+        {
+          "key": "memory_bandwidth",
+          "label": "TPU 内存带宽",
+          "value": 7.38,
+          "unit": "TB/s",
+          "precision": null,
+          "scope": "单芯片",
+          "claimType": "vendor_spec",
+          "sourceId": "google-tpu-docs"
+        },
+        {
+          "key": "scaleup_bandwidth",
+          "label": "ICI 带宽",
+          "value": 1200,
+          "unit": "GB/s",
+          "precision": null,
+          "scope": "单芯片",
+          "claimType": "vendor_spec",
+          "sourceId": "google-tpu-docs"
+        }
+      ],
+      "sources": [
+        {
+          "id": "google-tpu-docs",
+          "label": "Google Cloud TPU 版本与规格文档",
+          "url": "https://docs.cloud.google.com/docs/compute-area/tpus",
+          "publishedAt": null,
+          "sourceType": "vendor_documentation"
+        },
+        {
+          "id": "google-ironwood-ga",
+          "label": "Google Cloud：Ironwood TPU GA 公告",
+          "url": "https://cloud.google.com/blog/products/compute/ironwood-tpus-and-new-axion-based-vms-for-your-ai-workloads",
+          "publishedAt": "2025-11-06",
+          "sourceType": "company_announcement"
+        }
+      ],
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "aws-trainium3",
+      "vendor": "AWS",
+      "name": "AWS Trainium3",
+      "family": "Trainium",
+      "productType": "ASIC",
+      "productForm": "AWS 自研 AI 加速器芯片（Trn3 UltraServer）",
+      "generation": "4th generation Trainium",
+      "architecture": "AWS Trainium3",
+      "processNode": "3nm",
+      "status": "generally_available",
+      "statusNote": "AWS 于 2025-12-02 宣布 EC2 Trn3 UltraServers 正式可用；这里的状态针对搭载 Trainium3 的系统。",
+      "memory": {
+        "capacity": 144,
+        "unit": "GB",
+        "type": "HBM3e",
+        "bandwidth": 4.9,
+        "bandwidthUnit": "TB/s"
+      },
+      "interconnect": {
+        "scaleUp": null,
+        "bandwidth": null,
+        "bandwidthUnit": null,
+        "scaleOut": "UltraCluster 3.0"
+      },
+      "software": [
+        "AWS Neuron SDK",
+        "PyTorch",
+        "JAX"
+      ],
+      "useCases": [
+        "大模型训练",
+        "Agentic AI",
+        "多模态推理"
+      ],
+      "specs": [
+        {
+          "key": "fp8_peak",
+          "label": "FP8 峰值算力",
+          "value": 2.52,
+          "unit": "PFLOPS",
+          "precision": "FP8",
+          "scope": "单芯片",
+          "claimType": "vendor_spec",
+          "sourceId": "aws-trainium3-ga"
+        },
+        {
+          "key": "memory_capacity",
+          "label": "HBM 容量",
+          "value": 144,
+          "unit": "GB HBM3e",
+          "precision": null,
+          "scope": "单芯片",
+          "claimType": "vendor_spec",
+          "sourceId": "aws-trainium3-ga"
+        },
+        {
+          "key": "memory_bandwidth",
+          "label": "HBM 带宽",
+          "value": 4.9,
+          "unit": "TB/s",
+          "precision": null,
+          "scope": "单芯片",
+          "claimType": "vendor_spec",
+          "sourceId": "aws-trainium3-ga"
+        }
+      ],
+      "sources": [
+        {
+          "id": "aws-trainium3-ga",
+          "label": "AWS：EC2 Trn3 UltraServers GA 公告",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/",
+          "publishedAt": "2025-12-02",
+          "sourceType": "company_announcement"
+        }
+      ],
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "moore-threads-mtt-s5000",
+      "vendor": "Moore Threads",
+      "name": "MTT S5000",
+      "family": "MTT S Series",
+      "productType": "GPU",
+      "productForm": "OAM 全功能 GPU 智算卡",
+      "generation": "PH100 / 平湖架构",
+      "architecture": "平湖（第四代 MUSA）",
+      "processNode": null,
+      "status": "delivered",
+      "statusNote": "摩尔线程 2026-12-07 自愿性披露称，面向单一大型智算集群的 20,000 卡产品已全部交付，且终端客户反馈集群已上架、点亮。公告未证明集群已进入稳定生产训练，也未披露客户名称、合同金额或持续性能。",
+      "memory": {
+        "capacity": null,
+        "unit": null,
+        "type": null,
+        "bandwidth": null,
+        "bandwidthUnit": null
+      },
+      "interconnect": {
+        "scaleUp": "第二代 MTLink",
+        "bandwidth": null,
+        "bandwidthUnit": null
+      },
+      "software": [
+        "MUSA",
+        "PyTorch",
+        "Megatron-LM",
+        "vLLM",
+        "SGLang"
+      ],
+      "useCases": [
+        "大模型训练",
+        "推理",
+        "HPC",
+        "多媒体处理"
+      ],
+      "specs": [
+        {
+          "key": "precision_support",
+          "label": "支持计算精度",
+          "value": "FP8–FP64",
+          "unit": "",
+          "precision": null,
+          "scope": "产品能力声明",
+          "claimType": "vendor_claim",
+          "sourceId": "mthreads-s5000"
+        },
+        {
+          "key": "cluster_delivery",
+          "label": "单一集群项目交付数量",
+          "value": 20000,
+          "unit": "张 GPU",
+          "precision": null,
+          "scope": "单一客户项目，公司自愿性披露",
+          "claimType": "company_disclosure",
+          "sourceId": "mthreads-delivery"
+        }
+      ],
+      "sources": [
+        {
+          "id": "mthreads-s5000",
+          "label": "摩尔线程 MTT S5000 官方产品页",
+          "url": "https://mthreads.com/product/S5000",
+          "publishedAt": null,
+          "sourceType": "vendor_product"
+        },
+        {
+          "id": "mthreads-delivery",
+          "label": "摩尔线程 20,000 卡交付及集群点亮自愿性披露（公告 2026-047）",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-12-07/1225710450.PDF",
+          "publishedAt": "2026-12-07",
+          "sourceType": "company_disclosure"
+        }
+      ],
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "metax-cloud-c600",
+      "vendor": "MetaX",
+      "name": "曦云 C600",
+      "family": "曦云 C Series",
+      "productType": "GPU",
+      "productForm": "OAM 计算模组",
+      "generation": "C600",
+      "architecture": "自研 GPGPU 架构（官方产品页未披露具体微架构代号）",
+      "processNode": null,
+      "status": "listed",
+      "statusNote": "沐曦官方产品页列出曦云 C600；公开页面未给出可核实的显存容量、带宽和算力数字，因此不填入推测值。",
+      "memory": {
+        "capacity": null,
+        "unit": null,
+        "type": null,
+        "bandwidth": null,
+        "bandwidthUnit": null
+      },
+      "interconnect": {
+        "scaleUp": "MetaXLink / MetaXLink-E",
+        "bandwidth": null,
+        "bandwidthUnit": null,
+        "scaleOut": "官方称支持最高 128 卡规模超节点"
+      },
+      "software": [
+        "MXMACA"
+      ],
+      "useCases": [
+        "大模型训练",
+        "推理",
+        "通用计算",
+        "数据分析"
+      ],
+      "specs": [
+        {
+          "key": "max_power",
+          "label": "最大功耗",
+          "value": 1000,
+          "unit": "W",
+          "precision": null,
+          "scope": "OAM 模组",
+          "claimType": "vendor_spec",
+          "sourceId": "metax-c600"
+        }
+      ],
+      "sources": [
+        {
+          "id": "metax-c600",
+          "label": "沐曦曦云 C600 官方产品页",
+          "url": "https://www.metax-tech.com/prod.html?cid=107&id=68",
+          "publishedAt": null,
+          "sourceType": "vendor_product"
+        }
+      ],
+      "updatedAt": "2026-12-07"
+    }
+  ]
+}
