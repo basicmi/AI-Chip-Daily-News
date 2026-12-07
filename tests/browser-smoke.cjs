@@ -50,15 +50,19 @@ async function main() {
       const latest = document.querySelector("#latestDate");
       const products = document.querySelector("#productExplorerSummary");
       const technology = document.querySelector("#technologyExplorerSummary");
+      const evidence = document.querySelector("#evidenceExplorerSummary");
       return latest && latest.textContent.trim() !== "—" &&
         products && products.textContent.includes("款产品") &&
-        technology && technology.textContent.includes("架构档案");
+        technology && technology.textContent.includes("架构档案") &&
+        evidence && evidence.textContent.includes("登记更新至") &&
+        document.querySelector("#evidenceExplorerContent .evidence-card");
     }, { timeout: 30000 });
 
     const index = await page.evaluate(async () => (await fetch("data/index.json")).json());
     const productData = await page.evaluate(async () => (await fetch("data/products.json")).json());
     const technologyData = await page.evaluate(async () => (await fetch("data/technology.json")).json());
     const companyData = await page.evaluate(async () => (await fetch("data/companies.json")).json());
+    const sourceRegistry = await page.evaluate(async () => (await fetch("data/source-registry.json")).json());
     assert.ok(index.editions.length > 0, "Archive index should contain at least one edition.");
     assert.ok(productData.products.length >= 2, "At least two products are needed for comparison.");
     assert.ok(technologyData.architectureProfiles.length >= 2, "At least two architecture profiles are needed for comparison.");
@@ -160,6 +164,34 @@ async function main() {
     await page.locator("#technologySearch").fill("");
     await page.locator('[data-tech-view="architecture"]').click();
 
+    // Evidence registry, source-health counts, claim traceability and filters.
+    assert.equal(Number(await page.locator("#evidenceSourceCount").textContent()), sourceRegistry.sources.length,
+      "Evidence dashboard should show the deduplicated source count.");
+    const expectedReferenceCount = sourceRegistry.sources.reduce((total, source) => total + source.references.length, 0);
+    assert.equal(Number(await page.locator("#evidenceReferenceCount").textContent()), expectedReferenceCount,
+      "Evidence dashboard should show all source-to-record references.");
+    assert.ok(await page.locator("#evidenceExplorerContent .evidence-card").count() > 0,
+      "Evidence explorer should render source references.");
+    const firstSpecSource = sourceRegistry.sources.find((source) => source.references.some((ref) => ref.type === "product_spec"));
+    assert.ok(firstSpecSource, "Source registry should contain product-spec evidence.");
+    const firstSpecRef = firstSpecSource.references.find((ref) => ref.type === "product_spec");
+    await page.locator("#evidenceTypeFilter").selectOption("product_spec");
+    assert.ok(await page.locator("#evidenceExplorerContent .evidence-card").count() > 0,
+      "Product-spec filter should return claim records.");
+    await page.locator("#evidenceSearch").fill(firstSpecRef.label.split(" — ").pop());
+    assert.ok((await page.locator("#evidenceExplorerContent").textContent()).includes(firstSpecRef.label.split(" — ").pop()),
+      "Evidence search should find a named product specification.");
+    await page.locator("#evidenceSearch").fill("");
+    await page.locator("#evidenceStatusFilter").selectOption("unverified");
+    assert.ok(await page.locator("#evidenceExplorerContent .evidence-status-unverified").count() > 0,
+      "Unverified filter should show the explicit unverified status.");
+    await page.locator("#evidenceTypeFilter").selectOption("benchmark_result");
+    assert.ok(await page.locator("#evidenceExplorerContent .evidence-card").count() > 0,
+      "Benchmark-result filter should return source-backed results.");
+    await page.locator("#evidenceTypeFilter").selectOption("all");
+    await page.locator("#evidenceStatusFilter").selectOption("all");
+    await page.locator("#evidenceSearch").fill("");
+
     // Mobile layout: no page-level horizontal overflow at common phone widths.
     for (const width of [390, 360, 320]) {
       await page.setViewportSize({ width, height: 844 });
@@ -177,7 +209,7 @@ async function main() {
 
     assert.deepEqual(pageErrors, [], "Browser runtime errors were reported.");
     assert.deepEqual(failedLocalResponses, [], "Local assets or data returned HTTP errors.");
-    process.stdout.write("Browser smoke tests passed: archive, reading modes, news filtering, company coverage, product search/filter/compare, technology tabs/search/compare, benchmark table and 390/360/320px responsive layouts.\n");
+    process.stdout.write("Browser smoke tests passed: archive, reading modes, news filtering, company coverage, product search/filter/compare, technology tabs/search/compare, benchmark table, evidence registry/claim traceability and 390/360/320px responsive layouts.\n");
   } catch (error) {
     if (page) {
       try {
