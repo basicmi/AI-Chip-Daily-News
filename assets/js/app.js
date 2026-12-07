@@ -1,0 +1,190 @@
+(function () {
+  "use strict";
+
+  var state = { index: null, edition: null, category: "all", query: "" };
+  var $ = function (selector) { return document.querySelector(selector); };
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
+    });
+  }
+
+  function formatDate(value) {
+    var parts = String(value || "").split("-");
+    if (parts.length !== 3) return value || "—";
+    return parts[0] + " 年 " + Number(parts[1]) + " 月 " + Number(parts[2]) + " 日";
+  }
+
+  function confidenceLabel(level) {
+    var map = { high: "高置信度", medium: "中等置信度", low: "待核实" };
+    return map[level] || "未评级";
+  }
+
+  function setText(selector, value) {
+    var node = $(selector);
+    if (node) node.textContent = value || "";
+  }
+
+  function renderArchive() {
+    var list = $("#archiveList");
+    var search = ($("#archiveSearch").value || "").trim().toLowerCase();
+    var editions = (state.index.editions || []).filter(function (item) {
+      return (item.date + " " + (item.title || "") + " " + (item.summary || "")).toLowerCase().indexOf(search) >= 0;
+    });
+    if (!editions.length) {
+      list.innerHTML = '<p class="archive-empty">没有匹配的历史简报。</p>';
+      return;
+    }
+    list.innerHTML = editions.map(function (item) {
+      var selected = state.edition && item.date === state.edition.date;
+      return '<a class="archive-link' + (selected ? " selected" : "") + '" href="?date=' + encodeURIComponent(item.date) + '">' +
+        '<time datetime="' + escapeHtml(item.date) + '">' + escapeHtml(item.date) + '</time>' +
+        '<span>' + escapeHtml(item.title || item.summary || "每日简报") + '</span></a>';
+    }).join("");
+  }
+
+  function renderCategoryOptions() {
+    var select = $("#categoryFilter");
+    var categories = {};
+    (state.edition.stories || []).forEach(function (story) {
+      if (story.category) categories[story.category] = true;
+    });
+    var current = state.category;
+    select.innerHTML = '<option value="all">全部领域</option>' + Object.keys(categories).sort().map(function (category) {
+      return '<option value="' + escapeHtml(category) + '">' + escapeHtml(category) + '</option>';
+    }).join("");
+    select.value = current in categories || current === "all" ? current : "all";
+    state.category = select.value;
+  }
+
+  function storyCard(story) {
+    var image = story.imageUrl
+      ? '<img src="' + escapeHtml(story.imageUrl) + '" alt="' + escapeHtml(story.imageAlt || story.title) + '" loading="lazy" referrerpolicy="no-referrer">'
+      : '<div class="placeholder-mark" aria-hidden="true">AI / CHIP</div>';
+    var summary = Array.isArray(story.summary) ? story.summary.join(" ") : (story.summary || "");
+    var sources = (story.sources || []).map(function (source) {
+      return '<a href="' + escapeHtml(source.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(source.label || "来源") + ' ↗</a>';
+    }).join("");
+    return '<article class="story-card">' +
+      '<div class="story-visual' + (story.imageUrl ? "" : " placeholder") + '">' + image + '</div>' +
+      '<div class="story-body">' +
+        '<div class="story-meta"><span class="category-tag">' + escapeHtml(story.category || "技术动态") + '</span>' +
+        '<span class="confidence ' + escapeHtml(story.confidence || "medium") + '">' + confidenceLabel(story.confidence) + '</span>' +
+        (story.publishedAt ? '<span>' + escapeHtml(story.publishedAt) + '</span>' : "") + '</div>' +
+        '<h4>' + escapeHtml(story.title) + '</h4>' +
+        '<p class="story-summary">' + escapeHtml(summary) + '</p>' +
+        '<div class="story-insights">' +
+          '<div><span class="insight-label">为什么重要</span><div class="insight-text">' + escapeHtml(story.whyItMatters || "—") + '</div></div>' +
+          '<div><span class="insight-label">对 AI 芯片公司的影响 / 研发启发</span><div class="insight-text">' + escapeHtml(story.impact || "—") + '</div></div>' +
+        '</div>' +
+        (sources ? '<div class="story-sources">' + sources + '</div>' : "") +
+      '</div></article>';
+  }
+
+  function renderStories() {
+    var stories = state.edition.stories || [];
+    var query = state.query.toLowerCase();
+    var filtered = stories.filter(function (story) {
+      var categoryMatch = state.category === "all" || story.category === state.category;
+      var text = [story.title, story.category, story.summary, story.whyItMatters, story.impact].join(" ").toLowerCase();
+      return categoryMatch && text.indexOf(query) >= 0;
+    });
+    $("#storiesGrid").innerHTML = filtered.map(storyCard).join("");
+    $("#emptyState").hidden = filtered.length > 0;
+    if (stories.length && !filtered.length) {
+      $("#emptyState").querySelector("h3").textContent = "没有匹配的新闻";
+      $("#emptyState").querySelector("p").textContent = "试试更换关键词或领域筛选。";
+    } else {
+      $("#emptyState").querySelector("h3").textContent = "今日无更多高置信度重要信号";
+      $("#emptyState").querySelector("p").textContent = state.edition.emptyMessage || "本期没有达到收录门槛的新增消息。我们选择保持空白，而不是用低价值信息填满版面。";
+    }
+  }
+
+  function renderSignals() {
+    var signals = state.edition.signals || [];
+    $("#signalsSection").hidden = signals.length === 0;
+    $("#signalsList").innerHTML = signals.map(function (signal) {
+      var source = signal.source && signal.source.url
+        ? '<a href="' + escapeHtml(signal.source.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(signal.source.label || "查看来源") + ' ↗</a>'
+        : "";
+      return '<article class="signal-item"><span class="signal-status">' + escapeHtml(signal.status || "待核实") + '</span><div><h4>' +
+        escapeHtml(signal.title) + '</h4><p>' + escapeHtml(signal.note || "") + '</p>' + source + '</div></article>';
+    }).join("");
+  }
+
+  function renderEdition() {
+    var edition = state.edition;
+    document.title = "AI Chip Daily News · " + edition.date;
+    setText("#latestDate", edition.date);
+    setText("#latestWindow", edition.window || "过去 24 小时");
+    setText("#editionTitle", edition.title || "AI 芯片每日简报");
+    setText("#editionSubtitle", edition.subtitle || "面向 AI 芯片与系统架构研发");
+    setText("#editionDate", formatDate(edition.date));
+    setText("#editionWindow", "观察窗口：" + (edition.window || "过去 24 小时") + (edition.timezone ? " · " + edition.timezone : ""));
+    $("#executiveSummary").querySelector("p").textContent = edition.executiveSummary || "本期暂无编辑摘要。";
+    setText("#storyCount", (edition.stories || []).length);
+    setText("#highConfidenceCount", (edition.stories || []).filter(function (story) { return story.confidence === "high"; }).length);
+    setText("#signalCount", (edition.signals || []).length);
+    if (edition.researchNote) {
+      $("#researchNote").hidden = false;
+      setText("#researchNoteText", edition.researchNote);
+    } else {
+      $("#researchNote").hidden = true;
+    }
+    state.category = "all";
+    state.query = "";
+    $("#newsSearch").value = "";
+    renderCategoryOptions();
+    renderStories();
+    renderSignals();
+    renderArchive();
+  }
+
+  function getRequestedDate(index) {
+    var params = new URLSearchParams(window.location.search);
+    var requested = params.get("date");
+    var available = (index.editions || []).some(function (item) { return item.date === requested; });
+    return available ? requested : index.latest;
+  }
+
+  async function load() {
+    try {
+      var response = await fetch("data/index.json", { cache: "no-store" });
+      if (!response.ok) throw new Error("无法读取日报索引（" + response.status + "）");
+      state.index = await response.json();
+      var date = getRequestedDate(state.index);
+      var entry = (state.index.editions || []).find(function (item) { return item.date === date; });
+      if (!entry) throw new Error("还没有发布日报。");
+      var editionResponse = await fetch(entry.path, { cache: "no-store" });
+      if (!editionResponse.ok) throw new Error("无法读取 " + date + " 的日报数据。");
+      state.edition = await editionResponse.json();
+      renderEdition();
+    } catch (error) {
+      setText("#editionTitle", "日报暂时无法载入");
+      setText("#editionSubtitle", error.message || "请稍后刷新页面。");
+      $("#executiveSummary").querySelector("p").textContent = "请检查数据文件与 GitHub Pages 部署状态。";
+      $("#storiesGrid").innerHTML = "";
+      $("#emptyState").hidden = false;
+      renderArchiveError();
+    }
+  }
+
+  function renderArchiveError() {
+    $("#archiveList").innerHTML = '<p class="archive-empty">历史档案暂不可用。</p>';
+  }
+
+  $("#archiveSearch").addEventListener("input", function () {
+    if (state.index) renderArchive();
+  });
+  $("#newsSearch").addEventListener("input", function (event) {
+    state.query = event.target.value.trim();
+    if (state.edition) renderStories();
+  });
+  $("#categoryFilter").addEventListener("change", function (event) {
+    state.category = event.target.value;
+    if (state.edition) renderStories();
+  });
+
+  load();
+})();
