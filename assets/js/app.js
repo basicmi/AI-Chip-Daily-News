@@ -619,7 +619,7 @@
       {label:"内存容量",value:function (p) { var m=p.memory||{};return m.capacity==null?"未公开":m.capacity+" "+(m.capacityUnit||""); }},
       {label:"内存带宽",value:function (p) { var m=p.memory||{};return m.bandwidth==null?"未公开":m.bandwidth+" "+(m.bandwidthUnit||""); }},
       {label:"Scale-up",value:function (p) { return (p.interconnect || {}).scaleUp || "未公开"; }},
-      {label:"互联带宽",value:function (p) { var x=p.interconnect||{};return x.perAccelerator==null?"未公开":x.perAccelerator+" "+(x.unit||""); }},
+      {label:"互联带宽（口径）",value:function (p) { var x=p.interconnect||{};return x.perAccelerator==null?"未公开":x.perAccelerator+" "+(x.unit||"")+(x.bandwidthScope?" · "+x.bandwidthScope:""); }},
       {label:"系统扩展",value:function (p) { return (p.system || {}).scaleOut || "未公开"; }},
       {label:"软件栈",value:getSoftware}
     ];
