@@ -542,6 +542,7 @@
   }
 
   async function load() {
+    renderProductExplorer();
     try {
       var response = await fetch("data/index.json", { cache: "no-store" });
       if (!response.ok) throw new Error("无法读取日报索引（" + response.status + "）");
@@ -553,7 +554,6 @@
       if (!editionResponse.ok) throw new Error("无法读取 " + date + " 的日报数据。");
       state.edition = await editionResponse.json();
       renderEdition();
-      renderProductExplorer();
     } catch (error) {
       setText("#editionTitle", "日报暂时无法载入");
       setText("#editionSubtitle", error.message || "请稍后刷新页面。");
