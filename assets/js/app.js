@@ -410,7 +410,9 @@
       var selected = state.comparedProducts.indexOf(product.id) >= 0;
       var specs = (product.specs || []).map(function (spec) {
         var value = typeof spec.value === "string" ? spec.value : String(spec.value);
-        return '<li><span>' + escapeHtml(spec.label) + '</span><strong>' + escapeHtml(value + (spec.unit ? " " + spec.unit : "")) + '</strong><small>' + escapeHtml(spec.precision ? spec.precision + " · " : "") + escapeHtml(spec.scope + " · ") + escapeHtml(productClaimLabels[spec.claimType] || "来源记录") + '</small></li>';
+        var specSource = (product.sources || []).find(function (source) { return source.id === spec.sourceId; });
+        var sourceLink = specSource && safeUrl(specSource.url) ? ' · <a href="' + escapeHtml(safeUrl(specSource.url)) + '" target="_blank" rel="noopener noreferrer">来源 ↗</a>' : "";
+        return '<li><span>' + escapeHtml(spec.label) + '</span><strong>' + escapeHtml(value + (spec.unit ? " " + spec.unit : "")) + '</strong><small>' + escapeHtml(spec.precision ? spec.precision + " · " : "") + escapeHtml(spec.scope + " · ") + escapeHtml(productClaimLabels[spec.claimType] || "来源记录") + sourceLink + '</small></li>';
       }).join("");
       var sources = (product.sources || []).map(function (source) {
         return '<a href="' + escapeHtml(safeUrl(source.url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(source.label) + ' ↗</a>';
@@ -447,7 +449,9 @@
       return;
     }
     var rows = [
-      {key:"architecture",label:"架构"},{key:"processNode",label:"制程"},
+      {key:"architecture",label:"架构"},{key:"processNode",label:"制程"},{key:"productForm",label:"产品形态"},
+      {key:"software",label:"软件栈",format:function (p) { return (p.software||[]).join("、")||"未披露"; }},
+      {key:"useCases",label:"主要用途",format:function (p) { return (p.useCases||[]).join("、")||"未披露"; }},
       {key:"memory",label:"内存容量 / 类型 / 带宽",format:function (p) { var m=p.memory||{};return [m.capacity!=null?m.capacity+" "+(m.unit||""):"未披露",m.type,m.bandwidth!=null?m.bandwidth+" "+(m.bandwidthUnit||""):""].filter(Boolean).join(" · ")||"未披露"; }},
       {key:"interconnect",label:"Scale-up / 互联",format:function (p) { var x=p.interconnect||{};return [x.scaleUp,x.bandwidth!=null?x.bandwidth+" "+(x.bandwidthUnit||""):null,x.scaleOut].filter(Boolean).join(" · ")||"未披露"; }},
       {key:"status",label:"产品阶段",format:function (p) { return productStatusLabels[p.status]||p.status||"未披露"; }}
@@ -456,7 +460,7 @@
     specKeys.forEach(function (key) {
       if (selected.some(function (p) { return (p.specs||[]).some(function (spec) { return spec.key===key; }); })) {
         var found = selected.map(function (p) { return (p.specs||[]).find(function (spec) { return spec.key===key; }); }).find(Boolean);
-        rows.push({key:key,label:found.label,format:function (p) { var spec=(p.specs||[]).find(function (item) { return item.key===key; });return spec ? String(spec.value)+(spec.unit?" "+spec.unit:"")+(spec.precision?" · "+spec.precision:"") : "未披露"; }});
+        rows.push({key:key,label:found.label,format:function (p) { var spec=(p.specs||[]).find(function (item) { return item.key===key; });return spec ? String(spec.value)+(spec.unit?" "+spec.unit:"")+(spec.precision?" · "+spec.precision:"")+(spec.scope?" · "+spec.scope:"") : "未披露"; }});
       }
     });
     table.hidden = false;
