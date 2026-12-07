@@ -551,7 +551,8 @@
           '<p class="technology-detail-note">' + escapeHtml(profile.compute.notes || "") + '</p><p class="technology-detail-note">' + escapeHtml(link.notes || "") + '</p><p class="technology-detail-note">' + escapeHtml(system.scaleOut || "系统扩展信息未公开") + ' · ' + escapeHtml(system.notes || "") + '</p><div class="technology-source-links">' + sources + '</div><button type="button" class="technology-compare-toggle' + (selectedForCompare ? " selected" : "") + '" data-tech-compare-id="' + escapeHtml(profile.productId) + '" aria-pressed="' + (selectedForCompare ? "true" : "false") + '">' + (selectedForCompare ? "已加入架构对比 ✓" : "加入架构对比 +") + '</button></article>';
       }).join("");
       if (!products.length) html = '<p class="trend-empty">没有匹配的架构档案。</p>';
-      $("#technologyExplorerFootnote").textContent = state.technology.methodology || "";
+      var evidence = state.technology.evidenceCoverageDefinitions || {};
+      $("#technologyExplorerFootnote").textContent = (state.technology.methodology || "") + " 证据等级：High — " + (evidence.high || "") + "；Medium — " + (evidence.medium || "") + "；Limited — " + (evidence.limited || "") + "。";
     } else if (view === "software") {
       var components = (state.technology.softwareComponents || []).filter(function (item) { return techMatches(item, item.vendor); });
       html = components.map(function (item) {
