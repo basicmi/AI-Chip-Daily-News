@@ -553,6 +553,7 @@
       if (!editionResponse.ok) throw new Error("无法读取 " + date + " 的日报数据。");
       state.edition = await editionResponse.json();
       renderEdition();
+      renderProductExplorer();
     } catch (error) {
       setText("#editionTitle", "日报暂时无法载入");
       setText("#editionSubtitle", error.message || "请稍后刷新页面。");
@@ -580,6 +581,27 @@
   $("#categoryFilter").addEventListener("change", function (event) {
     state.category = event.target.value;
     if (state.edition) renderStories();
+  });
+
+  $("#productSearch").addEventListener("input", function (event) {
+    state.productQuery = event.target.value.trim();
+    renderProductCards();
+  });
+  $("#productVendorFilter").addEventListener("change", function (event) {
+    state.productVendor = event.target.value;
+    renderProductCards();
+  });
+  $("#productTypeFilter").addEventListener("change", function (event) {
+    state.productType = event.target.value;
+    renderProductCards();
+  });
+  $("#productGrid").addEventListener("click", function (event) {
+    var button = event.target.closest("[data-product-id]");
+    if (button) toggleProductCompare(button.getAttribute("data-product-id"));
+  });
+  $("#clearProductCompare").addEventListener("click", function () {
+    state.comparedProducts = [];
+    renderProductCards();
   });
 
   $("#companyCoverageSearch").addEventListener("input", function (event) {
