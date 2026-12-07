@@ -410,7 +410,7 @@
       var selected = state.comparedProducts.indexOf(product.id) >= 0;
       var specs = (product.specs || []).map(function (spec) {
         var value = typeof spec.value === "string" ? spec.value : String(spec.value);
-        return '<li><span>' + escapeHtml(spec.label) + '</span><strong>' + escapeHtml(value + (spec.unit ? " " + spec.unit : "")) + '</strong><small>' + escapeHtml(spec.precision ? spec.precision + " · " : "") + escapeHtml(productClaimLabels[spec.claimType] || "来源记录") + '</small></li>';
+        return '<li><span>' + escapeHtml(spec.label) + '</span><strong>' + escapeHtml(value + (spec.unit ? " " + spec.unit : "")) + '</strong><small>' + escapeHtml(spec.precision ? spec.precision + " · " : "") + escapeHtml(spec.scope + " · ") + escapeHtml(productClaimLabels[spec.claimType] || "来源记录") + '</small></li>';
       }).join("");
       var sources = (product.sources || []).map(function (source) {
         return '<a href="' + escapeHtml(safeUrl(source.url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(source.label) + ' ↗</a>';
