@@ -25,7 +25,8 @@
         "scaleUp": "第六代 NVLink",
         "perAccelerator": 3000,
         "unit": "GB/s",
-        "notes": "单 GPU NVLink 带宽口径；系统级拓扑和实际有效带宽取决于 NVLink Switch 配置。"
+        "notes": "单 GPU NVLink 带宽口径；系统级拓扑和实际有效带宽取决于 NVLink Switch 配置。",
+        "bandwidthScope": "per GPU aggregate NVLink bandwidth"
       },
       "system": {
         "scaleOut": "NVIDIA Quantum / Spectrum-X 网络与整机方案需按具体平台核实",
@@ -96,7 +97,8 @@
         "scaleUp": "ICI",
         "perAccelerator": 1200,
         "unit": "GB/s",
-        "notes": "采用 Google Cloud TPU 文档的芯片级 ICI 口径。"
+        "notes": "采用 Google Cloud TPU 文档的芯片级 ICI 口径。",
+        "bandwidthScope": "per TPU chip ICI bandwidth"
       },
       "system": {
         "scaleOut": "多主机 TPU slice / GKE workload policy",
@@ -232,7 +234,8 @@
         "scaleUp": "NVLink",
         "perAccelerator": 900,
         "unit": "GB/s",
-        "notes": "此处为 H200 SXM 产品口径；具体服务器 SKU 需要核实。"
+        "notes": "此处为 H200 SXM 产品口径；具体服务器 SKU 需要核实。",
+        "bandwidthScope": "per H200 SXM GPU NVLink bandwidth"
       },
       "system": {
         "scaleOut": "HGX / MGX H200 systems",
@@ -268,7 +271,8 @@
         "scaleUp": "第五代 NVLink",
         "perAccelerator": 1800,
         "unit": "GB/s",
-        "notes": "单 GPU NVLink 口径；NVL72 系统总带宽为另一层级指标。"
+        "notes": "单 GPU NVLink 口径；NVL72 系统总带宽为另一层级指标。",
+        "bandwidthScope": "per GPU NVLink bandwidth"
       },
       "system": {
         "scaleOut": "GB300 NVL72 / HGX B300",
@@ -305,7 +309,8 @@
         "scaleUp": "4th Gen AMD Infinity Architecture",
         "perAccelerator": 128,
         "unit": "GB/s per Infinity Fabric link",
-        "notes": "单链路带宽，不代表所有链路可同时达到该值。"
+        "notes": "单链路带宽，不代表所有链路可同时达到该值。",
+        "bandwidthScope": "per Infinity Fabric link"
       },
       "system": {
         "scaleOut": "8-GPU MI300X OAM platform; RCCL and host/network fabric",
