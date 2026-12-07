@@ -365,3 +365,84 @@ body[data-reading-view="technical"] #researchNote{display:block}
 }
 
 .company-coverage-results{display:block;min-width:0}
+
+
+/* AI accelerator product and roadmap explorer */
+.product-explorer{margin:0 0 26px;padding:17px 18px;background:#fff;border:1px solid #e1e7ea;border-radius:5px}
+.product-explorer-note,.product-catalog-footnote{margin:8px 0 13px;color:#78858c;font-size:10px;line-height:1.7}
+.product-explorer-controls{display:grid;grid-template-columns:minmax(180px,1fr) 190px 160px;gap:8px;margin:12px 0}
+.product-explorer-controls input,.product-explorer-controls select{min-width:0;min-height:36px;padding:7px 10px;border:1px solid #dce3e7;border-radius:3px;background:#fff;color:#3e5361;font-size:11px}
+.product-explorer-controls input:focus,.product-explorer-controls select:focus{outline:2px solid #9bb4c4;outline-offset:1px}
+.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product-card{min-width:0;padding:13px;background:#f9fbfc;border:1px solid #e4eaed;border-radius:4px}
+.product-card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:9px}
+.product-vendor{color:#7a8991;font-size:9px;letter-spacing:.04em}
+.product-card h4{margin:4px 0 2px;color:#29485f;font-size:16px;line-height:1.4}
+.product-card-header p{margin:0;color:#819098;font-size:10px}
+.product-status{flex:0 0 auto;padding:4px 6px;border-radius:3px;background:#edf2f5;color:#567186;font-size:9px;white-space:nowrap}
+.product-status-shipping,.product-status-generally_available{background:#e8f1ec;color:#50745e}
+.product-status-delivered{background:#f3eee3;color:#88734b}
+.product-architecture{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;margin:11px 0 9px;padding:8px 9px;background:#eef3f6;border-radius:3px}
+.product-architecture strong{color:#385c74;font-size:11px}
+.product-architecture span{color:#71818a;font-size:9px}
+.product-facts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0}
+.product-facts div{min-width:0;padding:8px;background:#fff;border:1px solid #e9eef0;border-radius:3px}
+.product-facts dt{color:#87939a;font-size:9px}
+.product-facts dd{margin:4px 0 0;color:#435d6f;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.product-status-note{margin:9px 0;color:#73828a;font-size:9px;line-height:1.6}
+.product-spec-details{padding-top:8px;border-top:1px solid #e2e9ec}
+.product-spec-details summary{cursor:pointer;color:#53748b;font-size:10px}
+.product-spec-list{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:9px 0;padding:0;list-style:none}
+.product-spec-list li{display:flex;flex-direction:column;gap:3px;padding:7px;background:#fff;border:1px solid #e8edef;border-radius:3px}
+.product-spec-list li span{color:#7b8990;font-size:9px}
+.product-spec-list li strong{color:#385c74;font-size:12px}
+.product-spec-list li small{color:#9aa4a9;font-size:8px}
+.product-software,.product-usecases{margin-top:8px}
+.product-software>b,.product-usecases>b{display:block;margin-bottom:5px;color:#7b8990;font-size:9px;font-weight:600}
+.product-software>div,.product-usecases>div{display:flex;flex-wrap:wrap;gap:4px}
+.product-software span,.product-usecases span{padding:3px 6px;background:#edf2f5;border-radius:2px;color:#5e7789;font-size:9px}
+.product-sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.product-sources a{color:#527a96;font-size:9px;text-decoration:underline;text-decoration-color:#cad7df;text-underline-offset:2px}
+.product-compare-toggle{width:100%;margin-top:11px;padding:8px 10px;border:1px solid #cbd8df;border-radius:3px;background:#fff;color:#4e7086;font-size:10px;cursor:pointer}
+.product-compare-toggle:hover,.product-compare-toggle.selected{background:#edf3f6;border-color:#9eb5c3}
+.product-compare-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0;padding:8px 10px;background:#f0f4f6;border-radius:3px;color:#4f6d80;font-size:10px}
+.subtle-button{padding:4px 8px;border:1px solid #d5dfe4;border-radius:3px;background:#fff;color:#627985;font-size:9px;cursor:pointer}
+.product-compare-table{margin:9px 0 13px;border:1px solid #dfe7eb;border-radius:4px;overflow:hidden}
+.product-compare-scroll{overflow-x:auto}
+.product-compare-scroll table{width:100%;min-width:560px;border-collapse:collapse;font-size:10px}
+.product-compare-scroll th,.product-compare-scroll td{padding:9px 10px;border-bottom:1px solid #e8edef;text-align:left;vertical-align:top;line-height:1.5}
+.product-compare-scroll thead th{background:#eef3f6;color:#35566d;font-weight:650}
+.product-compare-scroll tbody th{width:145px;background:#fafbfc;color:#6c7d87;font-weight:550}
+.product-compare-scroll td{color:#425d70}
+.product-compare-hint{margin:8px 10px;color:#7b8990;font-size:9px;line-height:1.6}
+@media(max-width:850px){.product-grid{grid-template-columns:1fr}.product-explorer-controls{grid-template-columns:minmax(0,1fr) 1fr 1fr}}
+@media(max-width:650px){
+ .product-explorer{padding:13px 11px;margin-bottom:18px}
+ .product-explorer-note,.product-catalog-footnote{font-size:12px;line-height:1.7}
+ .product-explorer-controls{grid-template-columns:1fr;gap:7px}
+ .product-explorer-controls input,.product-explorer-controls select{width:100%;min-height:43px;font-size:15px}
+ .product-card{padding:11px}
+ .product-vendor{font-size:11px}
+ .product-card h4{font-size:17px}
+ .product-card-header p{font-size:11px}
+ .product-status{font-size:10px}
+ .product-architecture strong{font-size:12px}
+ .product-architecture span{font-size:10px}
+ .product-facts dt{font-size:11px}
+ .product-facts dd{font-size:12px}
+ .product-status-note{font-size:11px;line-height:1.7}
+ .product-spec-details summary{font-size:12px;padding:6px 0}
+ .product-spec-list li span{font-size:10px}
+ .product-spec-list li strong{font-size:13px}
+ .product-spec-list li small{font-size:9px}
+ .product-software>b,.product-usecases>b{font-size:11px}
+ .product-software span,.product-usecases span{font-size:10px}
+ .product-sources a{font-size:11px}
+ .product-compare-toggle{min-height:40px;font-size:12px}
+ .product-compare-bar{font-size:12px}
+ .subtle-button{font-size:11px}
+ .product-compare-hint{font-size:11px;line-height:1.7}
+}
+
+.product-spec-list li small a{color:#527a96;text-decoration:underline;text-decoration-color:#cad7df;text-underline-offset:2px;white-space:nowrap}
+@media(max-width:650px){.product-spec-list li small a{font-size:10px}}
