@@ -115,6 +115,29 @@
           <div id="companyCoverageGrid" class="company-coverage-results"><p class="trend-loading">正在汇总公司与机构报道…</p></div>
         </section>
 
+        <section id="productExplorerSection" class="product-explorer" aria-labelledby="productExplorerTitle">
+          <div class="brief-section-heading">
+            <div><span class="section-kicker">ACCELERATOR PRODUCT DATABASE</span><h3 id="productExplorerTitle">AI 加速器产品与技术路线</h3></div>
+            <span id="productExplorerSummary" class="brief-reading-time">正在读取产品目录…</span>
+          </div>
+          <p class="product-explorer-note">按公开产品资料整理芯片与平台规格。厂商理论峰值、不同精度和不同系统范围不可直接横向排名；未公开参数不作推测。每项规格均可追溯到对应来源。</p>
+          <div class="product-explorer-controls">
+            <label class="sr-only" for="productSearch">搜索产品、架构或软件</label>
+            <input id="productSearch" type="search" placeholder="搜索产品、架构、软件栈…" autocomplete="off">
+            <label class="sr-only" for="productVendorFilter">按厂商筛选</label>
+            <select id="productVendorFilter"><option value="all">全部厂商</option></select>
+            <label class="sr-only" for="productTypeFilter">按产品类型筛选</label>
+            <select id="productTypeFilter"><option value="all">全部类型</option></select>
+          </div>
+          <div id="productCompareBar" class="product-compare-bar" hidden>
+            <span id="productCompareCount">已选择 0 / 3</span>
+            <button id="clearProductCompare" type="button" class="subtle-button">清空</button>
+          </div>
+          <div id="productCompareTable" class="product-compare-table" hidden></div>
+          <div id="productGrid" class="product-grid"><p class="trend-loading">正在载入产品目录…</p></div>
+          <p id="productCatalogFootnote" class="product-catalog-footnote"></p>
+        </section>
+
         <div class="section-toolbar">
           <div><span class="section-kicker">VERIFIED NEWS</span><h3>正式收录新闻</h3></div>
           <div class="toolbar-controls">
