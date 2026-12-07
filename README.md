@@ -13,6 +13,9 @@
 - 双层阅读：管理层速览（3–5 分钟）与技术深读（15–20 分钟），共享同一事实与来源
 - 将待核实线索与正式收录新闻分开显示
 - 近 30 日趋势雷达：仅从正式新闻统计主题与公司/机构的出现期数，不将提及频次误读为市场份额或技术领先程度
+- 持续事件时间线：通过稳定 eventId 汇总同一事件在不同日报中的阶段性进展
+- 前后一期快捷导航，便于按时间顺序复盘
+- 编辑质量门禁：检查摘要句数、来源链接、重复标题、管理层视角和事件阶段字段
 - 当日没有高置信度新闻时，明确显示空状态，不凑数
 
 ## 本地预览
@@ -31,7 +34,7 @@ python3 -m http.server 8000
 2. 在 \`data/index.json\` 的 \`editions\` 数组中增加该日期记录，并更新 \`latest\`。
 3. 提交到 \`main\`。GitHub Actions 会自动部署 GitHub Pages。
 
-趋势标注：每条正式新闻尽量提供 1–3 个 `themes` 和 0–5 个 `entities`。主题建议使用稳定标签，例如 `accelerator-architecture`、`memory-hbm`、`advanced-packaging`、`networking-interconnect`、`serving-inference`、`compiler-kernel`、`hyperscaler-capex`、`supply-chain`、`competition`、`funding-ma`、`policy-energy`。`entities` 使用公司/机构的规范名称。趋势雷达只统计正式收录新闻，按“出现于多少期日报”排序；不统计待核实线索，不推断市场份额、技术领先程度或趋势强度。旧档案缺少这些字段时应兼容。\n\n日报数据必须与当日实际核实的研究结果一致。不要为了填满五条而降低门槛；低置信度信息应放入 \`signals\`，并明确标注待核实。
+趋势标注：每条正式新闻尽量提供 1–3 个 `themes` 和 0–5 个 `entities`。主题建议使用稳定标签，例如 `accelerator-architecture`、`memory-hbm`、`advanced-packaging`、`networking-interconnect`、`serving-inference`、`compiler-kernel`、`hyperscaler-capex`、`supply-chain`、`competition`、`funding-ma`、`policy-energy`。`entities` 使用公司/机构的规范名称。趋势雷达只统计正式收录新闻，按“出现于多少期日报”排序；不统计待核实线索，不推断市场份额、技术领先程度或趋势强度。旧档案缺少这些字段时应兼容。\n\n事件追踪：当一条正式新闻属于一个持续发展的事件（例如产品从发布、验证、送样到量产/部署，或并购从宣布到交割），使用稳定的 `eventId`（小写英文 slug）标识同一事件，并设置 `eventStage`。允许阶段值：`announced`、`validation`、`sampling`、`production`、`deployment`、`financials`、`regulatory`、`ongoing`。只有出现新的可核实进展时才在新一期再次记录；重复背景不构成更新。事件时间线按发布日期倒序显示，最多回看最近 30 期。\n\n质量门禁：每条正式新闻摘要必须为 2–4 句，至少有一个带标签的有效来源链接；同一期不得出现重复新闻标题，也不得把同一正式新闻同时放入 `signals`。最新一期正式新闻必须有 `managementRelevance`。`eventId` 与 `eventStage` 必须成对出现，阶段必须来自允许值。\n\n日报数据必须与当日实际核实的研究结果一致。不要为了填满五条而降低门槛；低置信度信息应放入 \`signals\`，并明确标注待核实。
 
 ## 日报 JSON 结构
 
@@ -60,6 +63,8 @@ python3 -m http.server 8000
       "category": "GPU / ASIC",
       "themes": ["accelerator-architecture", "hyperscaler-capex"],
       "entities": ["NVIDIA", "Google"],
+      "eventId": "example-accelerator-deployment",
+      "eventStage": "validation",
       "confidence": "high",
       "publishedAt": "2026-12-08",
       "imageUrl": "https://example.com/image.jpg",
