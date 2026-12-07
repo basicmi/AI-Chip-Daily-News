@@ -51,7 +51,7 @@ python3 -m http.server 8000
 
 `data/technology.json → softwareComponents` 按层记录编程平台、Compiler、Runtime、Kernel Library、Collective Communication、Serving 和训练框架。每个组件包含厂商、适用产品、版本、状态、功能边界和来源。
 
-状态应区分正式可用、正式 GA、Benchmark 中实际使用、厂商文档可查和社区维护。开发分支或社区插件不能自动视为厂商生产级认证。驱动、SDK、框架、Kernel、Serving 和容器版本应作为组合理解。
+状态应区分正式可用、正式 GA、Benchmark 中实际使用、厂商文档可查和社区维护。开发分支或社区插件不能自动视为厂商生产级认证。驱动、SDK、框架、Kernel、Serving 和容器版本应作为组合理解。 架构证据覆盖度分为 High / Medium / Limited，定义见 `data/technology.json`；它表示公开证据完整程度，不是芯片性能等级。
 
 ### 模型适配
 
