@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-08",
+  "timezone": "Asia/Shanghai",
+  "window": "2026-12-07 06:56 — 2026-12-08 06:56（北京时间）",
+  "title": "AI 芯片每日简报",
+  "subtitle": "交付证据与资本风险",
+  "executiveSummary": "本期没有达到正式收录门槛的新增事件。重点跟踪美国出口监管讨论、AI 基础设施回报风险及中国芯片产业投资；区分旧公告、政策提议与已兑现事实。",
+  "managementBrief": {
+    "headline": "市场对 AI 投资回报的担忧加深，但尚无足够证据确认采购或资本开支发生实质变化。",
+    "demand": "本期未发现高置信度新增信号",
+    "competition": "本期未发现高置信度新增信号",
+    "capital": "本期未发现高置信度新增信号",
+    "supplyChain": "本期未发现高置信度新增信号",
+    "policy": "本期未发现高置信度新增信号；参议员提出限制建议，尚非生效政策。"
+  },
+  "emptyMessage": "今日无更多高置信度重要信号。",
+  "stories": [],
+  "signals": [
+    {
+      "title": "美国参议员提出暂停先进 AI 开发及对华高端芯片出口的建议",
+      "status": "政策提议 · 非生效规则",
+      "note": "TIME 12月7日采访报道，参议员 Elissa Slotkin 提出暂停先进模型开发、新建数据中心及部分对华芯片出口的建议。尚未核实正式法案文本或执行安排。",
+      "source": {
+        "label": "TIME 12月7日采访",
+        "url": "https://time.com/article/2026/12/07/slotkin-calls-for-pause-on-advanced-ai-development-chip-sales-to-china/"
+      },
+      "managementRelevance": "关注提议是否形成正式立法及跨党派支持，不宜当作现行出口限制。"
+    },
+    {
+      "title": "美国芯片股下跌，AI 投资回报受到关注",
+      "status": "市场观察 · 非订单变化",
+      "note": "Reuters 12月7日报道美国半导体指数下跌近4%，市场关注 AI 投资回报及 NVIDIA 财务披露问题。价格波动不证明实际订单或资本开支减少。",
+      "source": {
+        "label": "Reuters 12月7日市场报道",
+        "url": "https://www.reuters.com/business/sp-dow-futures-drift-investors-reassess-ai-trade-before-fed-meet-2026-12-07/"
+      },
+      "managementRelevance": "跟踪客户融资成本、实际采购承诺、现金流和资本开支指引。"
+    },
+    {
+      "title": "长鑫相关投资主体拟投资翱捷科技定制芯片业务",
+      "status": "媒体报道 · 待原始公告核实",
+      "note": "TechNode Global 12月7日报道拟投资9亿元人民币。尚未取得原始交易公告及首次披露时间，不能确认交割、持股比例或技术合作范围。",
+      "source": {
+        "label": "TechNode Global",
+        "url": "https://technode.global/2026/12/07/cxmt-900m-yuan-asr-chip-investment/"
+      },
+      "managementRelevance": "关注存储与定制 ASIC 的资本协同是否转化为客户项目和技术合作。"
+    },
+    {
+      "title": "摩尔线程两万卡集群交付",
+      "status": "背景回顾 · 窗口前披露",
+      "note": "公告落款12月7日，但公开报道显示12月6日已披露。公司称已交付两万张 MTT S5000，客户反馈已上架点亮；未披露训练效率、稳定性或订单金额。",
+      "source": {
+        "label": "Investing.com 12月7日报道",
+        "url": "https://www.investing.com/news/stock-market-news/chinas-moore-threads-shares-jump-on-record-20000chip-delivery-5069959"
+      },
+      "managementRelevance": "区分硬件交付、客户验收、收入确认与持续生产负载。"
+    }
+  ],
+  "researchNote": "建议将大规模集群的交付、点亮、验收、稳定训练分为独立证据阶段；跟踪 MFU、通信效率、故障恢复和有效训练时间。此为研发建议，不是新增实测结果。"
+}
