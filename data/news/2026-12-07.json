@@ -5,9 +5,33 @@
   "window": "2026-12-06 09:08 — 2026-12-07 09:08（北京时间）",
   "title": "AI 芯片每日简报",
   "subtitle": "面向 AI 芯片与系统架构研发",
-  "executiveSummary": "本期检索到的产业分析与后续报道尚不足以构成高置信度重大新增事件。为避免重复旧闻或把未经核实的市场线索当作事实，本期正式新闻列表留空。",
+  "executiveSummary": "今日重点观察 DRAM 制造对 EUV 设备需求的潜在影响，以及 Hyperscaler 自研 ASIC 的产品路线收敛。两项均为待核实线索，正式重大新增新闻为 0 条。",
   "emptyMessage": "今日无更多高置信度重要信号。当天不足 5 条真正重要的消息时，宁可少报，不以低价值信息凑数。",
   "stories": [],
-  "signals": [],
-  "researchNote": "持续关注 DRAM / EUV 设备需求变化，以及 Hyperscaler 专用 ASIC 的产品线整合趋势；在获得公司公告、原始论文或可核验数据前，仅作为观察方向，不列为已确认新闻。"
+  "signals": [
+    {
+      "title": "DRAM 制造可能改变 Low-NA EUV 订单结构",
+      "status": "待核实 · C",
+      "note": "早间简报引用产业新闻汇总对 SemiAnalysis 分析的转述，尚未取得原始订单统计及口径，不能确认相关比例。",
+      "whyItMatters": "存储需求可能向先进光刻设备和制造产能传导。",
+      "impact": "将 DRAM 工艺、HBM 单位容量成本及产能扩张速度纳入长期架构研究。",
+      "source": {
+        "label": "早间简报所列产业新闻汇总（待核实）",
+        "url": "https://www.readaitime.com/digests/2026-12-07"
+      }
+    },
+    {
+      "title": "TPU 与 Trainium 的产品线分化及软件统一",
+      "status": "研究跟进",
+      "note": "早间简报讨论了 Inferentia 产品线调整的媒体分析；尚无已核实的 AWS 正式终止公告，不视为新产品事件。",
+      "whyItMatters": "不同计算阶段可能需要专用硬件，同时共享软件抽象。",
+      "impact": "研究统一 Compiler IR、异构 Runtime 与专用微架构之间的性能和维护成本。",
+      "source": {
+        "label": "AWS Trainium 产品入口（背景资料）",
+        "url": "https://aws.amazon.com/machine-learning/trainium/"
+      }
+    }
+  ],
+  "researchNote": "硬件专业化、软件统一化：重点研究模型图分割、Compiler Lowering、设备侧调度及 SRAM/HBM 容量配比。此处为研发判断，不是厂商已经确认的产品路线。继续跟踪 InferenceX 的 TTFT、TPOT、吞吐和成本。",
+  "editorialNote": "本页整理自 2026-12-07 早间简报，未进行第二轮实时新闻检索。"
 }
