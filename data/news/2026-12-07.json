@@ -20,7 +20,8 @@
         "url": "https://www.readaitime.com/digests/2026-12-07"
       },
       "visual": "memory",
-      "category": "DRAM / EUV"
+      "category": "DRAM / EUV",
+      "managementRelevance": "若 DRAM 厂商持续增加先进光刻投资，可能影响设备订单、存储产能与 HBM 供应链议价；当前证据不足，暂不能据此调整投资或采购判断。"
     },
     {
       "title": "TPU 与 Trainium 的产品线分化及软件统一",
@@ -33,7 +34,8 @@
         "url": "https://aws.amazon.com/machine-learning/trainium/"
       },
       "visual": "compute",
-      "category": "GPU / ASIC"
+      "category": "GPU / ASIC",
+      "managementRelevance": "Hyperscaler 自研芯片路线会影响云服务成本、供应商竞争和客户锁定；产品线调整尚未由 AWS 正式确认，应继续观察官方路线图与云实例可用性。"
     },
     {
       "title": "Persistent Kernel：模型级执行优化值得持续研究",
@@ -46,7 +48,8 @@
       "source": {
         "label": "AMD ROCm 官方文档（背景资料）",
         "url": "https://rocm.docs.amd.com/"
-      }
+      },
+      "managementRelevance": "持续内核优化可能降低推理单位成本，但实际收益依赖模型形态、批量、芯片利用率和软件维护投入。"
     },
     {
       "title": "超大 Chiplet 封装：计算与 HBM 的物理集成",
@@ -59,7 +62,8 @@
       "source": {
         "label": "Intel Foundry（背景资料）",
         "url": "https://www.intel.com/content/www/us/en/foundry/overview.html"
-      }
+      },
+      "managementRelevance": "先进封装是 AI 加速器扩产的关键约束之一，需同时评估资本开支、良率爬坡、供应商集中度和交付周期。"
     },
     {
       "title": "P/D 异构推理：从资源池分离走向专用硬件",
@@ -72,7 +76,8 @@
       "source": {
         "label": "NVIDIA Dynamo 开源项目（背景资料）",
         "url": "https://github.com/ai-dynamo/dynamo"
-      }
+      },
+      "managementRelevance": "Prefill/Decode 分离可能改善资源利用率，也会引入网络、KV Cache 迁移与调度成本；商业价值需用端到端 Goodput 和每 token 成本验证。"
     }
   ],
   "researchNote": "硬件专业化、软件统一化：重点研究模型图分割、Compiler Lowering、设备侧调度及 SRAM/HBM 容量配比。此处为研发判断，不是厂商已经确认的产品路线。继续跟踪 InferenceX 的 TTFT、TPOT、吞吐和成本。",
