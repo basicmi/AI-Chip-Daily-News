@@ -160,6 +160,7 @@
     var editions = (state.index.editions || []).slice(0, 30);
     var themeMap = {};
     var entityMap = {};
+    var eventMap = {};
     function add(map, name, edition, story) {
       if (!name || typeof name !== "string") return;
       var key = name.trim();
@@ -180,6 +181,12 @@
         var themes = Array.isArray(story.themes) && story.themes.length ? story.themes : (story.category ? [story.category] : []);
         themes.forEach(function (theme) { add(themeMap, theme, result.entry, story); });
         (Array.isArray(story.entities) ? story.entities : []).forEach(function (entity) { add(entityMap, entity, result.entry, story); });
+        if (story.eventId) {
+          if (!eventMap[story.eventId]) eventMap[story.eventId] = {id:story.eventId, title:story.title, stage:story.eventStage || "持续跟踪", dates:{}, timeline:[]};
+          var event = eventMap[story.eventId];
+          event.dates[result.entry.date] = true;
+          if (event.timeline.length < 5) event.timeline.push({date:result.entry.date,title:story.title,stage:story.eventStage || "持续跟踪"});
+        }
       });
     });
     function sorted(map) {
@@ -192,6 +199,12 @@
     }
     var themes = sorted(themeMap);
     var entities = sorted(entityMap);
+    var events = Object.keys(eventMap).map(function (key) {
+      var item = eventMap[key];
+      item.editionCount = Object.keys(item.dates).length;
+      item.latestDate = Object.keys(item.dates).sort().reverse()[0];
+      return item;
+    }).sort(function (a,b) { return b.editionCount-a.editionCount || b.latestDate.localeCompare(a.latestDate); }).slice(0,5);
     function cards(items, label) {
       if (!items.length) return '<p class="trend-empty">尚无足够的正式新闻样本。日报积累并标注主题/机构后，这里会自动形成时间序列；待跟踪线索和背景回顾不计入。</p>';
       return items.map(function (item) {
@@ -200,7 +213,15 @@
           '<a href="?date=' + encodeURIComponent(latest.date) + '" class="trend-latest">' + escapeHtml(latest.title) + ' ↗</a></article>';
       }).join("");
     }
-    container.innerHTML = '<div class="trend-group"><div class="trend-group-heading">主题热度 <span>按出现日报期数</span></div><div class="trend-cards">' + cards(themes,"主题") + '</div></div>' +
+    var eventCards = events.length ? events.map(function (event) {
+      var latest = event.timeline[0];
+      var timeline = event.timeline.slice(0,3).map(function (item) {
+        return '<li><time>' + escapeHtml(item.date) + '</time><span>' + escapeHtml(item.stage) + '</span></li>';
+      }).join("");
+      return '<article class="event-track-card"><div class="event-track-meta"><span>' + event.editionCount + ' 期有更新</span><strong>' + escapeHtml(event.stage) + '</strong></div><h4>' + escapeHtml(event.title) + '</h4><ol>' + timeline + '</ol><a href="?date=' + encodeURIComponent(latest.date) + '">查看最近进展 ↗</a></article>';
+    }).join("") : '<p class="trend-empty">尚无跨日报持续事件。对于持续推进的同一事件，后续日报使用相同 eventId 并更新 eventStage，即可自动形成进展时间线。</p>';
+    container.innerHTML = '<div class="trend-group"><div class="trend-group-heading">持续事件 <span>同一 eventId 的跨日报更新</span></div><div class="event-track-grid">' + eventCards + '</div></div>' +
+      '<div class="trend-group"><div class="trend-group-heading">主题热度 <span>按出现日报期数</span></div><div class="trend-cards">' + cards(themes,"主题") + '</div></div>' +
       '<div class="trend-group"><div class="trend-group-heading">公司与机构 <span>按出现日报期数</span></div><div class="trend-cards">' + cards(entities,"机构") + '</div></div>';
   }
 
