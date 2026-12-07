@@ -189,3 +189,50 @@ h1 { margin: 13px 0 5px; color: var(--navy); font-size: clamp(30px, 4vw, 43px); 
 @media(max-width:360px){.header-inner,.page-shell,.footer-inner{width:calc(100% - 20px)}.top-nav{gap:8px}.brand{gap:6px}.masthead h1{font-size:27px}.overview-label{font-size:11px}}
 
 .management-insight{grid-column:1/-1;padding:9px 10px;background:#f3f6f7;border-left:2px solid #91a9b8;border-radius:2px}.management-insight .insight-label{color:#6a6554}.management-insight .insight-text{color:#4e5b61}
+
+
+/* Two-layer editorial reading experience */
+.reading-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px;padding:5px;background:#f0f3f4;border:1px solid #e1e7e9;border-radius:6px}
+.reading-mode{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:58px;padding:10px 13px;border:1px solid transparent;border-radius:4px;background:transparent;color:#52616b;text-align:left;cursor:pointer}
+.reading-mode strong{font-size:13px;color:#334d60}
+.reading-mode span{font-size:10px;color:#788791}
+.reading-mode.active{background:#fff;border-color:#d6e0e5;box-shadow:0 1px 3px #18344a0d}
+.reading-mode.active strong{color:#1e4e70}
+.management-brief{margin:0 0 24px;padding:17px 18px 18px;background:#f8faf9;border:1px solid #e2e9e5;border-radius:5px}
+.brief-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.brief-section-heading h3{margin:3px 0 0;color:#24465d;font-size:17px}
+.brief-reading-time{font-size:10px;color:#7c8b82}
+.management-brief-headline{margin:12px 0 13px;color:#40545f;font-size:12px;line-height:1.75}
+.management-brief-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.management-brief-card{padding:11px 12px;background:#fff;border:1px solid #e5ebe8;border-radius:4px;min-width:0}
+.management-card-label{display:flex;align-items:center;gap:7px;color:#547262;font-size:10px;font-weight:750}
+.management-card-label span{display:inline-grid;place-items:center;width:24px;height:21px;border-radius:3px;background:#edf3ef;color:#52715e;font-size:9px}
+.management-brief-card p{margin:7px 0 0;color:#53616a;font-size:11px;line-height:1.7}
+.story-management-insight{margin-top:10px;padding:9px 11px;background:#f3f6f4;border-left:2px solid #9aafa2}
+.story-management-insight .insight-label{color:#5d7766}
+.story-management-insight .insight-text{color:#4b5b52}
+body[data-reading-view="management"] .story-tech-insights,
+body[data-reading-view="management"] #signalsSection,
+body[data-reading-view="management"] #researchNote{display:none!important}
+body[data-reading-view="technical"] #managementBrief{display:none!important}
+body[data-reading-view="technical"] .story-tech-insights{display:grid}
+body[data-reading-view="technical"] #signalsSection,
+body[data-reading-view="technical"] #researchNote{display:block}
+@media(max-width:650px){
+ .reading-switch{position:sticky;top:5px;z-index:5;gap:5px;padding:4px;margin-bottom:14px;box-shadow:0 2px 8px #1b34470b}
+ .reading-mode{min-height:55px;padding:8px 9px}
+ .reading-mode strong{font-size:13px}
+ .reading-mode span{font-size:9px;line-height:1.35}
+ .management-brief{padding:13px 11px;margin-bottom:19px}
+ .brief-section-heading h3{font-size:18px}
+ .management-brief-headline{font-size:14px;line-height:1.8}
+ .management-brief-grid{grid-template-columns:1fr;gap:7px}
+ .management-brief-card{padding:11px}
+ .management-card-label{font-size:12px}
+ .management-brief-card p{font-size:13px;line-height:1.75}
+ .story-management-insight{margin-top:11px;padding:10px}
+}
+@media(max-width:360px){
+ .reading-mode span{font-size:8px}
+ .management-brief{padding:11px 9px}
+}
