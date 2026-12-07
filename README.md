@@ -126,6 +126,8 @@ node tests/browser-smoke.cjs
 
 GitHub Actions 会把 `source-health-report` 作为构建工件保存。当前报告覆盖的是来源登记与复核状态，不执行外网可用性扫描。人工复核后，应更新来源的 `verificationStatus`、`lastVerifiedAt` 和必要时的 `nextReviewAt`，并确认该来源仍支持对应声明的硬件、软件版本和测试口径。
 
+网站的「证据与来源追溯」模块直接读取来源登记和产品/技术/模型/Benchmark 数据集，提供来源数量、声明引用数量、核验状态统计，以及按声明类型、核验状态和关键词筛选。产品规格声明会显示原始值、单位、精度/范围和声明类型；Benchmark 结果会显示系统规模、并发、吞吐、TTFT 和功耗口径。每条关联都可打开原始来源并查看数据记录 ID 与字段路径。前端不自行推断来源是否正确，也不将未核验记录包装成已验证事实。
+
 ## 产品目录规则
 
 `data/products.json` 保存独立产品记录。每项规格必须包含稳定的 `key`、`label`、`value`、`scope`、`claimType` 和 `sourceId`，并引用产品自身的 `sources`。厂商规格、理论峰值、厂商能力声明、公司公告披露和独立 Benchmark 结果必须分开标记。未公开参数不得根据行业惯例补值。
