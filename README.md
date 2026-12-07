@@ -1,0 +1,86 @@
+# AI Chip Daily News
+
+面向 AI 芯片与系统架构研发的每日技术情报网站。使用原生 HTML、CSS、JavaScript 和 JSON，部署到 GitHub Pages，无需后端或构建工具。
+
+## 站点功能
+
+- 每日简报与核心观察
+- 历史日报按日期归档
+- 按技术领域筛选、关键词搜索
+- 新闻图片、事实摘要、重要性判断、研发启发和来源链接
+- 将待核实线索与正式收录新闻分开显示
+- 当日没有高置信度新闻时，明确显示空状态，不凑数
+
+## 本地预览
+
+在仓库根目录运行任意静态文件服务器，例如：
+
+\`\`\`bash
+python3 -m http.server 8000
+\`\`\`
+
+然后访问 http://localhost:8000 。由于浏览器的 fetch 限制，不建议直接双击打开 index.html。
+
+## 每日更新流程
+
+1. 新建 \`data/news/YYYY-MM-DD.json\`，遵循下方数据结构。
+2. 在 \`data/index.json\` 的 \`editions\` 数组中增加该日期记录，并更新 \`latest\`。
+3. 提交到 \`main\`。GitHub Actions 会自动部署 GitHub Pages。
+
+日报数据必须与当日实际核实的研究结果一致。不要为了填满五条而降低门槛；低置信度信息应放入 \`signals\`，并明确标注待核实。
+
+## 日报 JSON 结构
+
+\`\`\`json
+{
+  "schemaVersion": 1,
+  "date": "2026-12-08",
+  "timezone": "Asia/Shanghai",
+  "window": "2026-12-07 09:00 — 2026-12-08 09:00（北京时间）",
+  "title": "AI 芯片每日简报",
+  "subtitle": "面向 AI 芯片与系统架构研发",
+  "executiveSummary": "本期核心观察。",
+  "emptyMessage": "今日无更多高置信度重要信号。",
+  "stories": [
+    {
+      "id": "unique-story-id",
+      "title": "结论式标题",
+      "category": "GPU / ASIC",
+      "confidence": "high",
+      "publishedAt": "2026-12-08",
+      "imageUrl": "https://example.com/image.jpg",
+      "imageAlt": "图片说明",
+      "summary": ["事实摘要第一句。", "事实摘要第二句。"],
+      "whyItMatters": "为什么重要。",
+      "impact": "对 AI 芯片公司的影响或研发启发。",
+      "sources": [
+        { "label": "官方公告", "url": "https://example.com/source" }
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "title": "待跟踪线索",
+      "status": "待核实",
+      "note": "当前证据边界与后续核实方向。",
+      "source": { "label": "原始来源", "url": "https://example.com/source" }
+    }
+  ],
+  "researchNote": "可选的研发观察。"
+}
+\`\`\`
+
+## GitHub Pages
+
+仓库包含 \`.github/workflows/pages.yml\`。首次启用时，在 GitHub 仓库的 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。之后推送到 \`main\` 或手动运行工作流即可部署。
+
+预期网址： https://basicmi.github.io/AI-Chip-Daily-News/
+
+## 目录结构
+
+- \`index.html\`：页面结构
+- \`assets/css/style.css\`：响应式视觉样式
+- \`assets/js/app.js\`：读取索引、渲染日报、搜索与筛选
+- \`data/index.json\`：历史日报索引
+- \`data/news/\`：按日期保存的日报 JSON
+- \`.github/workflows/pages.yml\`：GitHub Pages 自动部署
