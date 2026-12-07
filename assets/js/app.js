@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var state = { index: null, edition: null, category: "all", query: "" };
+  var state = { index: null, edition: null, category: "all", query: "", readingView: "management" };
   var $ = function (selector) { return document.querySelector(selector); };
 
   function escapeHtml(value) {
@@ -77,9 +77,9 @@
         (story.publishedAt ? '<span>' + escapeHtml(story.publishedAt) + '</span>' : "") + '</div>' +
         '<h4>' + escapeHtml(story.title) + '</h4>' +
         '<p class="story-summary">' + escapeHtml(summary) + '</p>' +
-        '<div class="story-insights">' +
+        (story.managementRelevance ? '<div class="story-management-insight"><span class="insight-label">管理层视角</span><div class="insight-text">' + escapeHtml(story.managementRelevance) + '</div></div>' : "") +
+        '<div class="story-insights story-tech-insights">' +
           '<div><span class="insight-label">为什么重要</span><div class="insight-text">' + escapeHtml(story.whyItMatters || "—") + '</div></div>' +
-          (story.managementRelevance ? '<div class="management-insight"><span class="insight-label">管理层视角</span><div class="insight-text">' + escapeHtml(story.managementRelevance) + '</div></div>' : "") +
           '<div><span class="insight-label">对 AI 芯片公司的影响 / 研发启发</span><div class="insight-text">' + escapeHtml(story.impact || "—") + '</div></div>' +
         '</div>' +
         (sources ? '<div class="story-sources">' + sources + '</div>' : "") +
@@ -129,6 +129,32 @@
     }).join("");
   }
 
+  function renderManagementBrief() {
+    var brief = state.edition.managementBrief || {};
+    var items = [
+      {key:"demand", label:"需求与市场", icon:"需求"},
+      {key:"competition", label:"竞争格局", icon:"竞争"},
+      {key:"capital", label:"资本开支与商业化", icon:"资本"},
+      {key:"supplyChain", label:"供应链与交付", icon:"供应"},
+      {key:"policy", label:"政策与外部风险", icon:"风险"}
+    ].filter(function (item) { return brief[item.key]; });
+    setText("#managementBriefHeadline", brief.headline || state.edition.executiveSummary || "本期没有额外的管理层摘要。");
+    $("#managementBriefGrid").innerHTML = items.map(function (item) {
+      return '<article class="management-brief-card"><div class="management-card-label"><span>' + escapeHtml(item.icon) + '</span>' + escapeHtml(item.label) + '</div><p>' + escapeHtml(brief[item.key]) + '</p></article>';
+    }).join("");
+    $("#managementBrief").hidden = items.length === 0 && !brief.headline;
+  }
+
+  function setReadingView(view) {
+    state.readingView = view;
+    document.body.setAttribute("data-reading-view", view);
+    var management = view === "management";
+    $("#managementViewButton").classList.toggle("active", management);
+    $("#technicalViewButton").classList.toggle("active", !management);
+    $("#managementViewButton").setAttribute("aria-pressed", management ? "true" : "false");
+    $("#technicalViewButton").setAttribute("aria-pressed", management ? "false" : "true");
+  }
+
   function renderEdition() {
     var edition = state.edition;
     document.title = "AI Chip Daily News · " + edition.date;
@@ -153,8 +179,10 @@
     state.query = "";
     $("#newsSearch").value = "";
     renderCategoryOptions();
+    renderManagementBrief();
     renderStories();
     renderSignals();
+    setReadingView("management");
     renderArchive();
   }
 
@@ -190,6 +218,9 @@
   function renderArchiveError() {
     $("#archiveList").innerHTML = '<p class="archive-empty">历史档案暂不可用。</p>';
   }
+
+  $("#managementViewButton").addEventListener("click", function () { setReadingView("management"); });
+  $("#technicalViewButton").addEventListener("click", function () { setReadingView("technical"); });
 
   $("#archiveSearch").addEventListener("input", function () {
     if (state.index) renderArchive();
