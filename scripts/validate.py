@@ -111,6 +111,7 @@ require(valid_date(products_data.get("asOf")), "Invalid product catalog asOf dat
 products = products_data.get("products", [])
 product_ids = [product.get("id") for product in products]
 require(bool(products) and len(product_ids) == len(set(product_ids)), "Product catalog must contain unique product IDs")
+company_name_set = set(company_names)
 product_statuses = {"announced", "listed", "generally_available", "shipping", "delivered"}
 claim_types = {"vendor_spec", "vendor_peak", "vendor_claim", "company_disclosure", "independent_benchmark"}
 for product in products:
@@ -118,6 +119,7 @@ for product in products:
     for key in ("vendor", "name", "productType", "productForm", "architecture", "status", "statusNote"):
         require(bool(product.get(key)), f"Missing product field {key}: {product_id}")
     require(product["status"] in product_statuses, f"Invalid product status: {product_id}")
+    require(product["vendor"] in company_name_set, f"Product vendor missing from company registry: {product_id}")
     sources = product.get("sources", [])
     source_ids = [source.get("id") for source in sources]
     require(bool(sources) and len(source_ids) == len(set(source_ids)), f"Product sources must have unique IDs: {product_id}")
