@@ -200,11 +200,14 @@ for item in benchmark_results:
 
 html = (root / "index.html").read_text(encoding="utf-8")
 js = (root / "assets/js/app.js").read_text(encoding="utf-8")
-for marker in ("managementViewButton", "technicalViewButton", "managementBrief", "trendRadarGrid", "newerEdition", "olderEdition", "companyCoverageGrid", "companyCoverageSummary", "companyCoverageSearch", "companyCoverageSegment", "productSearch", "productVendorFilter", "productTypeFilter", "productGrid", "productCompareBar", "productCompareTable", "clearProductCompare", "productCatalogFootnote", "technologyExplorerSection", "technologySearch", "technologyVendorFilter", "technologyExplorerContent", "technologyCompareBar", "technologyCompareTable", "clearTechnologyCompare"):
+for marker in ("managementViewButton", "technicalViewButton", "managementBrief", "trendRadarGrid", "newerEdition", "olderEdition", "companyCoverageGrid", "companyCoverageSummary", "companyCoverageSearch", "companyCoverageSegment", "productSearch", "productVendorFilter", "productTypeFilter", "productGrid", "productCompareBar", "productCompareTable", "clearProductCompare", "productCatalogFootnote", "technologyExplorerSection", "technologySearch", "technologyVendorFilter", "technologyExplorerContent", "technologyCompareBar", "technologyCompareTable", "clearTechnologyCompare", "evidenceExplorerSection", "evidenceExplorerSummary", "evidenceSourceCount", "evidenceReferenceCount", "evidenceVerifiedCount", "evidencePendingCount", "evidenceSearch", "evidenceTypeFilter", "evidenceStatusFilter", "evidenceExplorerContent"):
     require(marker in html and marker in js, f"Missing frontend binding: {marker}")
 require("function renderCompanyCoverage()" in js and "coverage.evidence.push" in js, "Missing company evidence aggregation/rendering")
 require("function renderProductExplorer()" in js and "function renderProductComparison()" in js, "Missing product explorer/comparison rendering")
 require("data/products.json" in js, "Product catalog is not loaded by the frontend")
 require("function loadTechnologyExplorer()" in js and "function renderTechnologyExplorer()" in js, "Missing technology ecosystem explorer")
 require("data/technology.json" in js and "data/model-support.json" in js and "data/benchmarks.json" in js, "Technology/model/benchmark registries are not loaded by the frontend")
+require("data/source-registry.json" in js, "Source registry is not loaded by the frontend")
+require("function buildEvidenceRows(" in js and "function renderEvidenceExplorer(" in js and "function loadEvidenceExplorer(" in js, "Missing evidence explorer and claim traceability")
+require("evidence-status-" in js and "product_spec" in js and "benchmark_result" in js, "Missing evidence status or claim categories")
 print(f"Validated {len(dates)} daily editions, {len(companies)} company watchlist entries, {len(products)} sourced products, {len(profile_ids)} architecture profiles, {len(software_components)} software components, {len(model_records)} model support records, {len(benchmark_results)} benchmark results, product/architecture comparison, company evidence explorer, story quality gates, event tracking and frontend bindings")
