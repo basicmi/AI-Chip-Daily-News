@@ -1,0 +1,200 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawn } = require("node:child_process");
+const { chromium } = require("playwright");
+
+const root = path.resolve(__dirname, "..");
+const port = Number(process.env.PORT || 4173);
+const baseUrl = "http://127.0.0.1:" + port;
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function waitForServer(child) {
+  for (let attempt = 0; attempt < 60; attempt += 1) {
+    if (child.exitCode !== null) throw new Error("Static preview server exited before becoming ready.");
+    try {
+      const response = await fetch(baseUrl);
+      if (response.ok) return;
+    } catch (_) {
+      // The server is still starting.
+    }
+    await delay(250);
+  }
+  throw new Error("Static preview server did not become ready.");
+}
+
+async function main() {
+  const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], {
+    cwd: root,
+    stdio: "ignore"
+  });
+  let browser;
+  let page;
+  const pageErrors = [];
+  const failedLocalResponses = [];
+  try {
+    await waitForServer(server);
+    browser = await chromium.launch({ headless: true });
+    page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+    page.on("response", (response) => {
+      if (response.url().startsWith(baseUrl) && response.status() >= 400) {
+        failedLocalResponses.push(response.status() + " " + response.url());
+      }
+    });
+
+    await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => {
+      const latest = document.querySelector("#latestDate");
+      const products = document.querySelector("#productExplorerSummary");
+      const technology = document.querySelector("#technologyExplorerSummary");
+      return latest && latest.textContent.trim() !== "—" &&
+        products && products.textContent.includes("款产品") &&
+        technology && technology.textContent.includes("架构档案");
+    }, { timeout: 30000 });
+
+    const index = await page.evaluate(async () => (await fetch("data/index.json")).json());
+    const productData = await page.evaluate(async () => (await fetch("data/products.json")).json());
+    const technologyData = await page.evaluate(async () => (await fetch("data/technology.json")).json());
+    const companyData = await page.evaluate(async () => (await fetch("data/companies.json")).json());
+    assert.ok(index.editions.length > 0, "Archive index should contain at least one edition.");
+    assert.ok(productData.products.length >= 2, "At least two products are needed for comparison.");
+    assert.ok(technologyData.architectureProfiles.length >= 2, "At least two architecture profiles are needed for comparison.");
+
+    // Editorial reading modes and the current-edition empty/non-empty state.
+    await page.locator("#managementViewButton").click();
+    assert.equal(await page.locator("#managementViewButton").getAttribute("aria-pressed"), "true");
+    await page.locator("#technicalViewButton").click();
+    assert.equal(await page.locator("#technicalViewButton").getAttribute("aria-pressed"), "true");
+    const storyCount = await page.locator("#storiesGrid .story-card").count();
+    if (storyCount > 0) {
+      const title = await page.locator("#storiesGrid .story-card h4").first().textContent();
+      await page.locator("#newsSearch").fill(title.trim());
+      assert.ok(await page.locator("#storiesGrid .story-card").count() >= 1, "News search should find its selected story.");
+    } else {
+      assert.equal(await page.locator("#emptyState").isVisible(), true, "An edition with no stories should show the editorial empty state.");
+      assert.match(await page.locator("#emptyState").textContent(), /今日无更多高置信度重要信号/);
+    }
+    await page.locator("#newsSearch").fill("");
+    await page.locator("#categoryFilter").selectOption("all");
+
+    // Archive search must filter and recover cleanly.
+    await page.locator("#archiveSearch").fill(index.latest);
+    assert.ok(await page.locator("#archiveList .archive-link").count() >= 1, "Archive search should find the latest edition.");
+    await page.locator("#archiveSearch").fill("no-such-edition-should-exist");
+    assert.match(await page.locator("#archiveList").textContent(), /没有匹配/);
+    await page.locator("#archiveSearch").fill("");
+
+    // Company coverage search and segment filter.
+    await page.waitForFunction(() => document.querySelector("#companyCoverageSummary")?.textContent.includes("家有正式报道"));
+    assert.ok(companyData.companies.length > 0, "Company registry should not be empty.");
+    const companyName = companyData.companies[0].name;
+    await page.locator("#companyCoverageSearch").fill(companyName);
+    assert.ok((await page.locator("#companyCoverageGrid").textContent()).includes(companyName), "Company search should find a registered company.");
+    await page.locator("#companyCoverageSearch").fill("");
+    const companySegment = await page.locator("#companyCoverageSegment option:nth-child(2)").getAttribute("value");
+    if (companySegment) {
+      await page.locator("#companyCoverageSegment").selectOption(companySegment);
+      assert.ok((await page.locator("#companyCoverageGrid").textContent()).length > 0, "Company segment filter should render results.");
+      await page.locator("#companyCoverageSegment").selectOption("all");
+    }
+
+    // Product search, vendor/type filters and two-item comparison.
+    const firstProduct = productData.products[0];
+    await page.locator("#productSearch").fill(firstProduct.name);
+    assert.ok(await page.locator("#productGrid .product-card").count() >= 1, "Product search should find the selected product.");
+    await page.locator("#productSearch").fill("");
+    const productVendor = await page.locator("#productVendorFilter option:nth-child(2)").getAttribute("value");
+    if (productVendor) {
+      await page.locator("#productVendorFilter").selectOption(productVendor);
+      const visibleVendors = await page.locator("#productGrid .product-vendor").allTextContents();
+      assert.ok(visibleVendors.length > 0 && visibleVendors.every((value) => value.startsWith(productVendor)), "Product vendor filter should constrain all visible cards.");
+      await page.locator("#productVendorFilter").selectOption("all");
+    }
+    const productType = await page.locator("#productTypeFilter option:nth-child(2)").getAttribute("value");
+    if (productType) {
+      await page.locator("#productTypeFilter").selectOption(productType);
+      assert.ok(await page.locator("#productGrid .product-card").count() > 0, "Product type filter should return matching products.");
+      await page.locator("#productTypeFilter").selectOption("all");
+    }
+    for (const product of productData.products.slice(0, 2)) {
+      await page.locator('[data-product-id="' + product.id + '"]').click();
+    }
+    assert.equal(await page.locator("#productCompareBar").isVisible(), true, "Product comparison bar should appear.");
+    assert.equal(await page.locator("#productCompareTable table").count(), 1, "Two products should produce a comparison table.");
+    await page.locator("#clearProductCompare").click();
+    assert.equal(await page.locator("#productCompareBar").isVisible(), false, "Clearing product comparison should hide the bar.");
+
+    // Architecture search, vendor filtering, comparison and all technology tabs.
+    await page.locator('[data-tech-view="architecture"]').click();
+    assert.ok(await page.locator("#technologyExplorerContent .technology-card").count() >= 2, "Architecture view should render profiles.");
+    const techVendor = await page.locator("#technologyVendorFilter option:nth-child(2)").getAttribute("value");
+    if (techVendor) {
+      await page.locator("#technologyVendorFilter").selectOption(techVendor);
+      assert.ok(await page.locator("#technologyExplorerContent .technology-card").count() >= 1, "Technology vendor filter should return matching profiles.");
+      await page.locator("#technologyVendorFilter").selectOption("all");
+    }
+    for (const profile of technologyData.architectureProfiles.slice(0, 2)) {
+      await page.locator('[data-tech-compare-id="' + profile.productId + '"]').click();
+    }
+    assert.equal(await page.locator("#technologyCompareBar").isVisible(), true, "Architecture comparison bar should appear.");
+    assert.equal(await page.locator("#technologyCompareTable table").count(), 1, "Two architectures should produce a comparison table.");
+    await page.locator("#clearTechnologyCompare").click();
+    assert.equal(await page.locator("#technologyCompareBar").isVisible(), false, "Clearing architecture comparison should hide the bar.");
+
+    for (const view of ["software", "models", "benchmarks"]) {
+      await page.locator('[data-tech-view="' + view + '"]').click();
+      if (view === "benchmarks") {
+        assert.ok(await page.locator("#technologyExplorerContent .benchmark-definition").count() > 0, "Benchmark definitions should render.");
+        assert.ok(await page.locator("#technologyExplorerContent .benchmark-table tbody tr").count() > 0, "Benchmark result rows should render.");
+      } else {
+        assert.ok(await page.locator("#technologyExplorerContent .technology-card").count() > 0, view + " view should render records.");
+      }
+    }
+    await page.locator('[data-tech-view="models"]').click();
+    const modelTitle = (await page.locator("#technologyExplorerContent .model-card h4").first().textContent()).trim();
+    await page.locator("#technologySearch").fill(modelTitle);
+    assert.ok(await page.locator("#technologyExplorerContent .model-card").count() >= 1, "Technology search should find the selected model record.");
+    await page.locator("#technologySearch").fill("");
+    await page.locator('[data-tech-view="architecture"]').click();
+
+    // Mobile layout: no page-level horizontal overflow at common phone widths.
+    for (const width of [390, 360, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.waitForTimeout(100);
+      const dimensions = await page.evaluate(() => ({
+        viewport: window.innerWidth,
+        document: document.documentElement.scrollWidth,
+        body: document.body.scrollWidth
+      }));
+      assert.ok(dimensions.document <= dimensions.viewport + 1 && dimensions.body <= dimensions.viewport + 1,
+        "Unexpected page-level horizontal overflow at " + width + "px: " + JSON.stringify(dimensions));
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.screenshot({ path: path.join(root, "artifacts", "mobile-smoke.png"), fullPage: true });
+
+    assert.deepEqual(pageErrors, [], "Browser runtime errors were reported.");
+    assert.deepEqual(failedLocalResponses, [], "Local assets or data returned HTTP errors.");
+    process.stdout.write("Browser smoke tests passed: archive, reading modes, news filtering, company coverage, product search/filter/compare, technology tabs/search/compare, benchmark table and 390/360/320px responsive layouts.\n");
+  } catch (error) {
+    if (page) {
+      try {
+        fs.mkdirSync(path.join(root, "artifacts"), { recursive: true });
+        await page.screenshot({ path: path.join(root, "artifacts", "browser-smoke-failure.png"), fullPage: true });
+      } catch (_) {
+        // Preserve the original failure.
+      }
+    }
+    throw error;
+  } finally {
+    if (browser) await browser.close();
+    server.kill("SIGTERM");
+  }
+}
+
+main().catch((error) => {
+  process.stderr.write((error.stack || error.message || String(error)) + "\n");
+  process.exitCode = 1;
+});

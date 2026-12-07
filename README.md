@@ -25,6 +25,31 @@ python3 -m http.server 8000
 
 访问 http://localhost:8000 。由于浏览器的 fetch 限制，不建议直接双击打开 `index.html`。
 
+## 自动化质量门禁（V1.1）
+
+GitHub Actions 在固定的 Ubuntu 24.04 环境中运行真实 Chromium 浏览器测试，避免使用 `ubuntu-latest` 时系统镜像升级造成 Playwright 浏览器依赖不兼容。Playwright 版本固定为 1.65.2。
+
+浏览器回归覆盖：
+- 首页、最新日报和历史归档加载
+- 管理层 / 技术阅读视图切换
+- 新闻搜索、领域筛选和空日报状态
+- 公司情报搜索与产业环节筛选
+- 产品搜索、厂商/类型筛选及双产品对比
+- 架构搜索、厂商筛选、双架构对比
+- 软件、模型适配和 Benchmark 三个技术视图
+- 390px、360px、320px 手机宽度下的页面级横向溢出检查
+- 浏览器运行时错误和本地资源 HTTP 错误
+
+本地运行浏览器测试：
+
+```bash
+npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.65.2
+npx playwright install chromium
+node tests/browser-smoke.cjs
+```
+
+测试会在本地启动静态预览服务器。失败时会生成截图到 `artifacts/`；GitHub Actions 会将截图作为失败工件上传。
+
 ## 数据目录
 
 | 文件 | 内容 |
