@@ -187,3 +187,5 @@ h1 { margin: 13px 0 5px; color: var(--navy); font-size: clamp(30px, 4vw, 43px); 
 .sidebar{scroll-margin-top:12px}.archive-search-label,.archive-search{display:block}.archive-list{display:grid;overflow:visible;gap:7px}.archive-link{min-width:0;padding:12px}.archive-link time{font-size:14px}.archive-link span{font-size:13px}.footer-inner{font-size:11px}
 }
 @media(max-width:360px){.header-inner,.page-shell,.footer-inner{width:calc(100% - 20px)}.top-nav{gap:8px}.brand{gap:6px}.masthead h1{font-size:27px}.overview-label{font-size:11px}}
+
+.management-insight{grid-column:1/-1;padding:9px 10px;background:#f3f6f7;border-left:2px solid #91a9b8;border-radius:2px}.management-insight .insight-label{color:#6a6554}.management-insight .insight-text{color:#4e5b61}
