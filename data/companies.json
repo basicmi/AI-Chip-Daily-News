@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "windowDays": 30,
+  "methodology": "本名单是固定监测范围，不代表公司排名、市场份额或技术实力。报道覆盖仅统计最近 30 期正式收录新闻中明确标注的 entities；不统计 signals、背景回顾或仅在图片/链接中出现的名称。未出现只表示本日报窗口内没有正式收录，不代表公司没有活动。",
+  "companies": [
+    {"name":"NVIDIA","aliases":["NVIDIA","Nvidia"],"segment":"加速器与系统","region":"美国"},
+    {"name":"AMD","aliases":["AMD","Advanced Micro Devices"],"segment":"加速器与系统","region":"美国"},
+    {"name":"Intel","aliases":["Intel","Intel Corporation"],"segment":"加速器与系统","region":"美国"},
+    {"name":"Google","aliases":["Google","Google Cloud"],"segment":"云厂商与自研芯片","region":"美国"},
+    {"name":"AWS","aliases":["AWS","Amazon Web Services","Amazon"],"segment":"云厂商与自研芯片","region":"美国"},
+    {"name":"Microsoft","aliases":["Microsoft","Azure"],"segment":"云厂商与基础设施","region":"美国"},
+    {"name":"Meta","aliases":["Meta","Facebook"],"segment":"云厂商与基础设施","region":"美国"},
+    {"name":"Oracle","aliases":["Oracle"],"segment":"云厂商与基础设施","region":"美国"},
+    {"name":"Broadcom","aliases":["Broadcom"],"segment":"定制 ASIC 与互联","region":"美国"},
+    {"name":"Marvell","aliases":["Marvell"],"segment":"定制 ASIC 与互联","region":"美国"},
+    {"name":"TSMC","aliases":["TSMC","Taiwan Semiconductor Manufacturing Company"],"segment":"晶圆制造与先进封装","region":"中国台湾"},
+    {"name":"Samsung Electronics","aliases":["Samsung Electronics","Samsung Semiconductor","Samsung"],"segment":"晶圆制造与存储","region":"韩国"},
+    {"name":"SK hynix","aliases":["SK hynix","SK Hynix","SK海力士"],"segment":"HBM 与存储","region":"韩国"},
+    {"name":"Micron","aliases":["Micron","Micron Technology"],"segment":"HBM 与存储","region":"美国"},
+    {"name":"ASE","aliases":["ASE","ASE Technology","日月光"],"segment":"先进封装","region":"中国台湾"},
+    {"name":"Arm","aliases":["Arm","Arm Holdings"],"segment":"IP 与计算平台","region":"英国"},
+    {"name":"Qualcomm","aliases":["Qualcomm"],"segment":"IP 与边缘计算","region":"美国"},
+    {"name":"Huawei","aliases":["Huawei","华为"],"segment":"中国 AI 芯片与系统","region":"中国"},
+    {"name":"Cambricon","aliases":["Cambricon","寒武纪"],"segment":"中国 AI 芯片与系统","region":"中国"},
+    {"name":"Hygon","aliases":["Hygon","海光信息"],"segment":"中国 AI 芯片与系统","region":"中国"},
+    {"name":"Moore Threads","aliases":["Moore Threads","摩尔线程"],"segment":"中国 AI 芯片与系统","region":"中国"},
+    {"name":"MetaX","aliases":["MetaX","沐曦"],"segment":"中国 AI 芯片与系统","region":"中国"},
+    {"name":"Enflame","aliases":["Enflame","燧原"],"segment":"中国 AI 芯片与系统","region":"中国"},
+    {"name":"Biren Technology","aliases":["Biren Technology","Biren","壁仞"],"segment":"中国 AI 芯片与系统","region":"中国"}
+  ]
+}
