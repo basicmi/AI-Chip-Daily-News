@@ -105,14 +105,25 @@
     }
   }
 
+  function signalVisual(signal) {
+    var type = signal.visual || "system";
+    var drawings = {
+      memory: '<g fill="#8daac0" stroke="#52738d"><rect x="65" y="26" width="80" height="58" rx="4"/><rect x="160" y="36" width="35" height="38" rx="2"/><rect x="200" y="36" width="35" height="38" rx="2"/></g><path d="M145 55H160M195 55H200" stroke="#52738d" stroke-width="2"/><g fill="#173f60" font-size="11" text-anchor="middle"><text x="105" y="59">DRAM</text><text x="197" y="22">EUV</text></g>',
+      compute: '<g fill="#527fa5"><rect x="43" y="25" width="85" height="58" rx="4"/><rect x="172" y="25" width="85" height="58" rx="4"/></g><path d="M128 54H172" stroke="#62788a" stroke-width="3"/><g fill="white" font-size="12" text-anchor="middle"><text x="85" y="58">TPU</text><text x="214" y="58">ASIC</text></g>',
+      kernel: '<g fill="#527fa5"><rect x="30" y="27" width="24" height="20"/><rect x="62" y="27" width="24" height="20"/><rect x="94" y="27" width="24" height="20"/><rect x="126" y="27" width="24" height="20"/><rect x="158" y="27" width="24" height="20"/><rect x="190" y="27" width="24" height="20"/><rect x="222" y="27" width="24" height="20"/><rect x="30" y="65" width="216" height="22" rx="3"/></g><text x="138" y="80" font-size="11" fill="white" text-anchor="middle">Persistent execution</text>',
+      package: '<rect x="52" y="18" width="196" height="72" rx="5" fill="#d4e1d7" stroke="#7b9987"/><g fill="#527fa5"><rect x="94" y="32" width="112" height="44" rx="3"/><rect x="62" y="32" width="24" height="44"/><rect x="214" y="32" width="24" height="44"/></g><text x="150" y="58" fill="white" font-size="11" text-anchor="middle">Compute + HBM</text>',
+      system: '<g fill="#527fa5"><rect x="50" y="24" width="80" height="60" rx="4"/><rect x="170" y="24" width="80" height="60" rx="4"/></g><path d="M130 54H170" stroke="#52738d" stroke-width="3"/><g fill="white" font-size="11" text-anchor="middle"><text x="90" y="58">Prefill</text><text x="210" y="58">Decode</text></g>'
+    };
+    return '<div class="story-visual"><svg viewBox="0 0 300 110" role="img" aria-label="技术概念示意">' + (drawings[type] || drawings.system) + '</svg><span class="visual-label">概念示意 · 非产品实拍</span></div>';
+  }
+
   function renderSignals() {
     var signals = state.edition.signals || [];
     $("#signalsSection").hidden = signals.length === 0;
     $("#signalsList").innerHTML = signals.map(function (signal) {
       var source = signal.source && signal.source.url && safeUrl(signal.source.url)
-        ? '<a href="' + escapeHtml(safeUrl(signal.source.url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(signal.source.label || "查看来源") + ' ↗</a>'
-        : "";
-      return '<article class="signal-item"><span class="signal-status">' + escapeHtml(signal.status || "待核实") + '</span><div><h4>' +
+        ? '<a href="' + escapeHtml(safeUrl(signal.source.url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(signal.source.label || "查看来源") + ' ↗</a>' : "";
+      return '<article class="signal-item">' + signalVisual(signal) + '<div class="story-body"><div class="story-meta"><span class="category-tag">' + escapeHtml(signal.category || "技术观察") + '</span><span class="signal-status">' + escapeHtml(signal.status || "待核实") + '</span></div><h4>' +
         escapeHtml(signal.title) + '</h4><p>' + escapeHtml(signal.note || "") + '</p>' + (signal.whyItMatters ? '<p><strong>为什么重要：</strong>' + escapeHtml(signal.whyItMatters) + '</p>' : "") + (signal.impact ? '<p><strong>研发启发：</strong>' + escapeHtml(signal.impact) + '</p>' : "") + source + '</div></article>';
     }).join("");
   }
