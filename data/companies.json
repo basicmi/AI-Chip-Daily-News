@@ -7,7 +7,7 @@
     {"name":"AMD","aliases":["AMD","Advanced Micro Devices"],"segment":"加速器与系统","region":"美国"},
     {"name":"Intel","aliases":["Intel","Intel Corporation"],"segment":"加速器与系统","region":"美国"},
     {"name":"Google","aliases":["Google","Google Cloud"],"segment":"云厂商与自研芯片","region":"美国"},
-    {"name":"AWS","aliases":["AWS","Amazon Web Services","Amazon"],"segment":"云厂商与自研芯片","region":"美国"},
+    {"name":"AWS","aliases":["AWS","Amazon Web Services"],"segment":"云厂商与自研芯片","region":"美国"},
     {"name":"Microsoft","aliases":["Microsoft","Azure"],"segment":"云厂商与基础设施","region":"美国"},
     {"name":"Meta","aliases":["Meta","Facebook"],"segment":"云厂商与基础设施","region":"美国"},
     {"name":"Oracle","aliases":["Oracle"],"segment":"云厂商与基础设施","region":"美国"},
