@@ -625,5 +625,17 @@
       "evidence": "community_project",
       "source": "https://github.com/MetaX-MACA/vLLM-metax"
     }
-  ]
+  ],
+  "evidenceCoverageDefinitions": {
+    "high": "架构和关键内存/互联规格有官方技术文档或规格表支持；核心软件路径有明确官方文档或独立验证",
+    "medium": "主要架构和部分软件事实有来源，但关键系统参数或实际部署证据不完整",
+    "limited": "公开资料不足以建立完整微架构、软件版本或系统能力矩阵；未披露字段不作推测"
+  },
+  "softwareStatusDefinitions": {
+    "production": "正式发布并面向生产使用",
+    "generally_available": "厂商明确宣布 GA",
+    "benchmark_verified": "在明确列出的第三方验证测试配置中出现",
+    "community_maintained": "社区维护，不等于厂商正式认证",
+    "vendor_documentation": "有厂商产品或开发文档，但本档案不据此推断生产成熟度"
+  }
 }
