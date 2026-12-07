@@ -79,6 +79,7 @@
         '<p class="story-summary">' + escapeHtml(summary) + '</p>' +
         '<div class="story-insights">' +
           '<div><span class="insight-label">为什么重要</span><div class="insight-text">' + escapeHtml(story.whyItMatters || "—") + '</div></div>' +
+          (story.managementRelevance ? '<div class="management-insight"><span class="insight-label">管理层视角</span><div class="insight-text">' + escapeHtml(story.managementRelevance) + '</div></div>' : "") +
           '<div><span class="insight-label">对 AI 芯片公司的影响 / 研发启发</span><div class="insight-text">' + escapeHtml(story.impact || "—") + '</div></div>' +
         '</div>' +
         (sources ? '<div class="story-sources">' + sources + '</div>' : "") +
@@ -124,7 +125,7 @@
       var source = signal.source && signal.source.url && safeUrl(signal.source.url)
         ? '<a href="' + escapeHtml(safeUrl(signal.source.url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(signal.source.label || "查看来源") + ' ↗</a>' : "";
       return '<article class="signal-item">' + signalVisual(signal) + '<div class="story-body"><div class="story-meta"><span class="category-tag">' + escapeHtml(signal.category || "技术观察") + '</span><span class="signal-status">' + escapeHtml(signal.status || "待核实") + '</span></div><h4>' +
-        escapeHtml(signal.title) + '</h4><p>' + escapeHtml(signal.note || "") + '</p>' + (signal.whyItMatters ? '<p><strong>为什么重要：</strong>' + escapeHtml(signal.whyItMatters) + '</p>' : "") + (signal.impact ? '<p><strong>研发启发：</strong>' + escapeHtml(signal.impact) + '</p>' : "") + source + '</div></article>';
+        escapeHtml(signal.title) + '</h4><p>' + escapeHtml(signal.note || "") + '</p>' + (signal.whyItMatters ? '<p><strong>为什么重要：</strong>' + escapeHtml(signal.whyItMatters) + '</p>' : "") + (signal.impact ? '<p><strong>研发启发：</strong>' + escapeHtml(signal.impact) + '</p>' : "") + (signal.managementRelevance ? '<p><strong>管理层视角：</strong>' + escapeHtml(signal.managementRelevance) + '</p>' : "") + source + '</div></article>';
     }).join("");
   }
 
