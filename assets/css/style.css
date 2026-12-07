@@ -265,3 +265,15 @@ body[data-reading-view="technical"] #researchNote{display:block}
  .trend-latest{font-size:13px;line-height:1.6}
  .trend-empty,.trend-loading{font-size:13px}
 }
+
+
+/* Adjacent-edition navigation */
+.edition-nav{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin-top:9px}
+.edition-nav-link{display:inline-flex;align-items:center;justify-content:center;padding:6px 9px;border:1px solid #dfe6e9;border-radius:3px;color:#58758a;background:#fff;font-size:10px;text-decoration:none;line-height:1.4}
+.edition-nav-link:hover{border-color:#9eb2bf;background:#f7fafb}
+.edition-nav-link.disabled{color:#aab3b8;background:#f7f8f8;border-color:#edf0f1;pointer-events:none}
+@media(max-width:650px){
+ .edition-heading{align-items:flex-start;flex-wrap:wrap}
+ .edition-nav{width:100%;justify-content:space-between;margin-top:2px}
+ .edition-nav-link{flex:1;padding:9px 7px;font-size:11px}
+}
