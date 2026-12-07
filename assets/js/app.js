@@ -23,7 +23,7 @@
 
   function setText(selector, value) {
     var node = $(selector);
-    if (node) node.textContent = value || "";
+    if (node) node.textContent = value == null ? "" : String(value);
   }
 
   function renderArchive() {
@@ -40,7 +40,7 @@
       var selected = state.edition && item.date === state.edition.date;
       return '<a class="archive-link' + (selected ? " selected" : "") + '" href="?date=' + encodeURIComponent(item.date) + '">' +
         '<time datetime="' + escapeHtml(item.date) + '">' + escapeHtml(item.date) + '</time>' +
-        '<span>' + escapeHtml(item.title || item.summary || "每日简报") + '</span></a>';
+        '<span>' + escapeHtml(item.summary || item.title || "每日简报") + '</span></a>';
     }).join("");
   }
 
@@ -58,16 +58,19 @@
     state.category = select.value;
   }
 
+  function safeUrl(value) { try { var u = new URL(value, location.href); return /^https?:$/.test(u.protocol) ? u.href : ""; } catch (_) { return ""; } }
+
   function storyCard(story) {
-    var image = story.imageUrl
-      ? '<img src="' + escapeHtml(story.imageUrl) + '" alt="' + escapeHtml(story.imageAlt || story.title) + '" loading="lazy" referrerpolicy="no-referrer">'
+    var imageUrl = story.imageUrl && safeUrl(story.imageUrl);
+    var image = imageUrl
+      ? '<img src="' + escapeHtml(imageUrl) + '" alt="' + escapeHtml(story.imageAlt || story.title) + '" loading="lazy" referrerpolicy="no-referrer">'
       : '<div class="placeholder-mark" aria-hidden="true">AI / CHIP</div>';
     var summary = Array.isArray(story.summary) ? story.summary.join(" ") : (story.summary || "");
-    var sources = (story.sources || []).map(function (source) {
-      return '<a href="' + escapeHtml(source.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(source.label || "来源") + ' ↗</a>';
+    var sources = (story.sources || []).filter(function (source) { return source.url && safeUrl(source.url); }).map(function (source) {
+      return '<a href="' + escapeHtml(safeUrl(source.url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(source.label || "来源") + ' ↗</a>';
     }).join("");
     return '<article class="story-card">' +
-      '<div class="story-visual' + (story.imageUrl ? "" : " placeholder") + '">' + image + '</div>' +
+      '<div class="story-visual' + (imageUrl ? "" : " placeholder") + '">' + image + '</div>' +
       '<div class="story-body">' +
         '<div class="story-meta"><span class="category-tag">' + escapeHtml(story.category || "技术动态") + '</span>' +
         '<span class="confidence ' + escapeHtml(story.confidence || "medium") + '">' + confidenceLabel(story.confidence) + '</span>' +
@@ -91,6 +94,7 @@
       return categoryMatch && text.indexOf(query) >= 0;
     });
     $("#storiesGrid").innerHTML = filtered.map(storyCard).join("");
+    $("#storiesGrid").querySelectorAll("img").forEach(function (img) { function fallback() { var parent = img.parentElement; if (!parent) return; parent.classList.add("placeholder"); parent.innerHTML = '<div class="placeholder-mark" aria-label="图片暂不可用">AI / CHIP</div>'; } img.addEventListener("error", fallback, {once:true}); if (img.complete && img.naturalWidth === 0) fallback(); });
     $("#emptyState").hidden = filtered.length > 0;
     if (stories.length && !filtered.length) {
       $("#emptyState").querySelector("h3").textContent = "没有匹配的新闻";
@@ -105,19 +109,19 @@
     var signals = state.edition.signals || [];
     $("#signalsSection").hidden = signals.length === 0;
     $("#signalsList").innerHTML = signals.map(function (signal) {
-      var source = signal.source && signal.source.url
-        ? '<a href="' + escapeHtml(signal.source.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(signal.source.label || "查看来源") + ' ↗</a>'
+      var source = signal.source && signal.source.url && safeUrl(signal.source.url)
+        ? '<a href="' + escapeHtml(safeUrl(signal.source.url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(signal.source.label || "查看来源") + ' ↗</a>'
         : "";
       return '<article class="signal-item"><span class="signal-status">' + escapeHtml(signal.status || "待核实") + '</span><div><h4>' +
-        escapeHtml(signal.title) + '</h4><p>' + escapeHtml(signal.note || "") + '</p>' + source + '</div></article>';
+        escapeHtml(signal.title) + '</h4><p>' + escapeHtml(signal.note || "") + '</p>' + (signal.whyItMatters ? '<p><strong>为什么重要：</strong>' + escapeHtml(signal.whyItMatters) + '</p>' : "") + (signal.impact ? '<p><strong>研发启发：</strong>' + escapeHtml(signal.impact) + '</p>' : "") + source + '</div></article>';
     }).join("");
   }
 
   function renderEdition() {
     var edition = state.edition;
     document.title = "AI Chip Daily News · " + edition.date;
-    setText("#latestDate", edition.date);
-    setText("#latestWindow", edition.window || "过去 24 小时");
+    setText("#latestDate", state.index.latest);
+    setText("#latestWindow", edition.date === state.index.latest ? (edition.window || "过去 24 小时") : "正在浏览历史简报");
     setText("#editionTitle", edition.title || "AI 芯片每日简报");
     setText("#editionSubtitle", edition.subtitle || "面向 AI 芯片与系统架构研发");
     setText("#editionDate", formatDate(edition.date));
@@ -165,7 +169,7 @@
       setText("#editionSubtitle", error.message || "请稍后刷新页面。");
       $("#executiveSummary").querySelector("p").textContent = "请检查数据文件与 GitHub Pages 部署状态。";
       $("#storiesGrid").innerHTML = "";
-      $("#emptyState").hidden = false;
+      $("#emptyState").hidden = true;
       renderArchiveError();
     }
   }
