@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var state = { index: null, edition: null, category: "all", query: "", readingView: "management", companyCoverageRows: [], companyQuery: "", companySegment: "all" };
+  var state = { index: null, edition: null, category: "all", query: "", readingView: "management", companyCoverageRows: [], companyQuery: "", companySegment: "all", productCatalog: null, productQuery: "", productVendor: "all", productType: "all", comparedProducts: [] };
   var $ = function (selector) { return document.querySelector(selector); };
 
   function escapeHtml(value) {
@@ -335,6 +335,145 @@
     var activeHtml = active.map(companyCard).join("");
     var quietHtml = quiet.length ? '<details class="company-unseen-details"><summary>查看 ' + quiet.length + ' 家当前筛选范围内暂无正式报道的公司</summary><div class="company-coverage-grid">' + quiet.map(companyCard).join("") + '</div></details>' : "";
     container.innerHTML = (activeHtml ? '<div class="company-coverage-grid">' + activeHtml + '</div>' : '<p class="trend-empty">当前筛选范围内，近 30 期尚无正式新闻证据。线索与背景回顾不会计入。</p>') + quietHtml;
+  }
+
+  var productStatusLabels = {
+    announced:"已发布", listed:"厂商产品目录", generally_available:"正式可用", shipping:"已开始出货", delivered:"已披露交付"
+  };
+  var productClaimLabels = {
+    vendor_spec:"厂商规格", vendor_peak:"厂商理论峰值", vendor_claim:"厂商能力声明", company_disclosure:"公司公告披露"
+  };
+
+  async function renderProductExplorer() {
+    var grid = $("#productGrid");
+    try {
+      var response = await fetch("data/products.json", {cache:"no-store"});
+      if (!response.ok) throw new Error("产品目录读取失败（" + response.status + "）");
+      state.productCatalog = await response.json();
+      var products = state.productCatalog.products || [];
+      var vendors = Array.from(new Set(products.map(function (item) { return item.vendor; }))).sort();
+      var types = Array.from(new Set(products.map(function (item) { return item.productType; }))).sort();
+      $("#productVendorFilter").innerHTML = '<option value="all">全部厂商</option>' + vendors.map(function (name) {
+        return '<option value="' + escapeHtml(name) + '">' + escapeHtml(name) + '</option>';
+      }).join("");
+      $("#productTypeFilter").innerHTML = '<option value="all">全部类型</option>' + types.map(function (name) {
+        return '<option value="' + escapeHtml(name) + '">' + escapeHtml(name) + '</option>';
+      }).join("");
+      $("#productExplorerSummary").textContent = products.length + " 款产品 · 更新至 " + (state.productCatalog.asOf || "—");
+      $("#productCatalogFootnote").textContent = state.productCatalog.methodology || "";
+      renderProductCards();
+    } catch (error) {
+      grid.innerHTML = '<p class="trend-empty">产品目录暂不可用：' + escapeHtml(error.message || "请稍后重试") + '</p>';
+      $("#productExplorerSummary").textContent = "目录暂不可用";
+    }
+  }
+
+  function productSearchText(product) {
+    return [product.vendor,product.name,product.family,product.productType,product.productForm,product.generation,product.architecture,product.processNode,
+      (product.software || []).join(" "),(product.useCases || []).join(" "),product.statusNote,
+      (product.specs || []).map(function (spec) { return [spec.label,spec.value,spec.unit,spec.precision].join(" "); }).join(" ")
+    ].join(" ").toLocaleLowerCase();
+  }
+
+  function renderProductCards() {
+    var catalog = state.productCatalog;
+    if (!catalog) return;
+    var products = (catalog.products || []).filter(function (product) {
+      var vendorMatch = state.productVendor === "all" || product.vendor === state.productVendor;
+      var typeMatch = state.productType === "all" || product.productType === state.productType;
+      var queryMatch = !state.productQuery || productSearchText(product).indexOf(state.productQuery.toLocaleLowerCase()) >= 0;
+      return vendorMatch && typeMatch && queryMatch;
+    });
+    var grid = $("#productGrid");
+    if (!products.length) {
+      grid.innerHTML = '<p class="trend-empty">没有匹配的产品。请调整搜索词或筛选条件。</p>';
+      renderProductComparison();
+      return;
+    }
+    function memoryText(memory) {
+      if (!memory) return "未披露";
+      var parts = [];
+      if (memory.capacity != null) parts.push(memory.capacity + " " + (memory.unit || ""));
+      if (memory.type) parts.push(memory.type);
+      if (memory.bandwidth != null) parts.push(memory.bandwidth + " " + (memory.bandwidthUnit || ""));
+      return parts.length ? parts.join(" · ") : "未披露";
+    }
+    function interconnectText(interconnect) {
+      if (!interconnect) return "未披露";
+      var parts = [];
+      if (interconnect.scaleUp) parts.push(interconnect.scaleUp);
+      if (interconnect.bandwidth != null) parts.push(interconnect.bandwidth + " " + (interconnect.bandwidthUnit || ""));
+      if (interconnect.scaleOut) parts.push(interconnect.scaleOut);
+      return parts.length ? parts.join(" · ") : "未披露";
+    }
+    grid.innerHTML = products.map(function (product) {
+      var selected = state.comparedProducts.indexOf(product.id) >= 0;
+      var specs = (product.specs || []).map(function (spec) {
+        var value = typeof spec.value === "string" ? spec.value : String(spec.value);
+        return '<li><span>' + escapeHtml(spec.label) + '</span><strong>' + escapeHtml(value + (spec.unit ? " " + spec.unit : "")) + '</strong><small>' + escapeHtml(spec.precision ? spec.precision + " · " : "") + escapeHtml(productClaimLabels[spec.claimType] || "来源记录") + '</small></li>';
+      }).join("");
+      var sources = (product.sources || []).map(function (source) {
+        return '<a href="' + escapeHtml(safeUrl(source.url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(source.label) + ' ↗</a>';
+      }).join("");
+      var software = (product.software || []).map(function (item) { return '<span>' + escapeHtml(item) + '</span>'; }).join("");
+      var useCases = (product.useCases || []).map(function (item) { return '<span>' + escapeHtml(item) + '</span>'; }).join("");
+      return '<article class="product-card"><div class="product-card-header"><div><span class="product-vendor">' + escapeHtml(product.vendor) + ' · ' + escapeHtml(product.productType) + '</span><h4>' + escapeHtml(product.name) + '</h4><p>' + escapeHtml(product.family || product.generation || "") + '</p></div><span class="product-status product-status-' + escapeHtml(product.status) + '">' + escapeHtml(productStatusLabels[product.status] || "状态待核实") + '</span></div>' +
+        '<div class="product-architecture"><strong>' + escapeHtml(product.architecture || "架构未披露") + '</strong><span>' + escapeHtml(product.productForm || "") + '</span></div>' +
+        '<dl class="product-facts"><div><dt>制程</dt><dd>' + escapeHtml(product.processNode || "未公开") + '</dd></div><div><dt>内存</dt><dd>' + escapeHtml(memoryText(product.memory)) + '</dd></div><div><dt>Scale-up / 互联</dt><dd>' + escapeHtml(interconnectText(product.interconnect)) + '</dd></div></dl>' +
+        '<p class="product-status-note">' + escapeHtml(product.statusNote || "") + '</p>' +
+        '<details class="product-spec-details"><summary>规格与来源（' + (product.specs || []).length + ' 项）</summary><ul class="product-spec-list">' + specs + '</ul><div class="product-software"><b>软件栈</b><div>' + software + '</div></div><div class="product-usecases"><b>典型用途</b><div>' + useCases + '</div></div><div class="product-sources">' + sources + '</div></details>' +
+        '<button type="button" class="product-compare-toggle' + (selected ? " selected" : "") + '" data-product-id="' + escapeHtml(product.id) + '" aria-pressed="' + (selected ? "true" : "false") + '">' + (selected ? "已加入对比 ✓" : "加入产品对比 +") + '</button></article>';
+    }).join("");
+    renderProductComparison();
+  }
+
+  function renderProductComparison() {
+    var catalog = state.productCatalog;
+    var selected = state.comparedProducts.map(function (id) {
+      return catalog && (catalog.products || []).find(function (item) { return item.id === id; });
+    }).filter(Boolean);
+    var bar = $("#productCompareBar");
+    var table = $("#productCompareTable");
+    bar.hidden = selected.length === 0;
+    $("#productCompareCount").textContent = "已选择 " + selected.length + " / 3 款产品";
+    if (!selected.length) {
+      table.hidden = true;
+      table.innerHTML = "";
+      return;
+    }
+    if (selected.length < 2) {
+      table.hidden = false;
+      table.innerHTML = '<p class="product-compare-hint">再选择至少一款产品，即可并排查看规格。最多可比较 3 款。</p>';
+      return;
+    }
+    var rows = [
+      {key:"architecture",label:"架构"},{key:"processNode",label:"制程"},
+      {key:"memory",label:"内存容量 / 类型 / 带宽",format:function (p) { var m=p.memory||{};return [m.capacity!=null?m.capacity+" "+(m.unit||""):"未披露",m.type,m.bandwidth!=null?m.bandwidth+" "+(m.bandwidthUnit||""):""].filter(Boolean).join(" · ")||"未披露"; }},
+      {key:"interconnect",label:"Scale-up / 互联",format:function (p) { var x=p.interconnect||{};return [x.scaleUp,x.bandwidth!=null?x.bandwidth+" "+(x.bandwidthUnit||""):null,x.scaleOut].filter(Boolean).join(" · ")||"未披露"; }},
+      {key:"status",label:"产品阶段",format:function (p) { return productStatusLabels[p.status]||p.status||"未披露"; }}
+    ];
+    var specKeys = ["bf16_peak","fp8_peak","mxfp4_peak","nvfp4_inference","fp16_peak","power"];
+    specKeys.forEach(function (key) {
+      if (selected.some(function (p) { return (p.specs||[]).some(function (spec) { return spec.key===key; }); })) {
+        var found = selected.map(function (p) { return (p.specs||[]).find(function (spec) { return spec.key===key; }); }).find(Boolean);
+        rows.push({key:key,label:found.label,format:function (p) { var spec=(p.specs||[]).find(function (item) { return item.key===key; });return spec ? String(spec.value)+(spec.unit?" "+spec.unit:"")+(spec.precision?" · "+spec.precision:"") : "未披露"; }});
+      }
+    });
+    table.hidden = false;
+    table.innerHTML = '<div class="product-compare-scroll"><table><thead><tr><th>对比维度</th>' + selected.map(function (p) { return '<th>' + escapeHtml(p.vendor + " / " + p.name) + '</th>'; }).join("") + '</tr></thead><tbody>' +
+      rows.map(function (row) { return '<tr><th>' + escapeHtml(row.label) + '</th>' + selected.map(function (p) { var value=row.format?row.format(p):(p[row.key]||"未披露");return '<td>' + escapeHtml(value) + '</td>'; }).join("") + '</tr>'; }).join("") +
+      '</tbody></table></div><p class="product-compare-hint">注意：算力指标保留厂商原始精度与标注口径；不同精度、稀疏性、系统范围和测试条件不可直接比较。空白表示来源未披露，不代表能力为零。</p>';
+  }
+
+  function toggleProductCompare(productId) {
+    var index = state.comparedProducts.indexOf(productId);
+    if (index >= 0) state.comparedProducts.splice(index,1);
+    else if (state.comparedProducts.length < 3) state.comparedProducts.push(productId);
+    else {
+      $("#productCompareCount").textContent = "最多选择 3 款产品";
+      return;
+    }
+    renderProductCards();
   }
 
   function renderEditionNavigation() {
