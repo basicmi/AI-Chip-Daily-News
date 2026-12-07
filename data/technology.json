@@ -591,7 +591,7 @@
       ],
       "layer": "Compatibility Layer",
       "name": "torchada",
-      "version": "0.1.x",
+      "version": "0.1.115 (vLLM-MUSA pinned stack)",
       "status": "production",
       "role": "将部分 torch.cuda API 映射到 torch.musa，降低现有 PyTorch CUDA 代码迁移成本；仍需核对 API 覆盖和版本兼容性。",
       "evidence": "project_documentation",
