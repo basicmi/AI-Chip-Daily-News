@@ -363,3 +363,5 @@ body[data-reading-view="technical"] #researchNote{display:block}
  .company-evidence-theme{font-size:10px}
  .company-evidence-sources a{font-size:11px}
 }
+
+.company-coverage-results{display:block;min-width:0}
