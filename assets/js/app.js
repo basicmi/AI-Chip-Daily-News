@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var state = { index: null, edition: null, category: "all", query: "", readingView: "management", companyCoverageRows: [], companyQuery: "", companySegment: "all", productCatalog: null, productQuery: "", productVendor: "all", productType: "all", comparedProducts: [], technology: null, modelSupport: null, benchmarks: null, techView: "architecture", techQuery: "", techVendor: "all", comparedArchitectureProfiles: [] };
+  var state = { index: null, edition: null, category: "all", query: "", readingView: "management", companyCoverageRows: [], companyQuery: "", companySegment: "all", productCatalog: null, productQuery: "", productVendor: "all", productType: "all", comparedProducts: [], technology: null, modelSupport: null, benchmarks: null, techView: "architecture", techQuery: "", techVendor: "all", comparedArchitectureProfiles: [], evidenceRegistry: null, evidenceRows: [], evidenceQuery: "", evidenceType: "all", evidenceStatus: "all" };
   var $ = function (selector) { return document.querySelector(selector); };
 
   function escapeHtml(value) {
@@ -643,6 +643,201 @@
     renderTechnologyExplorer();
   }
 
+
+  var evidenceTypeLabels = {
+    product_spec:"产品规格声明", product:"产品资料", architecture_profile:"架构与系统",
+    software_component:"软件组件", model_support:"模型适配",
+    benchmark_definition:"Benchmark 定义", benchmark_result:"Benchmark 结果", news_story:"日报新闻"
+  };
+  var evidenceStatusLabels = {
+    unverified:"尚未核验", verified:"已核验", needs_review:"需要复核", retired:"已退役"
+  };
+  var evidenceClaimLabels = {
+    vendor_spec:"厂商规格", vendor_peak:"厂商理论峰值", vendor_claim:"厂商能力声明",
+    company_disclosure:"公司公告披露", independent_benchmark:"独立基准结果"
+  };
+
+  function buildEvidenceRows(registry, products, technology, modelSupport, benchmarks) {
+    var productById = new Map((products.products || []).map(function (item) { return [item.id, item]; }));
+    var profileById = new Map((technology.architectureProfiles || []).map(function (item) { return [item.productId, item]; }));
+    var softwareById = new Map((technology.softwareComponents || []).map(function (item) { return [item.id, item]; }));
+    var modelById = new Map((modelSupport.records || []).map(function (item) { return [item.id, item]; }));
+    var definitionById = new Map((benchmarks.benchmarkDefinitions || []).map(function (item) { return [item.id, item]; }));
+    var resultById = new Map((benchmarks.results || []).map(function (item) { return [item.id, item]; }));
+    var rows = [];
+    (registry.sources || []).forEach(function (source) {
+      (source.references || []).forEach(function (ref) {
+        var type = ref.type;
+        var row = {
+          id: source.id + "|" + type + "|" + ref.recordId + "|" + ref.field,
+          sourceId: source.id, url: source.url, publisher: source.publisher,
+          sourceClass: source.sourceClass, verificationStatus: source.verificationStatus,
+          lastVerifiedAt: source.lastVerifiedAt, nextReviewAt: source.nextReviewAt,
+          reviewIntervalDays: source.reviewIntervalDays, type: type,
+          typeLabel: evidenceTypeLabels[type] || type, recordId: ref.recordId,
+          field: ref.field, title: ref.label || ref.recordId, claim: ref.label || "",
+          context: "", targetHref: "#technologyExplorerSection"
+        };
+        if (type === "product_spec") {
+          var product = productById.get(ref.recordId);
+          var specKey = String(ref.field || "").replace(/^specs\./, "");
+          var spec = product && (product.specs || []).find(function (item) { return item.key === specKey; });
+          if (product && spec) {
+            row.title = product.name + " · " + spec.label;
+            row.claim = String(spec.value) + (spec.unit ? " " + spec.unit : "");
+            row.context = [
+              evidenceClaimLabels[spec.claimType] || spec.claimType,
+              spec.scope, spec.precision
+            ].filter(Boolean).join(" · ");
+          }
+          row.targetHref = "#productExplorerSection";
+        } else if (type === "product") {
+          var productRecord = productById.get(ref.recordId);
+          if (productRecord) {
+            row.title = productRecord.name + " · 产品资料";
+            row.claim = productRecord.statusNote || (productRecord.architecture || "产品资料来源");
+            row.context = [productRecord.vendor, productRecord.productType, productRecord.status].filter(Boolean).join(" · ");
+          }
+          row.targetHref = "#productExplorerSection";
+        } else if (type === "architecture_profile") {
+          var profile = profileById.get(ref.recordId);
+          var architectureProduct = productById.get(ref.recordId);
+          if (profile) {
+            row.title = (architectureProduct ? architectureProduct.name : profile.vendor) + " · 架构档案";
+            row.claim = profile.architecture || ref.label || "架构档案来源";
+            row.context = [
+              profile.evidenceCoverage ? profile.evidenceCoverage + " evidence" : "",
+              profile.compute && profile.compute.engine,
+              profile.compute && (profile.compute.precision || []).join("/")
+            ].filter(Boolean).join(" · ");
+          }
+          row.targetHref = "#technologyExplorerSection";
+        } else if (type === "software_component") {
+          var component = softwareById.get(ref.recordId);
+          if (component) {
+            row.title = component.name;
+            row.claim = component.role || "软件组件来源";
+            row.context = [component.vendor, component.layer, component.version, technologyStatusLabels[component.status] || component.status].filter(Boolean).join(" · ");
+          }
+          row.targetHref = "#technologyExplorerSection";
+        } else if (type === "model_support") {
+          var model = modelById.get(ref.recordId);
+          if (model) {
+            row.title = model.model + " · 模型适配";
+            row.claim = (technologyStatusLabels[model.status] || model.status) + " · " + (model.workload || "");
+            row.context = [model.vendor, model.hardware, model.framework, model.precision].filter(Boolean).join(" · ");
+          }
+          row.targetHref = "#technologyExplorerSection";
+        } else if (type === "benchmark_definition") {
+          var definition = definitionById.get(ref.recordId);
+          if (definition) {
+            row.title = definition.name;
+            row.claim = definition.methodology || "Benchmark 方法定义来源";
+            row.context = [definition.owner, definition.type, definition.status].filter(Boolean).join(" · ");
+          }
+          row.targetHref = "#technologyExplorerSection";
+        } else if (type === "benchmark_result") {
+          var result = resultById.get(ref.recordId);
+          if (result) {
+            row.title = result.system + " · " + result.model;
+            row.claim = "System TPS " + Number(result.systemTps).toLocaleString("en-US") +
+              " tok/s · TTFT P90 " + Number(result.ttftP90ms).toLocaleString("en-US") + " ms";
+            row.context = [
+              result.submitter, result.acceleratorCount + " accelerators", result.nodeCount + " nodes",
+              "Concurrency " + result.concurrency, "Interactivity " + result.interactivityTps + " tok/s/user",
+              result.systemPowerKw + " kW", result.publishedAt
+            ].filter(Boolean).join(" · ");
+          }
+          row.targetHref = "#technologyExplorerSection";
+        } else if (type === "news_story") {
+          row.title = ref.label || "日报新闻";
+          row.claim = "正式收录新闻的来源引用";
+          row.context = "日报记录 " + ref.recordId;
+          row.targetHref = "#storiesGrid";
+        }
+        rows.push(row);
+      });
+    });
+    var statusOrder = {unverified:0, needs_review:1, verified:2, retired:3};
+    rows.sort(function (a, b) {
+      var statusDiff = (statusOrder[a.verificationStatus] == null ? 4 : statusOrder[a.verificationStatus]) -
+        (statusOrder[b.verificationStatus] == null ? 4 : statusOrder[b.verificationStatus]);
+      if (statusDiff) return statusDiff;
+      return a.title.localeCompare(b.title, "zh-CN");
+    });
+    return rows;
+  }
+
+  function renderEvidenceExplorer() {
+    var registry = state.evidenceRegistry;
+    if (!registry) return;
+    var sources = registry.sources || [];
+    var statusCounts = sources.reduce(function (counts, source) {
+      counts[source.verificationStatus] = (counts[source.verificationStatus] || 0) + 1;
+      return counts;
+    }, {});
+    $("#evidenceSourceCount").textContent = String(sources.length);
+    $("#evidenceReferenceCount").textContent = String(state.evidenceRows.length);
+    $("#evidenceVerifiedCount").textContent = String(statusCounts.verified || 0);
+    $("#evidencePendingCount").textContent = String((statusCounts.unverified || 0) + (statusCounts.needs_review || 0));
+    $("#evidenceExplorerSummary").textContent = "登记更新至 " + (registry.asOf || "—");
+    var query = state.evidenceQuery.toLocaleLowerCase();
+    var rows = state.evidenceRows.filter(function (row) {
+      var typeMatch = state.evidenceType === "all" || row.type === state.evidenceType;
+      var statusMatch = state.evidenceStatus === "all" || row.verificationStatus === state.evidenceStatus;
+      var text = [row.title, row.claim, row.context, row.publisher, row.url, row.recordId, row.sourceId, row.field].join(" ").toLocaleLowerCase();
+      return typeMatch && statusMatch && (!query || text.indexOf(query) >= 0);
+    });
+    $("#evidenceResultsCount").textContent = "显示 " + rows.length + " / " + state.evidenceRows.length + " 条证据关联";
+    var container = $("#evidenceExplorerContent");
+    if (!rows.length) {
+      container.innerHTML = '<p class="trend-empty">没有匹配的证据记录。请调整关键词或筛选条件。</p>';
+      return;
+    }
+    container.innerHTML = rows.map(function (row) {
+      var status = row.verificationStatus || "unverified";
+      var verifiedText = row.lastVerifiedAt ? "最后核验 " + row.lastVerifiedAt :
+        (status === "unverified" ? "尚无内容核验记录" : "未提供核验日期");
+      var reviewText = row.nextReviewAt ? " · 下次复核 " + row.nextReviewAt :
+        (status === "verified" ? " · 按 " + row.reviewIntervalDays + " 天周期复核" : "");
+      return '<article class="evidence-card">' +
+        '<div class="evidence-card-top"><span class="evidence-kind">' + escapeHtml(row.typeLabel) + '</span>' +
+        '<span class="evidence-status evidence-status-' + escapeHtml(status) + '">' + escapeHtml(evidenceStatusLabels[status] || status) + '</span></div>' +
+        '<h4>' + escapeHtml(row.title) + '</h4>' +
+        '<p class="evidence-claim">' + escapeHtml(row.claim || "该记录关联的公开来源") + '</p>' +
+        (row.context ? '<p class="evidence-context">' + escapeHtml(row.context) + '</p>' : '') +
+        '<div class="evidence-source-meta"><span>' + escapeHtml(row.publisher) + '</span><span>' + escapeHtml(row.sourceId) + '</span></div>' +
+        '<div class="evidence-review-meta">' + escapeHtml(verifiedText + reviewText) + '</div>' +
+        '<div class="evidence-card-actions"><a href="' + escapeHtml(row.targetHref) + '">查看关联数据 ↗</a>' +
+        '<a href="' + escapeHtml(safeUrl(row.url)) + '" target="_blank" rel="noopener noreferrer">打开原始来源 ↗</a></div>' +
+        '<details class="evidence-reference-details"><summary>引用位置与来源信息</summary><p>数据记录：' + escapeHtml(row.recordId) + '</p><p>字段：' + escapeHtml(row.field) + '</p><p>来源类别：' + escapeHtml(row.sourceClass || "未分类") + '</p><p class="evidence-url">' + escapeHtml(row.url) + '</p></details>' +
+        '</article>';
+    }).join("");
+  }
+
+  async function loadEvidenceExplorer() {
+    var container = $("#evidenceExplorerContent");
+    try {
+      var responses = await Promise.all([
+        fetch("data/source-registry.json", {cache:"no-store"}),
+        fetch("data/products.json", {cache:"no-store"}),
+        fetch("data/technology.json", {cache:"no-store"}),
+        fetch("data/model-support.json", {cache:"no-store"}),
+        fetch("data/benchmarks.json", {cache:"no-store"})
+      ]);
+      for (var i = 0; i < responses.length; i++) {
+        if (!responses[i].ok) throw new Error("证据数据读取失败（" + responses[i].status + "）");
+      }
+      var data = await Promise.all(responses.map(function (response) { return response.json(); }));
+      state.evidenceRegistry = data[0];
+      state.evidenceRows = buildEvidenceRows(data[0], data[1], data[2], data[3], data[4]);
+      renderEvidenceExplorer();
+    } catch (error) {
+      container.innerHTML = '<p class="trend-empty">证据登记暂不可用：' + escapeHtml(error.message || "请稍后重试") + '</p>';
+      $("#evidenceExplorerSummary").textContent = "证据登记暂不可用";
+    }
+  }
+
   function renderEditionNavigation() {
     var editions = state.index.editions || [];
     var current = editions.findIndex(function (item) { return item.date === state.edition.date; });
@@ -711,6 +906,7 @@
   async function load() {
     renderProductExplorer();
     loadTechnologyExplorer();
+    loadEvidenceExplorer();
     try {
       var response = await fetch("data/index.json", { cache: "no-store" });
       if (!response.ok) throw new Error("无法读取日报索引（" + response.status + "）");
@@ -795,6 +991,19 @@
       tab.setAttribute("aria-pressed", active ? "true" : "false");
     });
     renderTechnologyExplorer();
+  });
+
+  $("#evidenceSearch").addEventListener("input", function (event) {
+    state.evidenceQuery = event.target.value.trim();
+    renderEvidenceExplorer();
+  });
+  $("#evidenceTypeFilter").addEventListener("change", function (event) {
+    state.evidenceType = event.target.value;
+    renderEvidenceExplorer();
+  });
+  $("#evidenceStatusFilter").addEventListener("change", function (event) {
+    state.evidenceStatus = event.target.value;
+    renderEvidenceExplorer();
   });
 
   $("#clearTechnologyCompare").addEventListener("click", function () {
