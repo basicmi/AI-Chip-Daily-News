@@ -110,7 +110,8 @@
       "division": "Standardized",
       "verification": "MLCommons verified",
       "notes": "MLPerf report SUT summary lists 24 accelerators across 6 nodes under the Vera Rubin NVL72 platform label; do not interpret this specific report as a 72-GPU single-node result.",
-      "url": "https://results.mlcommons.org/endpoints/report?run=300e02f0-9b79-43c1-afd7-f6d8ac23b1d9&source=phase2&submission=535bb487-f9c0-4427-8777-a24717f8cd28"
+      "url": "https://results.mlcommons.org/endpoints/report?run=300e02f0-9b79-43c1-afd7-f6d8ac23b1d9&source=phase2&submission=535bb487-f9c0-4427-8777-a24717f8cd28",
+      "productId": "nvidia-rubin-gpu"
     },
     {
       "id": "mlp-rubin-dsv4-c18432",
@@ -134,7 +135,8 @@
       "division": "Standardized",
       "verification": "MLCommons verified",
       "notes": "高并发工作点；与低并发点体现 throughput/interactivity trade-off，不应脱离并发比较。",
-      "url": "https://results.mlcommons.org/endpoints/report?run=33eae96d-e5c6-4b05-86d8-37a965e234d1&source=phase2&submission=535bb487-f9c0-4427-8777-a24717f8cd28"
+      "url": "https://results.mlcommons.org/endpoints/report?run=33eae96d-e5c6-4b05-86d8-37a965e234d1&source=phase2&submission=535bb487-f9c0-4427-8777-a24717f8cd28",
+      "productId": "nvidia-rubin-gpu"
     },
     {
       "id": "mlp-mi300x-stock-c64",
@@ -158,7 +160,8 @@
       "division": "Standardized",
       "verification": "MLCommons verified",
       "notes": "与其他系统比较前需确认同一 agentic dataset / run recipe；该结果的并发为 64。",
-      "url": "https://results.mlcommons.org/endpoints/report?run=82bd76ca-0f03-4571-8118-19ed7e09fd9c&source=phase2&submission=758a50bc-aecb-4291-ac15-fe7bc8609675"
+      "url": "https://results.mlcommons.org/endpoints/report?run=82bd76ca-0f03-4571-8118-19ed7e09fd9c&source=phase2&submission=758a50bc-aecb-4291-ac15-fe7bc8609675",
+      "productId": "amd-instinct-mi300x"
     },
     {
       "id": "mlp-mi300x-krai-c384",
@@ -182,7 +185,8 @@
       "division": "Standardized",
       "verification": "MLCommons verified",
       "notes": "自定义 MoE kernels 改变软件路径；同一系统不同 recipe 也应视为不同配置。",
-      "url": "https://results.mlcommons.org/endpoints/report?run=a8dbc05a-168e-44b2-8e04-6bb5bbe564f4&source=phase2&submission=73c4b6bc-bf7b-46f3-b3ac-0acd2964cd55"
+      "url": "https://results.mlcommons.org/endpoints/report?run=a8dbc05a-168e-44b2-8e04-6bb5bbe564f4&source=phase2&submission=73c4b6bc-bf7b-46f3-b3ac-0acd2964cd55",
+      "productId": "amd-instinct-mi300x"
     },
     {
       "id": "mlp-mi300x-sparsemla-c256",
@@ -206,7 +210,8 @@
       "division": "Standardized",
       "verification": "MLCommons verified",
       "notes": "并发 256 的单一 operating point；不与不同并发点直接比较。",
-      "url": "https://results.mlcommons.org/endpoints/report?run=a0e105ec-c28c-475e-b26b-cc010017f26e&source=phase2&submission=3525d905-1a17-4708-a9ce-7a8fd2d8b0b5"
+      "url": "https://results.mlcommons.org/endpoints/report?run=a0e105ec-c28c-475e-b26b-cc010017f26e&source=phase2&submission=3525d905-1a17-4708-a9ce-7a8fd2d8b0b5",
+      "productId": "amd-instinct-mi300x"
     },
     {
       "id": "mlp-h200-c1024",
@@ -230,7 +235,8 @@
       "division": "Standardized",
       "verification": "MLCommons verified",
       "notes": "功耗是 MLCommons estimated power；与直接 provisioned power 记录不宜混用。",
-      "url": "https://results.mlcommons.org/endpoints/report?source=phase2&submission=bf6ac0d5-28f0-4b30-ba12-0c47bd5bcb0e"
+      "url": "https://results.mlcommons.org/endpoints/report?source=phase2&submission=bf6ac0d5-28f0-4b30-ba12-0c47bd5bcb0e",
+      "productId": "nvidia-h200-gpu"
     },
     {
       "id": "mlp-gb300-c512",
@@ -254,7 +260,8 @@
       "division": "Standardized",
       "verification": "MLCommons verified",
       "notes": "名称含 NVL72，但该记录是 4-GPU SUT，不代表 72 GPU 完整系统。",
-      "url": "https://results.mlcommons.org/endpoints/report?run=2089aadd-d1d0-4083-8d74-b059c10f4d31&source=phase2&submission=c0b99dd8-3157-4985-a669-acb2a6659c2a"
+      "url": "https://results.mlcommons.org/endpoints/report?run=2089aadd-d1d0-4083-8d74-b059c10f4d31&source=phase2&submission=c0b99dd8-3157-4985-a669-acb2a6659c2a",
+      "productId": "nvidia-gb300-gpu"
     }
   ]
 }
