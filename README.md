@@ -1,13 +1,15 @@
 # AI Chip Daily News
 
-面向 AI 芯片与系统架构研发的每日技术情报网站。使用原生 HTML、CSS、JavaScript 和 JSON，部署到 GitHub Pages，无需后端或构建工具。
+面向 AI 芯片/系统研发人员与非技术管理者的每日产业与技术情报网站。坚持宁缺毋滥，同时覆盖技术路线、产业格局、经营影响与战略信号。使用原生 HTML、CSS、JavaScript 和 JSON，部署到 GitHub Pages，无需后端或构建工具。
 
 ## 站点功能
 
 - 每日简报与核心观察
 - 历史日报按日期归档
 - 按技术领域筛选、关键词搜索
-- 新闻图片、事实摘要、重要性判断、研发启发和来源链接
+- 新闻图片、事实摘要、重要性判断、研发启发、管理层视角和来源链接
+- 技术、产品与市场、资本开支、供应链、客户部署、政策监管、融资并购等多维度观察
+- 为管理者说明竞争格局、商业化进度、资本强度、供应风险与潜在战略影响，区分事实与推断
 - 将待核实线索与正式收录新闻分开显示
 - 当日没有高置信度新闻时，明确显示空状态，不凑数
 
@@ -53,6 +55,7 @@ python3 -m http.server 8000
       "summary": ["事实摘要第一句。", "事实摘要第二句。"],
       "whyItMatters": "为什么重要。",
       "impact": "对 AI 芯片公司的影响或研发启发。",
+      "managementRelevance": "对竞争格局、客户需求、资本开支、商业模式、供应链或公司战略的影响；如不适用可省略。",
       "sources": [
         { "label": "官方公告", "url": "https://example.com/source" }
       ]
@@ -63,6 +66,7 @@ python3 -m http.server 8000
       "title": "待跟踪线索",
       "status": "待核实",
       "note": "当前证据边界与后续核实方向。",
+      "managementRelevance": "对产业竞争、市场、投资、经营或战略的潜在含义；如不适用可省略。",
       "source": { "label": "原始来源", "url": "https://example.com/source" }
     }
   ],
@@ -73,6 +77,8 @@ python3 -m http.server 8000
 ## GitHub Pages
 
 仓库包含 \`.github/workflows/pages.yml\`。首次启用时，在 GitHub 仓库的 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。之后推送到 \`main\` 或手动运行工作流即可部署。
+
+每日内容目标更新时间：北京时间 07:00（Asia/Shanghai，GMT+8）。每日简报自动生成并发布；若 GitHub 提交或 Pages 部署失败，必须如实报告，不能宣称已更新。
 
 预期网址： https://basicmi.github.io/AI-Chip-Daily-News/
 
