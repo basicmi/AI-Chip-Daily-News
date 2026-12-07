@@ -21,6 +21,7 @@
         <a href="#archive">历史档案</a>
         <a href="#productExplorerSection">产品数据库</a>
         <a href="#technologyExplorerSection">技术生态</a>
+        <a href="#evidenceExplorerSection">证据追溯</a>
         <a href="https://github.com/basicmi/AI-Chip-Daily-News" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
@@ -165,6 +166,50 @@
           <div id="technologyCompareTable" class="technology-compare-table" hidden></div>
           <div id="technologyExplorerContent" class="technology-explorer-content"><p class="trend-loading">正在载入技术能力档案…</p></div>
           <p id="technologyExplorerFootnote" class="technology-explorer-footnote"></p>
+        </section>
+
+        <section id="evidenceExplorerSection" class="evidence-explorer" aria-labelledby="evidenceExplorerTitle">
+          <div class="brief-section-heading">
+            <div><span class="section-kicker">EVIDENCE · PROVENANCE · TRACEABILITY</span><h3 id="evidenceExplorerTitle">证据与来源追溯</h3></div>
+            <span id="evidenceExplorerSummary" class="brief-reading-time">正在载入来源登记…</span>
+          </div>
+          <p class="evidence-explorer-note">从产品规格、架构档案、软件组件、模型适配、Benchmark 和日报新闻反向追溯公开来源。来源登记不等于内容核验；只有明确完成内容复核并记录日期，才会显示为已核验。</p>
+          <div class="evidence-health-grid" aria-label="来源健康概览">
+            <div class="evidence-health-card"><span>已登记来源</span><strong id="evidenceSourceCount">—</strong><small>去重后的公开 URL</small></div>
+            <div class="evidence-health-card"><span>证据关联</span><strong id="evidenceReferenceCount">—</strong><small>数据记录与来源的关联</small></div>
+            <div class="evidence-health-card"><span>已核验来源</span><strong id="evidenceVerifiedCount">—</strong><small>具有明确核验日期</small></div>
+            <div class="evidence-health-card"><span>待处理来源</span><strong id="evidencePendingCount">—</strong><small>尚未核验或需要复核</small></div>
+          </div>
+          <div class="evidence-explorer-controls">
+            <label class="sr-only" for="evidenceSearch">搜索证据或来源</label>
+            <input id="evidenceSearch" type="search" placeholder="搜索芯片、规格、模型、benchmark 或来源域名…" autocomplete="off">
+            <label class="sr-only" for="evidenceTypeFilter">按证据类型筛选</label>
+            <select id="evidenceTypeFilter">
+              <option value="all">全部证据类型</option>
+              <option value="product_spec">产品规格声明</option>
+              <option value="product">产品资料</option>
+              <option value="architecture_profile">架构与系统</option>
+              <option value="software_component">软件组件</option>
+              <option value="model_support">模型适配</option>
+              <option value="benchmark_definition">Benchmark 定义</option>
+              <option value="benchmark_result">Benchmark 结果</option>
+              <option value="news_story">日报新闻</option>
+            </select>
+            <label class="sr-only" for="evidenceStatusFilter">按核验状态筛选</label>
+            <select id="evidenceStatusFilter">
+              <option value="all">全部核验状态</option>
+              <option value="unverified">尚未核验</option>
+              <option value="verified">已核验</option>
+              <option value="needs_review">需要复核</option>
+              <option value="retired">已退役</option>
+            </select>
+          </div>
+          <div class="evidence-results-heading">
+            <span id="evidenceResultsCount">正在整理证据关联…</span>
+            <span>默认按待处理状态优先显示</span>
+          </div>
+          <div id="evidenceExplorerContent" class="evidence-explorer-content"><p class="trend-loading">正在建立声明与来源之间的关联…</p></div>
+          <p class="evidence-explorer-footnote">核验状态描述的是来源内容是否经过复核，不是来源等级或产品能力评分。当前版本不自动探测外部 URL 可用性，也不把页面可访问视为事实已验证。规格适用范围、版本和测试口径仍需结合原始文档判断。</p>
         </section>
 
         <div class="section-toolbar">
