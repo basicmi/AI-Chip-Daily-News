@@ -105,9 +105,44 @@ for company in companies:
         require(normalized not in aliases_seen or aliases_seen[normalized] == company["name"], f"Ambiguous company alias: {alias}")
         aliases_seen[normalized] = company["name"]
 
+products_data = read("data/products.json")
+require(products_data.get("schemaVersion") == 1, "Invalid product catalog schema")
+require(valid_date(products_data.get("asOf")), "Invalid product catalog asOf date")
+products = products_data.get("products", [])
+product_ids = [product.get("id") for product in products]
+require(bool(products) and len(product_ids) == len(set(product_ids)), "Product catalog must contain unique product IDs")
+product_statuses = {"announced", "listed", "generally_available", "shipping", "delivered"}
+claim_types = {"vendor_spec", "vendor_peak", "vendor_claim", "company_disclosure", "independent_benchmark"}
+for product in products:
+    product_id = product.get("id", "unknown")
+    for key in ("vendor", "name", "productType", "productForm", "architecture", "status", "statusNote"):
+        require(bool(product.get(key)), f"Missing product field {key}: {product_id}")
+    require(product["status"] in product_statuses, f"Invalid product status: {product_id}")
+    sources = product.get("sources", [])
+    source_ids = [source.get("id") for source in sources]
+    require(bool(sources) and len(source_ids) == len(set(source_ids)), f"Product sources must have unique IDs: {product_id}")
+    for source in sources:
+        require(bool(source.get("id")) and bool(source.get("label")) and valid_url(source.get("url")), f"Invalid product source: {product_id}")
+        require(source.get("publishedAt") is None or valid_date(source.get("publishedAt")), f"Invalid product source date: {product_id}")
+    source_id_set = set(source_ids)
+    spec_keys = [spec.get("key") for spec in product.get("specs", [])]
+    require(len(spec_keys) == len(set(spec_keys)), f"Duplicate product spec keys: {product_id}")
+    for spec in product.get("specs", []):
+        require(all(spec.get(key) for key in ("key", "label", "scope", "claimType", "sourceId")), f"Incomplete product specification: {product_id}")
+        require(spec.get("claimType") in claim_types, f"Invalid product claim type: {product_id}/{spec.get('key')}")
+        require(spec.get("sourceId") in source_id_set, f"Product spec references unknown source: {product_id}/{spec.get('key')}")
+        require(isinstance(spec.get("value"), (int, float, str)) and str(spec.get("value")).strip(), f"Invalid product spec value: {product_id}/{spec.get('key')}")
+    for field in ("memory", "interconnect"):
+        require(isinstance(product.get(field), dict), f"Missing {field} object: {product_id}")
+    for key in ("capacity", "bandwidth"):
+        value = product["memory"].get(key)
+        require(value is None or (isinstance(value, (int, float)) and value > 0), f"Invalid memory {key}: {product_id}")
+
 html = (root / "index.html").read_text(encoding="utf-8")
 js = (root / "assets/js/app.js").read_text(encoding="utf-8")
-for marker in ("managementViewButton", "technicalViewButton", "managementBrief", "trendRadarGrid", "newerEdition", "olderEdition", "companyCoverageGrid", "companyCoverageSummary", "companyCoverageSearch", "companyCoverageSegment"):
+for marker in ("managementViewButton", "technicalViewButton", "managementBrief", "trendRadarGrid", "newerEdition", "olderEdition", "companyCoverageGrid", "companyCoverageSummary", "companyCoverageSearch", "companyCoverageSegment", "productSearch", "productVendorFilter", "productTypeFilter", "productGrid", "productCompareTable"):
     require(marker in html and marker in js, f"Missing frontend binding: {marker}")
 require("function renderCompanyCoverage()" in js and "coverage.evidence.push" in js, "Missing company evidence aggregation/rendering")
-print(f"Validated {len(dates)} daily editions, {len(companies)} company watchlist entries, company evidence explorer, story quality gates, event tracking and frontend bindings")
+require("function renderProductExplorer()" in js and "function renderProductComparison()" in js, "Missing product explorer/comparison rendering")
+require("data/products.json" in js, "Product catalog is not loaded by the frontend")
+print(f"Validated {len(dates)} daily editions, {len(companies)} company watchlist entries, {len(products)} sourced products, product comparison, company evidence explorer, story quality gates, event tracking and frontend bindings")
