@@ -639,7 +639,7 @@
       "layer": "Distributed Serving / Routing",
       "name": "llm-d",
       "version": "CNCF Sandbox project",
-      "status": "production",
+      "status": "vendor_documentation",
       "role": "Kubernetes fleet-level inference routing and orchestration; prefix-aware routing, disaggregated prefill/decode, MoE sharding and tiered KV cache. It is a system runtime layer, not a device kernel library.",
       "evidence": "official_documentation",
       "source": "https://docs.cloud.google.com/tpu/docs/pytorch-on-tpu"
@@ -653,7 +653,7 @@
       "layer": "Training Framework",
       "name": "TorchTitan on TPU",
       "version": null,
-      "status": "production",
+      "status": "vendor_documentation",
       "role": "PyTorch training reference stack with TPU sharding passes, custom kernels and model recipes; documented examples include Llama 3, Qwen 3, MuseGlimmer 30B and Qwen3-235B MoE up to 8,192 TPU7x chips.",
       "evidence": "official_documentation",
       "source": "https://docs.cloud.google.com/tpu/docs/pytorch-on-tpu"
