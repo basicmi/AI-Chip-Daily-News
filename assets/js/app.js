@@ -91,7 +91,7 @@
     var query = state.query.toLowerCase();
     var filtered = stories.filter(function (story) {
       var categoryMatch = state.category === "all" || story.category === state.category;
-      var text = [story.title, story.category, story.summary, story.whyItMatters, story.impact].join(" ").toLowerCase();
+      var text = [story.title, story.category, story.summary, story.whyItMatters, story.impact, (story.themes || []).join(" "), (story.entities || []).join(" ")].join(" ").toLowerCase();
       return categoryMatch && text.indexOf(query) >= 0;
     });
     $("#storiesGrid").innerHTML = filtered.map(storyCard).join("");
@@ -155,6 +155,55 @@
     $("#technicalViewButton").setAttribute("aria-pressed", management ? "false" : "true");
   }
 
+  async function renderTrendRadar() {
+    var container = $("#trendRadarGrid");
+    var editions = (state.index.editions || []).slice(0, 30);
+    var themeMap = {};
+    var entityMap = {};
+    function add(map, name, edition, story) {
+      if (!name || typeof name !== "string") return;
+      var key = name.trim();
+      if (!key) return;
+      if (!map[key]) map[key] = {name:key, dates:{}, recent:[]};
+      map[key].dates[edition.date] = true;
+      if (map[key].recent.length < 4) map[key].recent.push({date:edition.date,title:story.title});
+    }
+    var results = await Promise.all(editions.map(async function (entry) {
+      try {
+        var response = await fetch(entry.path, {cache:"no-store"});
+        if (!response.ok) return null;
+        return {entry:entry, data:await response.json()};
+      } catch (_) { return null; }
+    }));
+    results.filter(Boolean).forEach(function (result) {
+      (result.data.stories || []).forEach(function (story) {
+        var themes = Array.isArray(story.themes) && story.themes.length ? story.themes : (story.category ? [story.category] : []);
+        themes.forEach(function (theme) { add(themeMap, theme, result.entry, story); });
+        (Array.isArray(story.entities) ? story.entities : []).forEach(function (entity) { add(entityMap, entity, result.entry, story); });
+      });
+    });
+    function sorted(map) {
+      return Object.keys(map).map(function (key) {
+        var item = map[key];
+        item.editionCount = Object.keys(item.dates).length;
+        item.latestDate = Object.keys(item.dates).sort().reverse()[0];
+        return item;
+      }).sort(function (a,b) { return b.editionCount-a.editionCount || b.latestDate.localeCompare(a.latestDate) || a.name.localeCompare(b.name); }).slice(0,6);
+    }
+    var themes = sorted(themeMap);
+    var entities = sorted(entityMap);
+    function cards(items, label) {
+      if (!items.length) return '<p class="trend-empty">尚无足够的正式新闻样本。日报积累并标注主题/机构后，这里会自动形成时间序列；待跟踪线索和背景回顾不计入。</p>';
+      return items.map(function (item) {
+        var latest = item.recent[0];
+        return '<article class="trend-card"><div class="trend-card-top"><span class="trend-kind">' + escapeHtml(label) + '</span><strong>' + item.editionCount + ' 期</strong></div><h4>' + escapeHtml(item.name) + '</h4><p>最近出现：' + escapeHtml(item.latestDate) + '</p>' +
+          '<a href="?date=' + encodeURIComponent(latest.date) + '" class="trend-latest">' + escapeHtml(latest.title) + ' ↗</a></article>';
+      }).join("");
+    }
+    container.innerHTML = '<div class="trend-group"><div class="trend-group-heading">主题热度 <span>按出现日报期数</span></div><div class="trend-cards">' + cards(themes,"主题") + '</div></div>' +
+      '<div class="trend-group"><div class="trend-group-heading">公司与机构 <span>按出现日报期数</span></div><div class="trend-cards">' + cards(entities,"机构") + '</div></div>';
+  }
+
   function renderEdition() {
     var edition = state.edition;
     document.title = "AI Chip Daily News · " + edition.date;
@@ -184,6 +233,7 @@
     renderSignals();
     setReadingView("management");
     renderArchive();
+    renderTrendRadar();
   }
 
   function getRequestedDate(index) {
