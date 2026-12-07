@@ -16,15 +16,35 @@ concurrency:
 
 jobs:
   validate:
-    name: Validate archive and frontend
-    runs-on: ubuntu-latest
+    name: Validate archive, frontend and browser interactions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Validate daily archive and company registry
         run: python3 scripts/validate.py
       - name: Check frontend syntax
-        run: node --check assets/js/app.js
+        run: |
+          node --check assets/js/app.js
+          node --check tests/browser-smoke.cjs
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install pinned Playwright
+        run: npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.65.2
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run browser end-to-end and responsive smoke tests
+        run: node tests/browser-smoke.cjs
+      - name: Upload browser failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-smoke-artifacts
+          path: artifacts/
+          if-no-files-found: ignore
       - name: Validate JSON files
         run: |
           python3 -m json.tool data/index.json >/dev/null
