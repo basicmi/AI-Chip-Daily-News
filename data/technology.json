@@ -207,6 +207,115 @@
         "https://www.metax-tech.com/prod.html?cid=107&id=68",
         "https://github.com/MetaX-MACA/vLLM-metax"
       ]
+    },
+    {
+      "productId": "nvidia-h200-gpu",
+      "vendor": "NVIDIA",
+      "architecture": "Hopper",
+      "compute": {
+        "engine": "GPU / Tensor Core",
+        "precision": [
+          "FP8",
+          "FP16",
+          "BF16"
+        ],
+        "notes": "公开资料列出 H200 Tensor Core 性能；不同 SXM、NVL 和 PCIe 形态的规格与功耗需要分别核对。"
+      },
+      "memory": {
+        "type": "HBM3e",
+        "capacity": 141,
+        "capacityUnit": "GB",
+        "bandwidth": 4.8,
+        "bandwidthUnit": "TB/s"
+      },
+      "interconnect": {
+        "scaleUp": "NVLink",
+        "perAccelerator": 900,
+        "unit": "GB/s",
+        "notes": "此处为 H200 SXM 产品口径；具体服务器 SKU 需要核实。"
+      },
+      "system": {
+        "scaleOut": "HGX / MGX H200 systems",
+        "notes": "本档案不把系统级网络带宽折算成单 GPU 带宽。"
+      },
+      "evidenceCoverage": "high",
+      "sources": [
+        "https://www.nvidia.com/en-us/data-center/h200/"
+      ]
+    },
+    {
+      "productId": "nvidia-gb300-gpu",
+      "vendor": "NVIDIA",
+      "architecture": "Blackwell Ultra",
+      "compute": {
+        "engine": "GPU / Tensor Core",
+        "precision": [
+          "FP4",
+          "FP8",
+          "FP6",
+          "BF16"
+        ],
+        "notes": "Blackwell Ultra 数据表将部分峰值以稀疏口径列示；本档案不将稀疏峰值等同于 dense 实测性能。"
+      },
+      "memory": {
+        "type": "HBM3E",
+        "capacity": 279,
+        "capacityUnit": "GB",
+        "bandwidth": 8,
+        "bandwidthUnit": "TB/s"
+      },
+      "interconnect": {
+        "scaleUp": "第五代 NVLink",
+        "perAccelerator": 1800,
+        "unit": "GB/s",
+        "notes": "单 GPU NVLink 口径；NVL72 系统总带宽为另一层级指标。"
+      },
+      "system": {
+        "scaleOut": "GB300 NVL72 / HGX B300",
+        "notes": "GB300 NVL72 是系统平台，实际 Benchmark SUT 的 GPU 数量需按具体报告记录。"
+      },
+      "evidenceCoverage": "high",
+      "sources": [
+        "https://resources.nvidia.com/en-us-gpu-resources/blackwell-ultra-datasheet"
+      ]
+    },
+    {
+      "productId": "amd-instinct-mi300x",
+      "vendor": "AMD",
+      "architecture": "CDNA 3",
+      "compute": {
+        "engine": "GPU / Matrix Core",
+        "precision": [
+          "FP8",
+          "BF16",
+          "FP16",
+          "FP32",
+          "FP64"
+        ],
+        "notes": "精度和峰值能力来自 AMD 官方 MI300X 产品资料；实际算子路径依赖 ROCm 与库版本。"
+      },
+      "memory": {
+        "type": "HBM3",
+        "capacity": 192,
+        "capacityUnit": "GB",
+        "bandwidth": 5.3,
+        "bandwidthUnit": "TB/s"
+      },
+      "interconnect": {
+        "scaleUp": "4th Gen AMD Infinity Architecture",
+        "perAccelerator": 128,
+        "unit": "GB/s per Infinity Fabric link",
+        "notes": "单链路带宽，不代表所有链路可同时达到该值。"
+      },
+      "system": {
+        "scaleOut": "8-GPU MI300X OAM platform; RCCL and host/network fabric",
+        "notes": "公开产品平台列出 8× MI300X OAM；系统间扩展依赖具体网络。"
+      },
+      "evidenceCoverage": "high",
+      "sources": [
+        "https://www.amd.com/en/products/accelerators/instinct/mi300/mi300x.html",
+        "https://www.amd.com/en/products/accelerators/instinct/mi300/platform.html"
+      ]
     }
   ],
   "softwareComponents": [
@@ -214,7 +323,9 @@
       "id": "nvidia-cuda",
       "vendor": "NVIDIA",
       "productIds": [
-        "nvidia-rubin-gpu"
+        "nvidia-rubin-gpu",
+        "nvidia-h200-gpu",
+        "nvidia-gb300-gpu"
       ],
       "layer": "编程平台 / Runtime",
       "name": "CUDA",
@@ -228,7 +339,9 @@
       "id": "nvidia-tensorrt-llm",
       "vendor": "NVIDIA",
       "productIds": [
-        "nvidia-rubin-gpu"
+        "nvidia-rubin-gpu",
+        "nvidia-h200-gpu",
+        "nvidia-gb300-gpu"
       ],
       "layer": "LLM Compiler / Runtime",
       "name": "TensorRT-LLM",
@@ -242,7 +355,9 @@
       "id": "nvidia-nccl",
       "vendor": "NVIDIA",
       "productIds": [
-        "nvidia-rubin-gpu"
+        "nvidia-rubin-gpu",
+        "nvidia-h200-gpu",
+        "nvidia-gb300-gpu"
       ],
       "layer": "Collective Communication",
       "name": "NCCL",
@@ -256,7 +371,9 @@
       "id": "nvidia-vllm-dynamo",
       "vendor": "NVIDIA",
       "productIds": [
-        "nvidia-rubin-gpu"
+        "nvidia-rubin-gpu",
+        "nvidia-h200-gpu",
+        "nvidia-gb300-gpu"
       ],
       "layer": "Serving / Distributed Runtime",
       "name": "vLLM + NVIDIA Dynamo",
@@ -270,7 +387,8 @@
       "id": "amd-rocm",
       "vendor": "AMD",
       "productIds": [
-        "amd-instinct-mi355x"
+        "amd-instinct-mi355x",
+        "amd-instinct-mi300x"
       ],
       "layer": "编程平台 / Runtime",
       "name": "ROCm",
@@ -284,7 +402,8 @@
       "id": "amd-aiter",
       "vendor": "AMD",
       "productIds": [
-        "amd-instinct-mi355x"
+        "amd-instinct-mi355x",
+        "amd-instinct-mi300x"
       ],
       "layer": "Kernel Library",
       "name": "AITER (AI Tensor Engine for ROCm)",
@@ -298,7 +417,8 @@
       "id": "amd-rccl",
       "vendor": "AMD",
       "productIds": [
-        "amd-instinct-mi355x"
+        "amd-instinct-mi355x",
+        "amd-instinct-mi300x"
       ],
       "layer": "Collective Communication",
       "name": "RCCL",
@@ -312,7 +432,8 @@
       "id": "amd-aims",
       "vendor": "AMD",
       "productIds": [
-        "amd-instinct-mi355x"
+        "amd-instinct-mi355x",
+        "amd-instinct-mi300x"
       ],
       "layer": "Model Serving / Reference Stack",
       "name": "AMD Inference Microservices (AIMs)",
