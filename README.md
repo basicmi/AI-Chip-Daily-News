@@ -36,8 +36,6 @@ python3 -m http.server 8000
 ## 每日更新流程
 
 1. 新建 \`data/news/YYYY-MM-DD.json\`，遵循下方数据结构。
-- `\\`data/companies.json\\`：公司监测名单、规范名称与别名
-- `\\`data/products.json\\`：AI 加速器产品、规格事实与来源
 2. 在 \`data/index.json\` 的 \`editions\` 数组中增加该日期记录，并更新 \`latest\`。
 3. 提交到 \`main\`。GitHub Actions 会自动部署 GitHub Pages。
 
@@ -135,4 +133,6 @@ python3 -m http.server 8000
 - \`assets/js/app.js\`：读取索引、渲染日报、搜索与筛选
 - \`data/index.json\`：历史日报索引
 - \`data/news/\`：按日期保存的日报 JSON
+- \\`data/companies.json\\`：公司监测名单、规范名称与别名
+- \\`data/products.json\\`：AI 加速器产品、规格事实与来源
 - \`.github/workflows/pages.yml\`：GitHub Pages 自动部署
