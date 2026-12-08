@@ -718,3 +718,135 @@ body[data-reading-view="technical"] #researchNote{display:block}
   .story-summary,.story-body .insight-text{font-size:14px;line-height:1.75}
 }
 @media(max-width:360px){.edition-heading h2{font-size:23px}.mobile-edition-time{font-size:12px}}
+
+
+/* Management Brief V2 — quiet editorial hierarchy, not dashboard tiles. */
+.management-brief{
+  margin:0 0 26px;
+  padding:0;
+  background:transparent;
+  border:0;
+  border-top:2px solid #7897a8;
+  border-radius:0;
+  box-shadow:none;
+}
+.management-brief .brief-section-heading{
+  align-items:center;
+  padding:13px 0 12px;
+  border-bottom:1px solid #e5eaed;
+}
+.management-brief .section-kicker{
+  color:#728793;
+  font-size:9px;
+  font-weight:750;
+  letter-spacing:.16em;
+}
+.management-brief .brief-section-heading h3{
+  margin:3px 0 0;
+  color:#263f50;
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:.01em;
+}
+.management-brief .brief-reading-time{
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#82909a;
+  font-size:10px;
+  letter-spacing:.04em;
+  white-space:nowrap;
+}
+.management-brief-headline{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin:14px 0 13px;
+  padding:17px 19px 18px;
+  background:#f1f5f6;
+  border:1px solid #e3eaed;
+  border-top:2px solid #a8bdc8;
+  border-left:0;
+  border-radius:5px;
+  color:#263f50;
+}
+.management-verdict-kicker{
+  color:#718794;
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.08em;
+}
+.management-brief-headline strong{
+  color:#263f50;
+  font-size:18px;
+  font-weight:650;
+  line-height:1.75;
+  letter-spacing:.005em;
+}
+.management-brief-grid{
+  display:block;
+  margin:0;
+  padding:0 2px;
+}
+.management-brief-row{
+  display:grid;
+  grid-template-columns:148px minmax(0,1fr);
+  align-items:baseline;
+  column-gap:20px;
+  padding:12px 1px;
+  border-bottom:1px solid #e8edef;
+  background:transparent;
+}
+.management-brief-row:last-child{border-bottom:0}
+.management-row-label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  color:#71828c;
+  font-size:12px;
+  font-weight:650;
+  line-height:1.5;
+}
+.management-row-dot{
+  flex:0 0 5px;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#91aab7;
+}
+.management-row-label-short{display:none}
+.management-brief-row .management-verdict{
+  margin:0;
+  color:#354a57;
+  font-size:14px;
+  font-weight:550;
+  line-height:1.7;
+  letter-spacing:0;
+}
+@media(max-width:960px){
+  .management-brief{margin-bottom:22px}
+  .management-brief .brief-section-heading{padding:11px 0}
+  .management-brief-headline{margin:12px 0 10px;padding:14px 15px}
+  .management-brief-headline strong{font-size:17px;line-height:1.7}
+  .management-brief-row{
+    grid-template-columns:76px minmax(0,1fr);
+    column-gap:12px;
+    padding:11px 0;
+  }
+  .management-row-label{font-size:11px;gap:6px}
+  .management-row-label-full{display:none}
+  .management-row-label-short{display:inline}
+  .management-brief-row .management-verdict{
+    font-size:15px;
+    font-weight:550;
+    line-height:1.65;
+  }
+}
+@media(max-width:380px){
+  .management-brief-headline{padding:13px 12px}
+  .management-brief-headline strong{font-size:16px}
+  .management-brief-row{grid-template-columns:62px minmax(0,1fr);column-gap:9px}
+  .management-row-label{font-size:10px}
+  .management-brief-row .management-verdict{font-size:14.5px}
+}

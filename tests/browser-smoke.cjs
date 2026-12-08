@@ -265,15 +265,20 @@ async function main() {
     assert.equal(await page.locator("#managementBrief").isVisible(), true,
       "Executive brief must remain visible in mobile management mode.");
     const mobileBrief = await page.evaluate(() => ({
-      gridColumns: getComputedStyle(document.querySelector("#managementBriefGrid")).gridTemplateColumns.split(" ").length,
+      listDisplay: getComputedStyle(document.querySelector("#managementBriefGrid")).display,
+      rowCount: document.querySelectorAll("#managementBriefGrid .management-brief-row").length,
+      oldCardCount: document.querySelectorAll("#managementBriefGrid .management-brief-card").length,
       verdictSize: parseFloat(getComputedStyle(document.querySelector("#managementBriefGrid .management-verdict")).fontSize),
       verdictWeight: parseInt(getComputedStyle(document.querySelector("#managementBriefGrid .management-verdict")).fontWeight, 10),
-      headlineSize: parseFloat(getComputedStyle(document.querySelector("#managementBriefHeadline strong")).fontSize)
+      headlineSize: parseFloat(getComputedStyle(document.querySelector("#managementBriefHeadline strong")).fontSize),
+      rowBackground: getComputedStyle(document.querySelector("#managementBriefGrid .management-brief-row")).backgroundColor
     }));
-    assert.equal(mobileBrief.gridColumns, 1, "Management verdict cards should use one readable column on phones.");
-    assert.ok(mobileBrief.verdictSize >= 16, "Management verdict text should be at least 16px on phones.");
-    assert.ok(mobileBrief.verdictWeight >= 600, "Management verdict text should be emphasized.");
-    assert.ok(mobileBrief.headlineSize >= 17, "Executive headline should be prominent on phones.");
+    assert.equal(mobileBrief.listDisplay, "block", "Management dimensions should render as an editorial list, not dashboard tiles.");
+    assert.ok(mobileBrief.rowCount >= 3, "Management editorial list should include the available dimensions.");
+    assert.equal(mobileBrief.oldCardCount, 0, "Legacy large management cards should no longer render.");
+    assert.ok(mobileBrief.verdictSize >= 14.5, "Management verdict text should remain comfortably readable on phones.");
+    assert.ok(mobileBrief.verdictWeight >= 500, "Management verdict text should retain clear emphasis.");
+    assert.ok(mobileBrief.headlineSize >= 16, "Executive headline should remain prominent on phones.");
     assert.equal(await page.locator("#storiesGrid .placeholder-mark").count(), 0,
       "News cards must not use blank AI/CHIP placeholders.");
     for (const img of await page.locator("#storiesGrid .editorial-illustration img").all()) {
