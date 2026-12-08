@@ -166,17 +166,24 @@
   function renderManagementBrief() {
     var brief = state.edition.managementBrief || {};
     var items = [
-      {key:"demand", label:"需求与市场", icon:"需求"},
-      {key:"competition", label:"竞争格局", icon:"竞争"},
-      {key:"capital", label:"资本开支与商业化", icon:"资本"},
-      {key:"supplyChain", label:"供应链与交付", icon:"供应"},
-      {key:"policy", label:"政策与外部风险", icon:"风险"}
+      {key:"demand", label:"需求与市场", shortLabel:"需求"},
+      {key:"competition", label:"竞争格局", shortLabel:"竞争"},
+      {key:"capital", label:"资本开支与商业化", shortLabel:"资本"},
+      {key:"supplyChain", label:"供应链与交付", shortLabel:"供应链"},
+      {key:"policy", label:"政策与外部风险", shortLabel:"政策"}
     ].filter(function (item) { return brief[item.key]; });
     var headline = brief.headline || state.edition.executiveSummary || "本期没有额外的管理层摘要。";
     $("#managementBriefHeadline").innerHTML =
       '<span class="management-verdict-kicker">本期核心判断</span><strong>' + escapeHtml(headline) + '</strong>';
     $("#managementBriefGrid").innerHTML = items.map(function (item) {
-      return '<article class="management-brief-card"><div class="management-card-label"><span>' + escapeHtml(item.icon) + '</span>' + escapeHtml(item.label) + '</div><p class="management-verdict">' + escapeHtml(brief[item.key]) + '</p></article>';
+      return '<article class="management-brief-row">' +
+        '<div class="management-row-label" aria-label="' + escapeHtml(item.label) + '">' +
+          '<span class="management-row-dot" aria-hidden="true"></span>' +
+          '<span class="management-row-label-full">' + escapeHtml(item.label) + '</span>' +
+          '<span class="management-row-label-short">' + escapeHtml(item.shortLabel) + '</span>' +
+        '</div>' +
+        '<p class="management-verdict">' + escapeHtml(brief[item.key]) + '</p>' +
+      '</article>';
     }).join("");
     $("#managementBrief").hidden = items.length === 0 && !brief.headline;
   }
