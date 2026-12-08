@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-09",
+  "timezone": "Asia/Shanghai",
+  "window": "2026-12-08 07:02:50 — 2026-12-09 07:02:50（北京时间）",
+  "title": "AI 芯片每日简报",
+  "subtitle": "主权算力采购与异构推理架构",
+  "executiveSummary": "主权算力采购出现具体订单信号，光计算及Agent异构算力生态继续推进，但交付、能效和商业兑现仍需验证。",
+  "managementBrief": {
+    "headline": "主权算力采购出现具体订单信号，光计算及Agent异构算力生态继续推进，但交付、能效和商业兑现仍需验证。",
+    "demand": "Freedom披露逾4亿美元首批订单，交付待许可。",
+    "competition": "Tenstorrent与AIREV扩大软件及推理集群合作。",
+    "capital": "Ceres宣布6500万美元融资，推进光计算商业化。",
+    "supplyChain": "Thunderbird进入TSMC制造流程，尚未确认规模量产。",
+    "policy": "Freedom B300交付仍待美国许可；本期未发现高置信度新增生效规则。"
+  },
+  "emptyMessage": "今日无更多高置信度重要信号。",
+  "stories": [
+    {
+      "id": "freedom-b300-order",
+      "title": "哈萨克斯坦 Freedom 披露逾4亿美元 NVIDIA 芯片首批订单，仍待出口许可",
+      "category": "产业与资本",
+      "confidence": "medium",
+      "publishedAt": "2026-12-08T11:58:00Z",
+      "imageUrl": null,
+      "imageAlt": "",
+      "summary": "Reuters 12月8日报道，Freedom Holding 管理层披露已为主权 AI Hub 下达首批逾4亿美元芯片订单。此前10月签署的合作涉及 Blackwell B300，交付仍需美国出口许可。项目规划投资20亿美元，融资计划包括11.6亿美元债券。",
+      "whyItMatters": "主权算力项目形成具体采购信号，但订单与可交付收入之间仍存在监管和融资条件。",
+      "impact": "区域化集群方案应将出口许可、交付节奏及替代硬件适配纳入设计。",
+      "managementRelevance": "区分采购订单、许可证、融资落实、验收和收入确认；SEC此前对该公司提出的指控亦需纳入交易对手风险评估。",
+      "sources": [
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/world/asia-pacific/kazakhstans-freedom-holding-says-chip-deal-with-nvidia-track-2026-12-08/"
+        },
+        {
+          "label": "SEC 12月4日诉讼公告（背景）",
+          "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26699"
+        }
+      ],
+      "themes": [
+        "competition",
+        "policy-energy"
+      ],
+      "entities": [
+        "NVIDIA",
+        "Freedom Holding"
+      ],
+      "eventId": "freedom-kazakhstan-ai-hub",
+      "eventStage": "ongoing"
+    },
+    {
+      "id": "ceres-photonic-funding",
+      "title": "Ceres 宣布融资6500万美元，推进256×256光计算推理芯片",
+      "category": "芯片架构",
+      "confidence": "high",
+      "publishedAt": "2026-12-08T14:00:00Z",
+      "imageUrl": null,
+      "imageAlt": "",
+      "summary": "Ceres 12月8日宣布获得6500万美元融资，Maverick Silicon领投，Sequoia及Micron等参与。公司披露256×256光子矩阵处理器，并计划2027年3月在OFC演示硅片运行大模型。公司宣称最高100倍能效优势，但尚无独立端到端验证。",
+      "whyItMatters": "光计算尝试将矩阵乘法的能耗瓶颈转移至光电混合架构。",
+      "impact": "应测量ADC/DAC、调制器、激光器、存储访问、精度校准和非线性算子的系统开销，而非只比较矩阵核心。",
+      "managementRelevance": "融资支持技术商业化，但不代表产品已量产或具备可验证的TCO优势。",
+      "sources": [
+        {
+          "label": "Ceres 官方新闻稿",
+          "url": "https://www.prnewswire.com/news-releases/ceres-emerges-from-stealth-with-65-million-to-break-the-power-consumption-and-performance-bottleneck-in-ai-data-centers-302960099.html"
+        },
+        {
+          "label": "PitchBook 融资记录",
+          "url": "https://pitchbook.com/profiles/company/720924-49"
+        }
+      ],
+      "themes": [
+        "accelerator-architecture",
+        "funding-ma",
+        "serving-inference"
+      ],
+      "entities": [
+        "Ceres",
+        "Micron",
+        "Sequoia"
+      ],
+      "eventId": "ceres-photonic-inference",
+      "eventStage": "announced"
+    },
+    {
+      "id": "tenstorrent-airev",
+      "title": "Tenstorrent 与 AIREV 扩大合作，计划建设专用推理集群",
+      "category": "软件生态",
+      "confidence": "medium",
+      "publishedAt": "2026-12-08T09:56:31+04:00",
+      "imageUrl": null,
+      "imageAlt": "",
+      "summary": "阿联酋通讯社12月8日报道，Tenstorrent承诺采购1000份OnDemand永久软件许可。AIREV选择Tenstorrent作为优先算力伙伴，计划基于Galaxy系统建设专用推理集群。尚未披露集群规模、交付日期和性能数据。",
+      "whyItMatters": "芯片供应商与Agent软件平台的双向合作有助于形成真实工作负载适配。",
+      "impact": "关注Agent任务调度、工具调用、长上下文及并发推理的端到端验证。",
+      "managementRelevance": "软件许可采购不是GPU订单；集群计划仍需观察部署兑现及客户利用率。",
+      "sources": [
+        {
+          "label": "Emirates News Agency",
+          "url": "https://www.wam.ae/en/article/17kc3cg-uae%E2%80%99s-airev-chipmaker-tenstorrent-strengthen"
+        },
+        {
+          "label": "Sharikat Mubasher",
+          "url": "https://www.sharikatmubasher.com/news/article/21591660/uaes-airev-expands-strategic-ai-collaboration-with-tenstorrent?companyNews=0"
+        }
+      ],
+      "themes": [
+        "serving-inference",
+        "competition"
+      ],
+      "entities": [
+        "Tenstorrent",
+        "AIREV"
+      ],
+      "eventId": "tenstorrent-airev-inference",
+      "eventStage": "announced"
+    },
+    {
+      "id": "inspiresemi-thunderbird",
+      "title": "InspireSemi 披露 Thunderbird 已进入台积电制造流程",
+      "category": "芯片架构",
+      "confidence": "high",
+      "publishedAt": "2026-12-08T13:00:00Z",
+      "imageUrl": null,
+      "imageAlt": "",
+      "summary": "InspireSemi 12月8日宣布Thunderbird上月完成流片，目前正在TSMC制造。公司披露单芯片1536个RISC-V CPU核心，四芯片PCIe卡计划配置最高384GB内存。公司预计2027年初交付，尚未证明规模量产或实际客户性能。",
+      "whyItMatters": "面向HPC及Agent编排的多核CPU加速器提供不同于矩阵GPU的设计空间。",
+      "impact": "评估不规则任务、FP64、片上mesh、内存带宽及调度效率，避免用核心数量直接比较性能。",
+      "managementRelevance": "制造进展是产品里程碑，不等同于客户验收；公司所称销售机会翻倍并非已签订单。",
+      "sources": [
+        {
+          "label": "InspireSemi 官方新闻稿",
+          "url": "https://www.globenewswire.com/de/news-release/2026/12/08/3417172/0/en/inspiresemi-thunderbird-chip-in-production-at-tsmc-as-sc26-launch-doubles-customer-pipeline.html"
+        }
+      ],
+      "themes": [
+        "accelerator-architecture",
+        "supply-chain"
+      ],
+      "entities": [
+        "InspireSemi",
+        "TSMC"
+      ],
+      "eventId": "inspiresemi-thunderbird",
+      "eventStage": "production"
+    }
+  ],
+  "signals": [
+    {
+      "title": "台湾与美国合作调查AI服务器转运",
+      "status": "背景回顾 · 首次披露早于窗口",
+      "note": "Taipei Times 12月8日转载Reuters报道，相关部门声明发表于此前周日。关注调查结果及正式监管变化，不计为本期新增事件。",
+      "source": {
+        "label": "Taipei Times / Reuters",
+        "url": "https://www.taipeitimes.com/News/biz/archives/2026/12/08/2003869100"
+      },
+      "managementRelevance": "关注渠道合规与最终用户审查。"
+    }
+  ],
+  "researchNote": "建议建立异构推理系统统一评测：同模型、精度、上下文、并发和延迟约束下测量有效tokens/s、焦耳/token、TTFT、TPOT、整机成本；光计算计入光电转换和存储，多核CPU计入编排及通信。"
+}
