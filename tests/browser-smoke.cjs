@@ -70,6 +70,19 @@ async function main() {
     // Editorial reading modes and the current-edition empty/non-empty state.
     await page.locator("#managementViewButton").click();
     assert.equal(await page.locator("#managementViewButton").getAttribute("aria-pressed"), "true");
+    const latestEdition = index.editions.find(item => item.date === index.latest);
+    if (latestEdition && latestEdition.signalCount > 0) {
+      assert.equal(await page.locator("#signalsSection").isVisible(), true,
+        "Follow-up signals must remain visible in the default management reading mode.");
+    }
+    const dailyBeforeTools = await page.evaluate(() => {
+      const order = ["storiesGrid", "signalsSection", "researchNote", "researchTools", "companyCoverageSection", "productExplorerSection"];
+      return order.map(id => document.getElementById(id)).map(node => node ? node.getBoundingClientRect().top : -1);
+    });
+    assert.ok(dailyBeforeTools[0] < dailyBeforeTools[3] && dailyBeforeTools[1] < dailyBeforeTools[3],
+      "Daily stories and watchlist must appear before research tools.");
+    assert.ok(dailyBeforeTools[3] < dailyBeforeTools[4] && dailyBeforeTools[4] < dailyBeforeTools[5],
+      "Company coverage and accelerator database must live inside the lower research tools area.");
     await page.locator("#technicalViewButton").click();
     assert.equal(await page.locator("#technicalViewButton").getAttribute("aria-pressed"), "true");
     const storyCount = await page.locator("#storiesGrid .story-card").count();
@@ -79,7 +92,10 @@ async function main() {
       assert.ok(await page.locator("#storiesGrid .story-card").count() >= 1, "News search should find its selected story.");
     } else {
       assert.equal(await page.locator("#emptyState").isVisible(), true, "An edition with no stories should show the editorial empty state.");
-      assert.match(await page.locator("#emptyState").textContent(), /今日无更多高置信度重要信号/);
+      assert.match(await page.locator("#emptyState").textContent(), /本期暂无正式收录新闻/);
+      if (latestEdition && latestEdition.signalCount > 0) {
+        assert.match(await page.locator("#emptyState").textContent(), /下方列出值得继续关注的线索/);
+      }
     }
     await page.locator("#newsSearch").fill("");
     await page.locator("#categoryFilter").selectOption("all");

@@ -19,9 +19,7 @@
       <nav class="top-nav" aria-label="主导航">
         <a class="active" href="./">每日简报</a>
         <a href="#archive">历史档案</a>
-        <a href="#productExplorerSection">产品数据库</a>
-        <a href="#technologyExplorerSection">技术生态</a>
-        <a href="#evidenceExplorerSection">证据追溯</a>
+        <a href="#researchTools">研究工具</a>
         <a href="https://github.com/basicmi/AI-Chip-Daily-News" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
@@ -94,6 +92,45 @@
           <p id="managementBriefHeadline" class="management-brief-headline"></p>
           <div id="managementBriefGrid" class="management-brief-grid"></div>
         </section>
+        <div class="section-toolbar">
+          <div><span class="section-kicker">VERIFIED NEWS</span><h3>正式收录新闻</h3></div>
+          <div class="toolbar-controls">
+            <label class="sr-only" for="newsSearch">搜索本期新闻</label>
+            <input id="newsSearch" class="news-search" type="search" placeholder="搜索本期…" autocomplete="off">
+            <select id="categoryFilter" aria-label="按领域筛选"><option value="all">全部领域</option></select>
+          </div>
+        </div>
+
+        <div id="storiesGrid" class="stories-grid"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-symbol">—</div>
+          <h3>今日无更多高置信度重要信号</h3>
+          <p>本期没有达到收录门槛的新增消息。我们选择保持空白，而不是用低价值信息填满版面。</p>
+        </div>
+
+        <section id="signalsSection" class="signals-section" hidden>
+          <div class="section-toolbar signal-toolbar">
+            <div><span class="section-kicker">WATCHLIST</span><h3>值得继续跟踪</h3></div>
+            <span class="watchlist-note">线索不等于已确认事实</span>
+          </div>
+          <div id="signalsList" class="signals-list"></div>
+        </section>
+
+        <section class="research-note" id="researchNote" hidden>
+          <span class="section-kicker">RESEARCHER'S NOTE</span>
+          <h3>研发观察</h3>
+          <p id="researchNoteText"></p>
+        </section>
+
+        <div class="edition-footer">
+          <span id="editionWindow"></span>
+          <a href="https://github.com/basicmi/AI-Chip-Daily-News" target="_blank" rel="noopener">查看项目与数据规范 ↗</a>
+        </div>
+        <section id="researchTools" class="research-tools" aria-labelledby="researchToolsTitle">
+          <div class="research-tools-heading">
+            <div><span class="section-kicker">REFERENCE & EXPLORATION</span><h3 id="researchToolsTitle">辅助研究工具</h3></div>
+            <p>每日简报是首页主体；以下数据库用于进一步查询公司、加速器产品、技术生态与来源证据。</p>
+          </div>
         <section id="trendRadarSection" class="trend-radar" aria-labelledby="trendRadarTitle">
           <div class="brief-section-heading">
             <div><span class="section-kicker">30-DAY TREND RADAR</span><h3 id="trendRadarTitle">近 30 日趋势观察</h3></div>
@@ -212,40 +249,8 @@
           <p class="evidence-explorer-footnote">核验状态描述的是来源内容是否经过复核，不是来源等级或产品能力评分。当前版本不自动探测外部 URL 可用性，也不把页面可访问视为事实已验证。规格适用范围、版本和测试口径仍需结合原始文档判断。</p>
         </section>
 
-        <div class="section-toolbar">
-          <div><span class="section-kicker">VERIFIED NEWS</span><h3>正式收录新闻</h3></div>
-          <div class="toolbar-controls">
-            <label class="sr-only" for="newsSearch">搜索本期新闻</label>
-            <input id="newsSearch" class="news-search" type="search" placeholder="搜索本期…" autocomplete="off">
-            <select id="categoryFilter" aria-label="按领域筛选"><option value="all">全部领域</option></select>
-          </div>
-        </div>
-
-        <div id="storiesGrid" class="stories-grid"></div>
-        <div id="emptyState" class="empty-state" hidden>
-          <div class="empty-symbol">—</div>
-          <h3>今日无更多高置信度重要信号</h3>
-          <p>本期没有达到收录门槛的新增消息。我们选择保持空白，而不是用低价值信息填满版面。</p>
-        </div>
-
-        <section id="signalsSection" class="signals-section" hidden>
-          <div class="section-toolbar signal-toolbar">
-            <div><span class="section-kicker">WATCHLIST</span><h3>值得继续跟踪</h3></div>
-            <span class="watchlist-note">线索不等于已确认事实</span>
-          </div>
-          <div id="signalsList" class="signals-list"></div>
         </section>
 
-        <section class="research-note" id="researchNote" hidden>
-          <span class="section-kicker">RESEARCHER'S NOTE</span>
-          <h3>研发观察</h3>
-          <p id="researchNoteText"></p>
-        </section>
-
-        <div class="edition-footer">
-          <span id="editionWindow"></span>
-          <a href="https://github.com/basicmi/AI-Chip-Daily-News" target="_blank" rel="noopener">查看项目与数据规范 ↗</a>
-        </div>
       </section>
     </div>
   </main>
