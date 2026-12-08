@@ -208,6 +208,10 @@ async function main() {
     await page.locator("#evidenceStatusFilter").selectOption("all");
     await page.locator("#evidenceSearch").fill("");
 
+    // Return to management mode before checking its visibility after the earlier technical-view tests.
+    await page.locator("#managementViewButton").click();
+    assert.equal(await page.locator("#managementViewButton").getAttribute("aria-pressed"), "true",
+      "Management reading mode should be active before checking the executive brief.");
     // Executive brief is a prominent, readable first-page element.
     assert.equal(await page.locator("#managementBrief").isVisible(), true,
       "Management brief should be visible in management reading mode.");
