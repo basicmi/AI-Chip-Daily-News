@@ -172,9 +172,11 @@
       {key:"supplyChain", label:"供应链与交付", icon:"供应"},
       {key:"policy", label:"政策与外部风险", icon:"风险"}
     ].filter(function (item) { return brief[item.key]; });
-    setText("#managementBriefHeadline", brief.headline || state.edition.executiveSummary || "本期没有额外的管理层摘要。");
+    var headline = brief.headline || state.edition.executiveSummary || "本期没有额外的管理层摘要。";
+    $("#managementBriefHeadline").innerHTML =
+      '<span class="management-verdict-kicker">本期核心判断</span><strong>' + escapeHtml(headline) + '</strong>';
     $("#managementBriefGrid").innerHTML = items.map(function (item) {
-      return '<article class="management-brief-card"><div class="management-card-label"><span>' + escapeHtml(item.icon) + '</span>' + escapeHtml(item.label) + '</div><p>' + escapeHtml(brief[item.key]) + '</p></article>';
+      return '<article class="management-brief-card"><div class="management-card-label"><span>' + escapeHtml(item.icon) + '</span>' + escapeHtml(item.label) + '</div><p class="management-verdict">' + escapeHtml(brief[item.key]) + '</p></article>';
     }).join("");
     $("#managementBrief").hidden = items.length === 0 && !brief.headline;
   }

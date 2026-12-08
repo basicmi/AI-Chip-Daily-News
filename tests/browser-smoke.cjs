@@ -225,6 +225,18 @@ async function main() {
     await page.setViewportSize({ width: 390, height: 844 });
     assert.equal(await page.locator("#managementViewButton").evaluate(el => getComputedStyle(el.parentElement).position), "static",
       "Mobile reading switch must not cover news headings while scrolling.");
+    assert.equal(await page.locator("#managementBrief").isVisible(), true,
+      "Executive brief must remain visible in mobile management mode.");
+    const mobileBrief = await page.evaluate(() => ({
+      gridColumns: getComputedStyle(document.querySelector("#managementBriefGrid")).gridTemplateColumns.split(" ").length,
+      verdictSize: parseFloat(getComputedStyle(document.querySelector("#managementBriefGrid .management-verdict")).fontSize),
+      verdictWeight: parseInt(getComputedStyle(document.querySelector("#managementBriefGrid .management-verdict")).fontWeight, 10),
+      headlineSize: parseFloat(getComputedStyle(document.querySelector("#managementBriefHeadline strong")).fontSize)
+    }));
+    assert.equal(mobileBrief.gridColumns, 1, "Management verdict cards should use one readable column on phones.");
+    assert.ok(mobileBrief.verdictSize >= 16, "Management verdict text should be at least 16px on phones.");
+    assert.ok(mobileBrief.verdictWeight >= 600, "Management verdict text should be emphasized.");
+    assert.ok(mobileBrief.headlineSize >= 17, "Executive headline should be prominent on phones.");
     assert.equal(await page.locator("#storiesGrid .placeholder-mark").count(), 0,
       "News cards must not use blank AI/CHIP placeholders.");
     for (const img of await page.locator("#storiesGrid .editorial-illustration img").all()) {
