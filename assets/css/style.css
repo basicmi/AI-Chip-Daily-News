@@ -211,9 +211,7 @@ h1 { margin: 13px 0 5px; color: var(--navy); font-size: clamp(30px, 4vw, 43px); 
 .story-management-insight{margin-top:10px;padding:9px 11px;background:#f3f6f4;border-left:2px solid #9aafa2}
 .story-management-insight .insight-label{color:#5d7766}
 .story-management-insight .insight-text{color:#4b5b52}
-body[data-reading-view="management"] .story-tech-insights,
-body[data-reading-view="management"] #signalsSection,
-body[data-reading-view="management"] #researchNote{display:none!important}
+body[data-reading-view="management"] .story-tech-insights{display:none!important}
 body[data-reading-view="technical"] #managementBrief{display:none!important}
 body[data-reading-view="technical"] .story-tech-insights{display:grid}
 body[data-reading-view="technical"] #signalsSection,
@@ -594,3 +592,10 @@ body[data-reading-view="technical"] #researchNote{display:block}
  .evidence-reference-details{font-size:11px}
  .evidence-explorer-note,.evidence-explorer-footnote{font-size:11px;line-height:1.75}
 }
+
+/* Daily brief first: keep research databases below the complete daily edition. */
+.research-tools{margin-top:38px;padding-top:26px;border-top:2px solid #dce4e9}
+.research-tools-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.research-tools-heading h3{margin:5px 0 0;color:var(--navy);font-size:22px}
+.research-tools-heading p{max-width:440px;margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+@media(max-width:650px){.research-tools{margin-top:28px;padding-top:20px}.research-tools-heading{display:block}.research-tools-heading h3{font-size:21px}.research-tools-heading p{margin-top:8px;font-size:13px}}
