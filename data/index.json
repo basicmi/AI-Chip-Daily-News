@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "latest": "2026-12-08",
+  "latest": "2026-12-09",
   "editions": [
+    {
+      "date": "2026-12-09",
+      "title": "主权算力采购与异构推理架构",
+      "summary": "4条正式新闻（2高、2中等置信度），1项跟踪线索。",
+      "path": "data/news/2026-12-09.json",
+      "storyCount": 4,
+      "signalCount": 1
+    },
     {
       "date": "2026-12-08",
       "title": "Agent 互操作、散热产业链与政策约束",
