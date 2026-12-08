@@ -102,7 +102,13 @@
       $("#emptyState").querySelector("p").textContent = "试试更换关键词或领域筛选。";
     } else {
       $("#emptyState").querySelector("h3").textContent = "本期暂无正式收录新闻";
-      $("#emptyState").querySelector("p").textContent = state.edition.emptyMessage || "请继续阅读下方的跟踪线索。对于尚待核实但值得关注的事项，我们会明确标注证据边界，而不是让首页空白。";
+      var emptyMessage = state.edition.emptyMessage || "本期没有达到正式新闻收录门槛的新增事件。";
+      if ((state.edition.signals || []).length) {
+        emptyMessage += " 下方列出值得继续关注的线索，并明确标注其证据状态。";
+      } else {
+        emptyMessage += " 我们会继续观察，不用低价值信息凑数。";
+      }
+      $("#emptyState").querySelector("p").textContent = emptyMessage;
     }
   }
 
