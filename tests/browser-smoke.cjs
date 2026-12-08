@@ -208,6 +208,20 @@ async function main() {
     await page.locator("#evidenceStatusFilter").selectOption("all");
     await page.locator("#evidenceSearch").fill("");
 
+    // News cards never reserve a blank visual area; local illustrations must load.
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await page.locator("#managementViewButton").evaluate(el => getComputedStyle(el.parentElement).position), "static",
+      "Mobile reading switch must not cover news headings while scrolling.");
+    assert.equal(await page.locator("#storiesGrid .placeholder-mark").count(), 0,
+      "News cards must not use blank AI/CHIP placeholders.");
+    for (const img of await page.locator("#storiesGrid .editorial-illustration img").all()) {
+      await img.scrollIntoViewIfNeeded();
+      await img.evaluate(el => el.decode());
+      assert.ok(await img.evaluate(el => el.naturalWidth > 0), "Local illustration must load.");
+    }
+    assert.equal(await page.locator("#storiesGrid .text-only .story-visual").count(), 0,
+      "Text-only cards must not reserve image space.");
+
     // Mobile layout: no page-level horizontal overflow at common phone widths.
     for (const width of [390, 360, 320]) {
       await page.setViewportSize({ width, height: 844 });

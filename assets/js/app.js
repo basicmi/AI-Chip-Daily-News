@@ -60,17 +60,26 @@
 
   function safeUrl(value) { try { var u = new URL(value, location.href); return /^https?:$/.test(u.protocol) ? u.href : ""; } catch (_) { return ""; } }
 
+  // Local, editorial diagrams are not photographs or evidence of the reported event.
+  function storyIllustration(story) {
+    var text = [story.title, story.category, (story.themes || []).join(" ")].join(" ").toLowerCase();
+    if (/agent|互操作|上下文/.test(text)) return "assets/images/news/agent-context.svg";
+    if (/散热|cooling|液冷|供电|机柜/.test(text)) return "assets/images/news/datacenter-cooling.svg";
+    if (/政策|出口|监管|policy|export/.test(text)) return "assets/images/news/chip-policy.svg";
+    return "";
+  }
+
   function storyCard(story) {
     var imageUrl = story.imageUrl && safeUrl(story.imageUrl);
-    var image = imageUrl
-      ? '<img src="' + escapeHtml(imageUrl) + '" alt="' + escapeHtml(story.imageAlt || story.title) + '" loading="lazy" referrerpolicy="no-referrer">'
-      : '<div class="placeholder-mark" aria-hidden="true">AI / CHIP</div>';
+    var illustration = storyIllustration(story);
+    var image = imageUrl || illustration
+      ? '<div class="story-visual' + (imageUrl ? '' : ' editorial-illustration') + '"><img src="' + escapeHtml(imageUrl || illustration) + '" alt="' + escapeHtml(imageUrl ? (story.imageAlt || story.title) : "新闻主题示意图") + '" loading="lazy" referrerpolicy="no-referrer"' + (imageUrl && illustration ? ' data-fallback="' + escapeHtml(illustration) + '"' : '') + '>' + (imageUrl ? '' : '<span class="visual-label">主题示意 · 非新闻实拍</span>') + '</div>'
+      : "";
     var summary = Array.isArray(story.summary) ? story.summary.join(" ") : (story.summary || "");
     var sources = (story.sources || []).filter(function (source) { return source.url && safeUrl(source.url); }).map(function (source) {
       return '<a href="' + escapeHtml(safeUrl(source.url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(source.label || "来源") + ' ↗</a>';
     }).join("");
-    return '<article class="story-card">' +
-      '<div class="story-visual' + (imageUrl ? "" : " placeholder") + '">' + image + '</div>' +
+    return '<article class="story-card' + (image ? '' : ' text-only') + '">' + image +
       '<div class="story-body">' +
         '<div class="story-meta"><span class="category-tag">' + escapeHtml(story.category || "技术动态") + '</span>' +
         '<span class="confidence ' + escapeHtml(story.confidence || "medium") + '">' + confidenceLabel(story.confidence) + '</span>' +
@@ -95,7 +104,26 @@
       return categoryMatch && text.indexOf(query) >= 0;
     });
     $("#storiesGrid").innerHTML = filtered.map(storyCard).join("");
-    $("#storiesGrid").querySelectorAll("img").forEach(function (img) { function fallback() { var parent = img.parentElement; if (!parent) return; parent.classList.add("placeholder"); parent.innerHTML = '<div class="placeholder-mark" aria-label="图片暂不可用">AI / CHIP</div>'; } img.addEventListener("error", fallback, {once:true}); if (img.complete && img.naturalWidth === 0) fallback(); });
+    $("#storiesGrid").querySelectorAll("img").forEach(function (img) {
+      function fallback() {
+        var parent = img.parentElement;
+        if (!parent) return;
+        var local = img.getAttribute("data-fallback");
+        if (local) {
+          img.removeAttribute("data-fallback");
+          parent.classList.add("editorial-illustration");
+          img.alt = "新闻主题示意图";
+          parent.insertAdjacentHTML("beforeend", '<span class="visual-label">主题示意 · 非新闻实拍</span>');
+          img.src = local;
+          return;
+        }
+        var card = parent.closest(".story-card");
+        if (card) card.classList.add("text-only");
+        parent.remove();
+      }
+      img.addEventListener("error", fallback);
+      if (img.complete && img.naturalWidth === 0) fallback();
+    });
     $("#emptyState").hidden = filtered.length > 0;
     if (stories.length && !filtered.length) {
       $("#emptyState").querySelector("h3").textContent = "没有匹配的新闻";
