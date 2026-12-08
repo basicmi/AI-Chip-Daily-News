@@ -101,8 +101,8 @@
       $("#emptyState").querySelector("h3").textContent = "没有匹配的新闻";
       $("#emptyState").querySelector("p").textContent = "试试更换关键词或领域筛选。";
     } else {
-      $("#emptyState").querySelector("h3").textContent = "今日无更多高置信度重要信号";
-      $("#emptyState").querySelector("p").textContent = state.edition.emptyMessage || "本期没有达到收录门槛的新增消息。我们选择保持空白，而不是用低价值信息填满版面。";
+      $("#emptyState").querySelector("h3").textContent = "本期暂无正式收录新闻";
+      $("#emptyState").querySelector("p").textContent = state.edition.emptyMessage || "请继续阅读下方的跟踪线索。对于尚待核实但值得关注的事项，我们会明确标注证据边界，而不是让首页空白。";
     }
   }
 
