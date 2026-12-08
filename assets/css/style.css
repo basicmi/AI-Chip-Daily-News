@@ -701,3 +701,20 @@ body[data-reading-view="technical"] #researchNote{display:block}
   .edition-heading h2{font-size:23px}
   .mobile-edition-time{font-size:12px}
 }
+
+
+/* Mobile/tablet reading layout: use a practical breakpoint for in-app browsers. */
+@media(max-width:960px){
+  .masthead,.overview{display:none!important}
+  .content-layout{display:flex;flex-direction:column;gap:20px;padding-top:10px}
+  .edition{order:-1;width:100%;padding:0;border:0;box-shadow:none;background:transparent}
+  .edition-heading{display:block;padding:0 0 13px;margin:0 0 13px;border-bottom:1px solid #e5eaed}
+  .edition-heading>div{width:100%}
+  .edition-heading .section-kicker,.edition-heading .edition-subtitle,
+  .edition-heading .edition-date,.edition-heading .edition-nav,.edition-nav{display:none!important}
+  .edition-heading h2{margin:0;color:#1e3548;font-size:25px;line-height:1.35;font-weight:760}
+  .mobile-edition-time{display:block;margin:7px 0 0;color:#77858e;font-size:13px;line-height:1.5}
+  .executive-summary{margin:13px 0 17px}
+  .story-summary,.story-body .insight-text{font-size:14px;line-height:1.75}
+}
+@media(max-width:360px){.edition-heading h2{font-size:23px}.mobile-edition-time{font-size:12px}}
