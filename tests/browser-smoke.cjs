@@ -92,7 +92,10 @@ async function main() {
       assert.ok(await page.locator("#storiesGrid .story-card").count() >= 1, "News search should find its selected story.");
     } else {
       assert.equal(await page.locator("#emptyState").isVisible(), true, "An edition with no stories should show the editorial empty state.");
-      assert.match(await page.locator("#emptyState").textContent(), /今日无更多高置信度重要信号/);
+      assert.match(await page.locator("#emptyState").textContent(), /本期暂无正式收录新闻/);
+      if (latestEdition && latestEdition.signalCount > 0) {
+        assert.match(await page.locator("#emptyState").textContent(), /下方列出值得继续关注的线索/);
+      }
     }
     await page.locator("#newsSearch").fill("");
     await page.locator("#categoryFilter").selectOption("all");
