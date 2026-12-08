@@ -223,6 +223,18 @@ async function main() {
     assert.ok(briefStyle.headlineSize >= 15, "Executive key judgment must be prominent.");
     // News cards never reserve a blank visual area; local illustrations must load.
     await page.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await page.locator(".masthead").isVisible(), false,
+      "Mobile report should not repeat the page title in the masthead.");
+    assert.equal(await page.locator(".overview").isVisible(), false,
+      "Mobile report should hide low-priority edition counters.");
+    assert.equal(await page.locator("#editionTitle").isVisible(), true,
+      "Mobile report title should remain visible.");
+    assert.equal(await page.locator("#mobileEditionTime").isVisible(), true,
+      "Mobile report should show a concise update time below the title.");
+    assert.equal(await page.locator("#editionSubtitle").isVisible(), false,
+      "Mobile report should skip the secondary subtitle.");
+    assert.equal(await page.locator("#editionNav").isVisible(), false,
+      "Mobile report should prioritize current content over edition navigation.");
     assert.equal(await page.locator("#managementViewButton").evaluate(el => getComputedStyle(el.parentElement).position), "static",
       "Mobile reading switch must not cover news headings while scrolling.");
     assert.equal(await page.locator("#managementBrief").isVisible(), true,
