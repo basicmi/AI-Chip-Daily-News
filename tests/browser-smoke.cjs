@@ -208,6 +208,19 @@ async function main() {
     await page.locator("#evidenceStatusFilter").selectOption("all");
     await page.locator("#evidenceSearch").fill("");
 
+    // Return to management mode before checking its visibility after the earlier technical-view tests.
+    await page.locator("#managementViewButton").click();
+    assert.equal(await page.locator("#managementViewButton").getAttribute("aria-pressed"), "true",
+      "Management reading mode should be active before checking the executive brief.");
+    // Executive brief is a prominent, readable first-page element.
+    assert.equal(await page.locator("#managementBrief").isVisible(), true,
+      "Management brief should be visible in management reading mode.");
+    const briefStyle = await page.locator("#managementBrief").evaluate(el => ({
+      borderLeftWidth: getComputedStyle(el).borderLeftWidth,
+      headlineSize: parseFloat(getComputedStyle(document.querySelector("#managementBriefHeadline")).fontSize)
+    }));
+    assert.ok(parseFloat(briefStyle.borderLeftWidth) >= 4, "Executive brief needs a visible accent edge.");
+    assert.ok(briefStyle.headlineSize >= 15, "Executive key judgment must be prominent.");
     // News cards never reserve a blank visual area; local illustrations must load.
     await page.setViewportSize({ width: 390, height: 844 });
     assert.equal(await page.locator("#managementViewButton").evaluate(el => getComputedStyle(el.parentElement).position), "static",
