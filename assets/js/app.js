@@ -907,7 +907,7 @@
     setText("#editionTitle", edition.title || "AI 芯片每日简报");
     setText("#editionSubtitle", edition.subtitle || "面向 AI 芯片与系统架构研发");
     setText("#editionDate", formatDate(edition.date));
-    var windowEnd = String(edition.window || "").match(/[—–]\\s*(\\d{4}-\\d{2}-\\d{2})\\s+(\\d{2}:\\d{2})/);
+    var windowEnd = String(edition.window || "").match(/[—–]\s*(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})/);
     var timeZoneLabel = edition.timezone === "Asia/Shanghai" ? "北京时间" : (edition.timezone || "");
     setText("#mobileEditionTime", windowEnd
       ? "更新于 " + windowEnd[1] + " " + windowEnd[2] + (timeZoneLabel ? " · " + timeZoneLabel : "")
