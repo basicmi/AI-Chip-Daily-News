@@ -2,31 +2,121 @@
   "schemaVersion": 1,
   "date": "2026-12-08",
   "timezone": "Asia/Shanghai",
-  "window": "2026-12-07 06:56 — 2026-12-08 06:56（北京时间）",
+  "window": "2026-12-07 09:01 — 2026-12-08 09:01（北京时间，手动修订版）",
   "title": "AI 芯片每日简报",
-  "subtitle": "交付证据与资本风险",
-  "executiveSummary": "本期没有达到正式收录门槛的新增事件。重点跟踪美国出口监管讨论、AI 基础设施回报风险及中国芯片产业投资；区分旧公告、政策提议与已兑现事实。",
+  "subtitle": "Agent 互操作、散热产业链与政策约束",
+  "executiveSummary": "AI 产业竞争正在从算力供给延伸到 Agent 生态标准、基础设施能力与政策约束。本期收录三项新增事件，其中三星交易所回应为高置信度，Agent 互操作倡议与政策采访为中等置信度。",
   "managementBrief": {
-    "headline": "市场对 AI 投资回报的担忧加深，但尚无足够证据确认采购或资本开支发生实质变化。",
-    "demand": "本期未发现高置信度新增信号",
-    "competition": "本期未发现高置信度新增信号",
-    "capital": "本期未发现高置信度新增信号",
-    "supplyChain": "本期未发现高置信度新增信号",
-    "policy": "本期未发现高置信度新增信号；参议员提出限制建议，尚非生效政策。"
+    "headline": "关注生态开放、系统级基础设施竞争与政策风险，不能从市场波动推断实际需求下降。",
+    "demand": "尚无充分证据确认采购需求下降。",
+    "competition": "Agent 互操作可能改变软件生态竞争边界。",
+    "capital": "AI 基础设施投资回报受到更多审视，三星收购尚未确定。",
+    "supplyChain": "散热及系统集成的战略价值值得关注。",
+    "policy": "美国 AI 监管讨论范围扩大，但尚未形成新的生效规则。"
   },
   "emptyMessage": "今日无更多高置信度重要信号。",
-  "stories": [],
-  "signals": [
+  "stories": [
     {
-      "title": "美国参议员提出暂停先进 AI 开发及对华高端芯片出口的建议",
-      "status": "政策提议 · 非生效规则",
-      "note": "TIME 12月7日采访报道，参议员 Elissa Slotkin 提出暂停先进模型开发、新建数据中心及部分对华芯片出口的建议。尚未核实正式法案文本或执行安排。",
-      "source": {
-        "label": "TIME 12月7日采访",
-        "url": "https://time.com/article/2026/12/07/slotkin-calls-for-pause-on-advanced-ai-development-chip-sales-to-china/"
-      },
-      "managementRelevance": "关注提议是否形成正式立法及跨党派支持，不宜当作现行出口限制。"
+      "id": "agent-context-interoperability",
+      "title": "NVIDIA、Microsoft、OpenAI 推动 Agent 互操作",
+      "category": "软件生态",
+      "confidence": "medium",
+      "publishedAt": "2026-12-07T17:31:21Z",
+      "imageUrl": null,
+      "imageAlt": "",
+      "summary": "Reuters 12月7日报道，NVIDIA、Microsoft、OpenAI 与 Notion 推动跨 Agent 的数据及上下文交换，并邀请其他企业参与。倡议拟扩展现有互操作标准，不要求所有平台共享用户记忆及历史数据。",
+      "whyItMatters": "跨模型任务交接、状态迁移与上下文共享成为系统基础设施问题。",
+      "impact": "关注长生命周期 Session、上下文重建、异构调度、KV Cache 管理和多租户隔离；互操作不意味着 KV Cache 可跨模型直接迁移。",
+      "managementRelevance": "生态竞争可能从单一应用锁定转向运行时效率与基础设施服务能力。",
+      "sources": [
+        {
+          "label": "Reuters 12月7日报道",
+          "url": "https://www.reuters.com/business/nvidia-openai-microsoft-form-consortium-make-ai-agents-interoperable-bloomberg-2026-12-07/"
+        },
+        {
+          "label": "The Verge 12月7日报道",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect"
+        }
+      ],
+      "themes": [
+        "serving-inference",
+        "competition"
+      ],
+      "entities": [
+        "NVIDIA",
+        "Microsoft",
+        "OpenAI",
+        "Notion"
+      ],
+      "eventId": "agent-context-interoperability",
+      "eventStage": "announced"
     },
+    {
+      "id": "samsung-cooling-disclosure",
+      "title": "三星回应约150亿美元数据中心散热企业收购报道",
+      "category": "产业与资本",
+      "confidence": "high",
+      "publishedAt": "2026-12-07",
+      "imageUrl": null,
+      "imageAlt": "",
+      "summary": "Bloomberg 于12月4日报道三星正就收购 Modexus Solutions 展开深入谈判，潜在估值约150亿美元。12月7日三星回应韩国交易所问询，表示尚未作出最终决定，将在细节确定后或一个月内进一步披露。",
+      "whyItMatters": "AI 基础设施的战略价值延伸至散热、供电及系统集成。",
+      "impact": "应将功耗、散热、机柜部署密度与持续运行效率纳入系统级产品设计。",
+      "managementRelevance": "高置信度仅指公司已作出回应；媒体报道的金额并非成交金额，交易仍未确定。",
+      "sources": [
+        {
+          "label": "三星交易所问询回应（RNS）",
+          "url": "https://www.lse.co.uk/rns/response-to-inquiry-disclosure-requestundetermi-1igb8y95klltln6.html"
+        },
+        {
+          "label": "Bloomberg 12月4日原始报道",
+          "url": "https://news.bloomberglaw.com/mergers-and-acquisitions/samsung-is-said-to-near-15-billion-deal-for-modexus-solutions"
+        },
+        {
+          "label": "Edaily 12月7日报道",
+          "url": "https://en.edaily.co.kr/news/eda202612075550/"
+        }
+      ],
+      "themes": [
+        "funding-ma",
+        "supply-chain"
+      ],
+      "entities": [
+        "Samsung Electronics",
+        "Modexus Solutions"
+      ],
+      "eventId": "samsung-modexus-acquisition",
+      "eventStage": "ongoing"
+    },
+    {
+      "id": "slotkin-ai-policy-proposal",
+      "title": "美国参议员提出暂停部分前沿AI开发及高端芯片对华出口",
+      "category": "政策与风险",
+      "confidence": "medium",
+      "publishedAt": "2026-12-07T11:00:00Z",
+      "imageUrl": null,
+      "imageAlt": "",
+      "summary": "TIME 12月7日刊发对参议员 Elissa Slotkin 的独家采访，披露其暂缓部分前沿AI开发、数据中心建设及最高性能AI芯片对华出口的主张。该提议并非已经生效的法规，尚无明确执行安排。",
+      "whyItMatters": "潜在监管范围从出口延伸至模型训练及数据中心建设。",
+      "impact": "关注出口合规、终端客户验证、硬件位置识别和区域化产品策略。",
+      "managementRelevance": "纳入风险情景分析，不能直接推断订单损失或市场规模变化。",
+      "sources": [
+        {
+          "label": "TIME 12月7日独家采访",
+          "url": "https://time.com/article/2026/12/07/slotkin-calls-for-pause-on-advanced-ai-development-chip-sales-to-china/"
+        }
+      ],
+      "themes": [
+        "policy-energy"
+      ],
+      "entities": [
+        "NVIDIA"
+      ],
+      "eventId": "slotkin-ai-policy-proposal",
+      "eventStage": "announced"
+    }
+  ],
+  "signals": [
     {
       "title": "美国芯片股下跌，AI 投资回报受到关注",
       "status": "市场观察 · 非订单变化",
@@ -39,11 +129,11 @@
     },
     {
       "title": "长鑫相关投资主体拟投资翱捷科技定制芯片业务",
-      "status": "媒体报道 · 待原始公告核实",
-      "note": "TechNode Global 12月7日报道拟投资9亿元人民币。尚未取得原始交易公告及首次披露时间，不能确认交割、持股比例或技术合作范围。",
+      "status": "背景回顾 · 12月2日披露",
+      "note": "相关投资已在12月2日披露，并非过去24小时新增事件。关注后续交割和技术合作范围。",
       "source": {
-        "label": "TechNode Global",
-        "url": "https://technode.global/2026/12/07/cxmt-900m-yuan-asr-chip-investment/"
+        "label": "12月3日对公告的分析",
+        "url": "https://explainx.ai/blog/cxmt-asr-chuangxin-edge-ai-custom-chip-investment-december-2026"
       },
       "managementRelevance": "关注存储与定制 ASIC 的资本协同是否转化为客户项目和技术合作。"
     },
@@ -58,5 +148,5 @@
       "managementRelevance": "区分硬件交付、客户验收、收入确认与持续生产负载。"
     }
   ],
-  "researchNote": "建议将大规模集群的交付、点亮、验收、稳定训练分为独立证据阶段；跟踪 MFU、通信效率、故障恢复和有效训练时间。此为研发建议，不是新增实测结果。"
+  "researchNote": "关注 Agent Context Portability：跨模型任务状态传递需要状态序列化、上下文重建、异构资源调度、数据隔离和推理成本管理。上述为研发观察，不是已验证性能结果。"
 }

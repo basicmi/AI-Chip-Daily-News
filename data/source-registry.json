@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-07",
+  "asOf": "2026-12-08",
   "methodology": "统一登记日报、产品规格、架构档案、软件组件、模型适配和 Benchmark 所引用的公开来源。登记不代表来源内容已经复核，也不代表 URL 当前可访问。只有人工或受控流程实际核验后，才能填写 lastVerifiedAt 并将 verificationStatus 改为 verified。",
   "verificationPolicy": {
     "statuses": {
@@ -13,6 +13,25 @@
     "scope": "复核应同时确认来源主体、页面内容、发布日期/版本、适用硬件与软件范围，以及它实际支持的具体声明。URL 可访问不等于内容已验证。"
   },
   "sources": [
+    {
+      "id": "src-0376d835",
+      "url": "https://en.edaily.co.kr/news/eda202612075550/",
+      "publisher": "en.edaily.co.kr",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-08:samsung-cooling-disclosure",
+          "field": "sources.2",
+          "label": "三星回应约150亿美元数据中心散热企业收购报道"
+        }
+      ]
+    },
     {
       "id": "src-06349989",
       "url": "https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/optimization/vllm-v1-optimization.html",
@@ -48,6 +67,25 @@
           "recordId": "aa-agentperf",
           "field": "source",
           "label": "Artificial Analysis AA-AgentPerf"
+        }
+      ]
+    },
+    {
+      "id": "src-1a8695c6",
+      "url": "https://news.bloomberglaw.com/mergers-and-acquisitions/samsung-is-said-to-near-15-billion-deal-for-modexus-solutions",
+      "publisher": "news.bloomberglaw.com",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-08:samsung-cooling-disclosure",
+          "field": "sources.1",
+          "label": "三星回应约150亿美元数据中心散热企业收购报道"
         }
       ]
     },
@@ -193,6 +231,25 @@
       ]
     },
     {
+      "id": "src-345ed6a6",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
+      "publisher": "www.theverge.com",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-08:agent-context-interoperability",
+          "field": "sources.1",
+          "label": "NVIDIA、Microsoft、OpenAI 推动 Agent 互操作"
+        }
+      ]
+    },
+    {
       "id": "src-3788f59d",
       "url": "https://results.mlcommons.org/endpoints/report?run=82bd76ca-0f03-4571-8118-19ed7e09fd9c&source=phase2&submission=758a50bc-aecb-4291-ac15-fe7bc8609675",
       "publisher": "results.mlcommons.org",
@@ -266,6 +323,25 @@
           "recordId": "google-tpu-open-models",
           "field": "source",
           "label": "Open models via documented serving backends"
+        }
+      ]
+    },
+    {
+      "id": "src-43310b49",
+      "url": "https://www.lse.co.uk/rns/response-to-inquiry-disclosure-requestundetermi-1igb8y95klltln6.html",
+      "publisher": "www.lse.co.uk",
+      "sourceClass": "official_primary",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-08:samsung-cooling-disclosure",
+          "field": "sources.0",
+          "label": "三星回应约150亿美元数据中心散热企业收购报道"
         }
       ]
     },
@@ -371,6 +447,25 @@
           "recordId": "aws-vllm-neuron",
           "field": "source",
           "label": "vLLM Neuron"
+        }
+      ]
+    },
+    {
+      "id": "src-5512e71f",
+      "url": "https://time.com/article/2026/12/07/slotkin-calls-for-pause-on-advanced-ai-development-chip-sales-to-china/",
+      "publisher": "time.com",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-08:slotkin-ai-policy-proposal",
+          "field": "sources.0",
+          "label": "美国参议员提出暂停部分前沿AI开发及高端芯片对华出口"
         }
       ]
     },
@@ -867,6 +962,25 @@
           "recordId": "mlp-gb300-c512",
           "field": "url",
           "label": "GB300 NVL72 (4-GPU SUT) — deepseek-v4_1-flash"
+        }
+      ]
+    },
+    {
+      "id": "src-d0962228",
+      "url": "https://www.reuters.com/business/nvidia-openai-microsoft-form-consortium-make-ai-agents-interoperable-bloomberg-2026-12-07/",
+      "publisher": "www.reuters.com",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-08:agent-context-interoperability",
+          "field": "sources.0",
+          "label": "NVIDIA、Microsoft、OpenAI 推动 Agent 互操作"
         }
       ]
     },
