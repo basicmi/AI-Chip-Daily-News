@@ -67,6 +67,31 @@ async function main() {
     assert.ok(productData.products.length >= 2, "At least two products are needed for comparison.");
     assert.ok(technologyData.architectureProfiles.length >= 2, "At least two architecture profiles are needed for comparison.");
 
+    // Desktop keeps the editorial masthead; phone and tablet-width webviews use a compact reading header.
+    assert.equal(await page.locator(".masthead").isVisible(), true,
+      "Desktop should retain the full masthead.");
+    await page.setViewportSize({ width: 914, height: 1180 });
+    assert.equal(await page.locator(".masthead").isVisible(), false,
+      "Compact reading layout must activate for wide mobile/tablet webviews.");
+    assert.equal(await page.locator(".overview").isVisible(), false,
+      "Compact reading layout must hide low-priority counters.");
+    assert.equal(await page.locator("#editionTitle").isVisible(), true,
+      "The edition title must remain visible in compact reading layout.");
+    assert.equal(await page.locator("#mobileEditionTime").isVisible(), true,
+      "The update timestamp must appear below the edition title.");
+    assert.equal(await page.locator("#editionSubtitle").isVisible(), false,
+      "The compact layout must hide the secondary subtitle.");
+    assert.equal(await page.locator("#editionNav").isVisible(), false,
+      "The compact layout must hide previous/next edition controls.");
+    assert.equal(await page.locator(".content-layout").evaluate(el => getComputedStyle(el).flexDirection), "column",
+      "The compact layout must stack the archive below the daily edition.");
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await page.locator(".masthead").isVisible(), false,
+      "Phone layout must also hide the duplicate masthead.");
+    assert.ok(parseFloat(await page.locator("#storiesGrid .story-summary").first().evaluate(el => getComputedStyle(el).fontSize)) <= 14.1 ||
+      await page.locator("#storiesGrid .story-summary").count() === 0,
+      "Ordinary news summary text should remain compact on phones.");
+
     // Editorial reading modes and the current-edition empty/non-empty state.
     await page.locator("#managementViewButton").click();
     assert.equal(await page.locator("#managementViewButton").getAttribute("aria-pressed"), "true");
