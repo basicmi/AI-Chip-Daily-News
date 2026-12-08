@@ -88,9 +88,11 @@ async function main() {
     await page.setViewportSize({ width: 390, height: 844 });
     assert.equal(await page.locator(".masthead").isVisible(), false,
       "Phone layout must also hide the duplicate masthead.");
-    assert.ok(parseFloat(await page.locator("#storiesGrid .story-summary").first().evaluate(el => getComputedStyle(el).fontSize)) <= 14.1 ||
-      await page.locator("#storiesGrid .story-summary").count() === 0,
-      "Ordinary news summary text should remain compact on phones.");
+    const summaries = page.locator("#storiesGrid .story-summary");
+    if (await summaries.count() > 0) {
+      assert.ok(parseFloat(await summaries.first().evaluate(el => getComputedStyle(el).fontSize)) <= 14.1,
+        "Ordinary news summary text should remain compact on phones.");
+    }
 
     // Editorial reading modes and the current-edition empty/non-empty state.
     await page.locator("#managementViewButton").click();
@@ -240,12 +242,24 @@ async function main() {
     // Executive brief is a prominent, readable first-page element.
     assert.equal(await page.locator("#managementBrief").isVisible(), true,
       "Management brief should be visible in management reading mode.");
-    const briefStyle = await page.locator("#managementBrief").evaluate(el => ({
-      borderLeftWidth: getComputedStyle(el).borderLeftWidth,
-      headlineSize: parseFloat(getComputedStyle(document.querySelector("#managementBriefHeadline")).fontSize)
-    }));
-    assert.ok(parseFloat(briefStyle.borderLeftWidth) >= 4, "Executive brief needs a visible accent edge.");
-    assert.ok(briefStyle.headlineSize >= 15, "Executive key judgment must be prominent.");
+    const briefStyle = await page.locator("#managementBrief").evaluate(el => {
+      const style = getComputedStyle(el);
+      const headline = el.querySelector("#managementBriefHeadline strong");
+      return {
+        topRule: parseFloat(style.borderTopWidth),
+        leftRule: parseFloat(style.borderLeftWidth),
+        topRuleStyle: style.borderTopStyle,
+        shadow: style.boxShadow,
+        headlineSize: parseFloat(getComputedStyle(headline).fontSize),
+        headlineText: headline.textContent.trim()
+      };
+    });
+    assert.ok(briefStyle.topRule >= 1 && briefStyle.topRule <= 3 && briefStyle.topRuleStyle === "solid",
+      "Executive brief V2 needs a restrained top rule.");
+    assert.equal(briefStyle.leftRule, 0, "Executive brief V2 must not restore the old heavy left edge.");
+    assert.equal(briefStyle.shadow, "none", "Executive brief V2 should not use a dashboard shadow.");
+    assert.ok(briefStyle.headlineText.length > 0 && briefStyle.headlineSize >= 16,
+      "The actual key judgment must be nonempty and readable.");
     // News cards never reserve a blank visual area; local illustrations must load.
     await page.setViewportSize({ width: 390, height: 844 });
     assert.equal(await page.locator(".masthead").isVisible(), false,
@@ -276,6 +290,7 @@ async function main() {
     assert.equal(mobileBrief.listDisplay, "block", "Management dimensions should render as an editorial list, not dashboard tiles.");
     assert.ok(mobileBrief.rowCount >= 3, "Management editorial list should include the available dimensions.");
     assert.equal(mobileBrief.oldCardCount, 0, "Legacy large management cards should no longer render.");
+    assert.equal(mobileBrief.rowBackground, "rgba(0, 0, 0, 0)", "Editorial rows should not restore individual card backgrounds.");
     assert.ok(mobileBrief.verdictSize >= 14.5, "Management verdict text should remain comfortably readable on phones.");
     assert.ok(mobileBrief.verdictWeight >= 500, "Management verdict text should retain clear emphasis.");
     assert.ok(mobileBrief.headlineSize >= 16, "Executive headline should remain prominent on phones.");
