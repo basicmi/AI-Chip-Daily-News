@@ -679,3 +679,25 @@ body[data-reading-view="technical"] #researchNote{display:block}
  .management-brief-headline strong{font-size:17px}
  .management-brief-card .management-verdict{font-size:16px}
 }
+
+
+/* Mobile edition view: remove duplicated masthead and dashboard metrics. */
+.mobile-edition-time{display:none}
+@media(max-width:650px){
+  .masthead,.overview{display:none!important}
+  .content-layout{padding-top:10px}
+  .edition-heading{display:block;padding:0 0 13px;margin:0 0 13px;border-bottom:1px solid #e5eaed}
+  .edition-heading>div{width:100%}
+  .edition-heading .section-kicker,
+  .edition-heading .edition-subtitle,
+  .edition-heading .edition-date,
+  .edition-heading .edition-nav{display:none!important}
+  .edition-heading h2{margin:0;color:#1e3548;font-size:25px;line-height:1.35;font-weight:760}
+  .mobile-edition-time{display:block;margin:7px 0 0;color:#77858e;font-size:13px;line-height:1.5}
+  .edition-nav{display:none!important}
+  .executive-summary{margin:13px 0 17px}
+}
+@media(max-width:360px){
+  .edition-heading h2{font-size:23px}
+  .mobile-edition-time{font-size:12px}
+}
