@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "timezone": "Asia/Shanghai",
+  "window": "2026-12-09 07:00:52 — 2026-12-10 07:00:52（北京时间）",
+  "title": "AI 芯片每日简报",
+  "subtitle": "定制芯片收入兑现与算力基础设施竞争",
+  "executiveSummary": "定制AI芯片收入加速兑现，散热产业链获得大额资本投入，跨境算力合规风险上升。",
+  "managementBrief": {
+    "headline": "定制AI芯片收入加速兑现，散热产业链获得大额资本投入，跨境算力合规风险上升。",
+    "demand": "Broadcom第四财季AI半导体收入223亿美元，同比增长245%。",
+    "competition": "定制芯片与AI网络业务收入兑现，三星扩展散热业务。",
+    "capital": "三星签署约145亿美元收购协议，尚未交割。",
+    "supplyChain": "Modexus覆盖风冷、液冷和冷水机组；本期未发现高置信度新增芯片产能信号。",
+    "policy": "NVIDIA披露合规风险；美国新法案文本拟扩大远程算力限制，尚未生效。"
+  },
+  "emptyMessage": "今日无更多高置信度重要信号。",
+  "stories": [
+    {
+      "id": "broadcom-fy26-q4",
+      "title": "Broadcom AI 半导体季度收入达223亿美元，同比增长245%",
+      "category": "产业与资本",
+      "confidence": "high",
+      "publishedAt": "2026-12-09T16:27:00-05:00",
+      "summary": "12月9日美股盘后，Broadcom披露第四财季总收入354亿美元，其中AI半导体收入223亿美元，同比增长245%。公司预计下一财季AI半导体收入260亿美元，总收入387亿美元；指引不是已实现收入。",
+      "whyItMatters": "定制加速器及AI网络业务的商业兑现成为GPU之外的重要需求证据。",
+      "impact": "关注定制ASIC的系统级性能、互联及先进制造资源配置；不能将AI半导体收入全部视为ASIC收入。",
+      "managementRelevance": "实际收入与下一季指引应分别评估，关注客户集中度和供应保障。",
+      "sources": [
+        {
+          "label": "公司新闻稿转载",
+          "url": "https://www.stocktitan.net/news/AVGO/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026-financial-lwpc49w5bb65.html"
+        },
+        {
+          "label": "MarketWatch",
+          "url": "https://www.marketwatch.com/story/broadcoms-stock-rises-as-the-chip-maker-expects-revenue-to-double-253d77cb"
+        },
+        {
+          "label": "Crypto Briefing（报道时间）",
+          "url": "https://cryptobriefing.com/broadcom-beats-estimates-q4-fiscal-2026/"
+        }
+      ],
+      "themes": [
+        "competition",
+        "accelerator-architecture",
+        "networking-interconnect"
+      ],
+      "entities": [
+        "Broadcom"
+      ],
+      "eventId": "broadcom-ai-revenue",
+      "eventStage": "financials",
+      "imageUrl": null,
+      "imageAlt": ""
+    },
+    {
+      "id": "samsung-modexus",
+      "title": "三星签署145亿美元散热企业收购协议",
+      "category": "产业与资本",
+      "confidence": "high",
+      "publishedAt": "2026-12-09",
+      "summary": "三星12月9日韩国时间宣布签署收购Modexus的最终协议，股权价值约145亿美元，每股现金267.35美元。目标公司覆盖风冷、液冷及冷水机组，交易预计2027年中完成，仍需股东和监管批准。",
+      "whyItMatters": "AI基础设施的价值链延伸到热管理及机房工程。",
+      "impact": "芯片与机架设计应联合评估热密度、冷却回路、供电和整机能效。",
+      "managementRelevance": "三星扩展非芯片收入来源；关注收购估值、整合与审批风险。",
+      "sources": [
+        {
+          "label": "Samsung Newsroom",
+          "url": "https://news.samsung.com/global/samsung-electronics-to-acquire-modexus-solutions-expanding-ai-data-center-cooling-solutions-for-future-growth"
+        },
+        {
+          "label": "Modexus 投资者公告",
+          "url": "https://investors.modine.com/news/news-details/2026/Modexus-Solutions-and-Samsung-Announce-Definitive-Agreement-for-Samsung-to-Acquire-Modexus-for-267-35-Per-Share-in-Cash/default.aspx"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/legal/transactional/samsung-electronics-buy-modexus-solutions-145-billion-2026-12-08/"
+        }
+      ],
+      "themes": [
+        "funding-ma",
+        "supply-chain",
+        "policy-energy"
+      ],
+      "entities": [
+        "Samsung Electronics",
+        "Modexus"
+      ],
+      "eventId": "samsung-modexus-acquisition",
+      "eventStage": "announced",
+      "imageUrl": null,
+      "imageAlt": ""
+    },
+    {
+      "id": "nvidia-delayed-10q",
+      "title": "NVIDIA 提交延期季报，披露出口合规潜在罚款风险",
+      "category": "产业与资本",
+      "confidence": "high",
+      "publishedAt": "2026-12-09",
+      "summary": "Reuters与AP报道，NVIDIA于12月9日延长期限内提交季报。公司称已识别的财务报告内控缺陷未造成此前财务报表错报，但正在复核向台湾客户交付受控产品的合规性，潜在罚款可能重大且目前无法估计。",
+      "whyItMatters": "渠道合规和财务治理可能影响先进芯片的跨境销售。",
+      "impact": "研究可审计的设备资产管理、最终用户验证及集群交付追溯。",
+      "managementRelevance": "不能将潜在罚款当作已确定损失；关注整改、监管结果和渠道风险。",
+      "sources": [
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/world/china/nvidia-files-delayed-quarterly-report-governance-china-chip-scrutiny-mounts-2026-12-09/"
+        },
+        {
+          "label": "AP",
+          "url": "https://apnews.com/article/4d11f1f603f376e65ce56a45adeed408"
+        },
+        {
+          "label": "Axios",
+          "url": "https://www.axios.com/2026/12/09/nvidia-10q-earnings-filing-delayed"
+        }
+      ],
+      "themes": [
+        "policy-energy",
+        "supply-chain"
+      ],
+      "entities": [
+        "NVIDIA"
+      ],
+      "eventId": "nvidia-export-compliance-review",
+      "eventStage": "financials",
+      "imageUrl": null,
+      "imageAlt": ""
+    },
+    {
+      "id": "ndaa-remote-compute",
+      "title": "美国国防授权法案新文本拟扩大远程算力访问限制",
+      "category": "政策与监管",
+      "confidence": "medium",
+      "publishedAt": "2026-12-09T10:22:00-08:00",
+      "summary": "The Information于12月9日报道，众参两院新公布的国防授权法案文本包含扩大远程算力访问限制的条款，可能覆盖美国境内数据中心。Bloomberg转载报道也指出拟加强芯片追踪和设备出口限制；法案尚未生效。",
+      "whyItMatters": "监管对象可能从物理芯片出口扩大至跨境云算力服务。",
+      "impact": "云平台需评估租户身份、访问控制和资产审计架构。",
+      "managementRelevance": "关注最终法案及实施细则，不应将提案视为现行禁令。",
+      "sources": [
+        {
+          "label": "The Information",
+          "url": "https://www.theinformation.com/briefings/export-control-bill-restrict-chinese-remote-access-u-s-based-compute"
+        },
+        {
+          "label": "Bloomberg / Business Times",
+          "url": "https://www.businesstimes.com.sg/international/global/new-us-export-controls-put-fast-track-after-nvidia-ceo-jensen-huangs-hearing"
+        }
+      ],
+      "themes": [
+        "policy-energy",
+        "competition"
+      ],
+      "entities": [
+        "NVIDIA",
+        "ASML"
+      ],
+      "eventId": "us-ai-export-ndaa",
+      "eventStage": "regulatory",
+      "imageUrl": null,
+      "imageAlt": ""
+    }
+  ],
+  "signals": [
+    {
+      "title": "MiniMax M4 的SSD与内存分层",
+      "status": "背景回顾",
+      "note": "12月9日香港经济日报讨论M4使用SSD缓解内存瓶颈；模型发布早于窗口，未发现新的独立性能验证。后续核实缓存命中率、SSD带宽及尾延迟。",
+      "source": {
+        "label": "香港经济日报",
+        "url": "https://specialist.hket.com/article/4238017/MiniMax%E7%94%A8SSD%E7%B4%93%E7%B7%A9AI%E8%A8%98%E6%86%B6%E9%AB%94%E7%93%B6%E9%A0%B8%E3%80%80%E7%A1%AC%E4%BB%B6%E9%9C%80%E6%B1%82%E6%9C%83%E8%AE%8A%E5%A4%A9%EF%BC%9F"
+      },
+      "managementRelevance": "关注存储层级变化对HBM配置和推理成本的影响，不将旧闻计入新增事件。"
+    }
+  ],
+  "researchNote": "建议将芯片、机架热管理、供电与网络纳入同一TCO模型，以固定模型、精度、并发及延迟SLO比较有效tokens/s、整机功耗、冷却能耗及交付成本。发布日期只有日期的来源保留日期精度，不虚构时分。"
+}

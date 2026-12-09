@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "latest": "2026-12-09",
+  "latest": "2026-12-10",
   "editions": [
+    {
+      "date": "2026-12-10",
+      "title": "定制芯片收入兑现与算力基础设施竞争",
+      "summary": "4条正式新闻（3高、1中等置信度），1项跟踪线索。",
+      "path": "data/news/2026-12-10.json",
+      "storyCount": 4,
+      "signalCount": 1
+    },
     {
       "date": "2026-12-09",
       "title": "主权算力采购与异构推理架构",
