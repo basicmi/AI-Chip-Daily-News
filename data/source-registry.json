@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-08",
+  "asOf": "2026-12-09",
   "methodology": "统一登记日报、产品规格、架构档案、软件组件、模型适配和 Benchmark 所引用的公开来源。登记不代表来源内容已经复核，也不代表 URL 当前可访问。只有人工或受控流程实际核验后，才能填写 lastVerifiedAt 并将 verificationStatus 改为 verified。",
   "verificationPolicy": {
     "statuses": {
@@ -1402,6 +1402,139 @@
           "recordId": "amd-rccl",
           "field": "source",
           "label": "RCCL"
+        }
+      ]
+    },
+    {
+      "id": "src-20261209-001",
+      "url": "https://www.reuters.com/world/asia-pacific/kazakhstans-freedom-holding-says-chip-deal-with-nvidia-track-2026-12-08/",
+      "publisher": "www.reuters.com",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-09:freedom-b300-order",
+          "field": "sources.0",
+          "label": "哈萨克斯坦 NVIDIA 芯片订单 — Reuters"
+        }
+      ]
+    },
+    {
+      "id": "src-20261209-002",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26699",
+      "publisher": "www.sec.gov",
+      "sourceClass": "official_primary",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-09:freedom-b300-order",
+          "field": "sources.1",
+          "label": "Freedom Holding 相关 SEC 诉讼公告"
+        }
+      ]
+    },
+    {
+      "id": "src-20261209-003",
+      "url": "https://www.prnewswire.com/news-releases/ceres-emerges-from-stealth-with-65-million-to-break-the-power-consumption-and-performance-bottleneck-in-ai-data-centers-302960099.html",
+      "publisher": "www.prnewswire.com",
+      "sourceClass": "official_primary",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-09:ceres-photonic-funding",
+          "field": "sources.0",
+          "label": "Ceres 6500 万美元融资公告"
+        }
+      ]
+    },
+    {
+      "id": "src-20261209-004",
+      "url": "https://pitchbook.com/profiles/company/720924-49",
+      "publisher": "pitchbook.com",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-09:ceres-photonic-funding",
+          "field": "sources.1",
+          "label": "Ceres 融资记录 — PitchBook"
+        }
+      ]
+    },
+    {
+      "id": "src-20261209-005",
+      "url": "https://www.wam.ae/en/article/17kc3cg-uae%E2%80%99s-airev-chipmaker-tenstorrent-strengthen",
+      "publisher": "www.wam.ae",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-09:tenstorrent-airev",
+          "field": "sources.0",
+          "label": "AIREV 与 Tenstorrent 合作 — WAM"
+        }
+      ]
+    },
+    {
+      "id": "src-20261209-006",
+      "url": "https://www.sharikatmubasher.com/news/article/21591660/uaes-airev-expands-strategic-ai-collaboration-with-tenstorrent?companyNews=0",
+      "publisher": "www.sharikatmubasher.com",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-09:tenstorrent-airev",
+          "field": "sources.1",
+          "label": "AIREV 与 Tenstorrent 合作 — Sharikat Mubasher"
+        }
+      ]
+    },
+    {
+      "id": "src-20261209-007",
+      "url": "https://www.globenewswire.com/de/news-release/2026/12/08/3417172/0/en/inspiresemi-thunderbird-chip-in-production-at-tsmc-as-sc26-launch-doubles-customer-pipeline.html",
+      "publisher": "www.globenewswire.com",
+      "sourceClass": "official_primary",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-09:inspiresemi-thunderbird",
+          "field": "sources.0",
+          "label": "InspireSemi Thunderbird 制造进展公告"
         }
       ]
     }
