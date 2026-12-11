@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-10",
+  "asOf": "2026-12-11",
   "methodology": "统一登记日报、产品规格、架构档案、软件组件、模型适配和 Benchmark 所引用的公开来源。登记不代表来源内容已经复核，也不代表 URL 当前可访问。只有人工或受控流程实际核验后，才能填写 lastVerifiedAt 并将 verificationStatus 改为 verified。",
   "verificationPolicy": {
     "statuses": {
@@ -1744,6 +1744,234 @@
           "recordId": "2026-12-10:ndaa-remote-compute",
           "field": "sources.1",
           "label": "美国国防授权法案新文本拟扩大远程算力访问限制"
+        }
+      ]
+    },
+    {
+      "id": "src-20261211-001",
+      "url": "https://pr.tsmc.com/english/news/3361",
+      "publisher": "pr.tsmc.com",
+      "sourceClass": "official_primary",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-11:tsmc-nov-2026-revenue",
+          "field": "sources.0",
+          "label": "TSMC 11 月营收同比增长 63.5%，先进制程需求延续强势"
+        }
+      ]
+    },
+    {
+      "id": "src-20261211-002",
+      "url": "https://www.reuters.com/world/china/tsmcs-november-revenue-jumps-635-yy-on-ai-demand-2026-12-10/",
+      "publisher": "www.reuters.com",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-11:tsmc-nov-2026-revenue",
+          "field": "sources.1",
+          "label": "TSMC 11 月营收同比增长 63.5%，先进制程需求延续强势"
+        }
+      ]
+    },
+    {
+      "id": "src-20261211-003",
+      "url": "https://focustaiwan.tw/business/202612100011",
+      "publisher": "focustaiwan.tw",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-11:tsmc-nov-2026-revenue",
+          "field": "sources.2",
+          "label": "TSMC 11 月营收同比增长 63.5%，先进制程需求延续强势"
+        }
+      ]
+    },
+    {
+      "id": "src-20261211-004",
+      "url": "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
+      "publisher": "www.reuters.com",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-11:nscale-monarch-financing-pause",
+          "field": "sources.0",
+          "label": "Nscale 暂停 Anthropic 数据中心项目建设，融资成为算力扩张瓶颈"
+        }
+      ]
+    },
+    {
+      "id": "src-20261211-005",
+      "url": "https://www.theinformation.com/briefings/nscale-begins-pause-work-large-data-center-project-anthropic",
+      "publisher": "www.theinformation.com",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-11:nscale-monarch-financing-pause",
+          "field": "sources.1",
+          "label": "Nscale 暂停 Anthropic 数据中心项目建设，融资成为算力扩张瓶颈"
+        }
+      ]
+    },
+    {
+      "id": "src-20261211-006",
+      "url": "https://www.datacenterdynamics.com/en/news/nscale-and-anyscale-end-acquisition-talks-construction-paused-at-anthropic-monarch-campus/",
+      "publisher": "www.datacenterdynamics.com",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-11:nscale-monarch-financing-pause",
+          "field": "sources.2",
+          "label": "Nscale 暂停 Anthropic 数据中心项目建设，融资成为算力扩张瓶颈"
+        }
+      ]
+    },
+    {
+      "id": "src-20261211-007",
+      "url": "https://flashinfer.ai/releases/",
+      "publisher": "flashinfer.ai",
+      "sourceClass": "official_primary",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-11:flashinfer-v077",
+          "field": "sources.0",
+          "label": "FlashInfer v0.7.7 扩展 FP8/NVFP4 KV Cache 与 Blackwell/Rubin 推理内核"
+        }
+      ]
+    },
+    {
+      "id": "src-20261211-008",
+      "url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.7",
+      "publisher": "github.com",
+      "sourceClass": "project_repository",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-11:flashinfer-v077",
+          "field": "sources.1",
+          "label": "FlashInfer v0.7.7 扩展 FP8/NVFP4 KV Cache 与 Blackwell/Rubin 推理内核"
+        }
+      ]
+    },
+    {
+      "id": "src-20261211-009",
+      "url": "https://eetimes.itmedia.co.jp/ee/articles/2612/10/news055.html",
+      "publisher": "eetimes.itmedia.co.jp",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-11:rapidus-600mm-chiplet-demo",
+          "field": "sources.0",
+          "label": "Rapidus 展示 600mm RDL 面板级 Chiplet：2 颗逻辑 Die 集成 8 组 HBM"
+        }
+      ]
+    },
+    {
+      "id": "src-20261211-010",
+      "url": "https://www.digitimes.com/news/a20261210VL232.html",
+      "publisher": "www.digitimes.com",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-11:rapidus-600mm-chiplet-demo",
+          "field": "sources.1",
+          "label": "Rapidus 展示 600mm RDL 面板级 Chiplet：2 颗逻辑 Die 集成 8 组 HBM"
+        }
+      ]
+    },
+    {
+      "id": "src-20261211-011",
+      "url": "https://www.reuters.com/world/asia-pacific/south-koreas-sk-hynix-considers-chip-back-end-processing-facility-malaysia-2026-12-10/",
+      "publisher": "www.reuters.com",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-11:skhynix-malaysia-backend",
+          "field": "sources.0",
+          "label": "SK hynix 评估马来西亚后段封测基地，内存供应链加速多元化"
+        }
+      ]
+    },
+    {
+      "id": "src-20261211-012",
+      "url": "https://www.mt.co.kr/en/industry/2026/12/10/2026121017381097122",
+      "publisher": "www.mt.co.kr",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [],
+      "verificationStatus": "unverified",
+      "lastVerifiedAt": null,
+      "reviewIntervalDays": 90,
+      "nextReviewAt": null,
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-11:skhynix-malaysia-backend",
+          "field": "sources.1",
+          "label": "SK hynix 评估马来西亚后段封测基地，内存供应链加速多元化"
         }
       ]
     }
