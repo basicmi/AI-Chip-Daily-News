@@ -114,6 +114,10 @@ async function main() {
     assert.equal(await page.locator("#technicalViewButton").getAttribute("aria-pressed"), "true");
     const storyCount = await page.locator("#storiesGrid .story-card").count();
     if (storyCount > 0) {
+      const visualCount = await page.locator("#storiesGrid .story-card .story-visual").count();
+      const textOnlyCount = await page.locator("#storiesGrid .story-card.text-only").count();
+      assert.equal(visualCount, storyCount, "Every formal story should have a direct image or a local topic illustration.");
+      assert.equal(textOnlyCount, 0, "Formal stories should not silently fall back to text-only cards.");
       const title = await page.locator("#storiesGrid .story-card h4").first().textContent();
       await page.locator("#newsSearch").fill(title.trim());
       assert.ok(await page.locator("#storiesGrid .story-card").count() >= 1, "News search should find its selected story.");

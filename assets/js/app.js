@@ -62,10 +62,15 @@
 
   // Local, editorial diagrams are not photographs or evidence of the reported event.
   function storyIllustration(story) {
-    var text = [story.title, story.category, (story.themes || []).join(" ")].join(" ").toLowerCase();
+    var text = [story.title, story.category, (story.themes || []).join(" "), (story.entities || []).join(" ")].join(" ").toLowerCase();
     if (/agent|互操作|上下文/.test(text)) return "assets/images/news/agent-context.svg";
     if (/散热|cooling|液冷|供电|机柜/.test(text)) return "assets/images/news/datacenter-cooling.svg";
     if (/政策|出口|监管|policy|export/.test(text)) return "assets/images/news/chip-policy.svg";
+    if (/nscale|monarch|anthropic|融资|neocloud|数据中心项目/.test(text)) return "assets/images/news/datacenter-financing.svg";
+    if (/flashinfer|fp8|nvfp4|kv cache|推理内核|serving-inference/.test(text)) return "assets/images/news/inference-kernel.svg";
+    if (/rapidus|chiplet|rdl|面板级/.test(text)) return "assets/images/news/chiplet-hbm-panel.svg";
+    if (/sk hynix|后段封测|内存供应链/.test(text)) return "assets/images/news/memory-backend.svg";
+    if (/tsmc|foundry|晶圆代工|营收/.test(text)) return "assets/images/news/foundry-demand.svg";
     return "";
   }
 
