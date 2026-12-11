@@ -202,7 +202,17 @@
         "url": "https://www.actusnews.com/en/amp/kalray/pr/2026/12/10/kalray-launches-a-comprehensive-ip-portfolio-to-accelerate-the-design-of-ai-chips"
       },
       "managementRelevance": "值得关注AI芯片IP市场和开放互联生态，但目前证据不足以判断其市场规模或商业化贡献。"
+    },
+    {
+      "title": "中兴通讯将 RISC-V 提升为芯片主战略，云端 AI Host CPU 成为验证方向",
+      "status": "战略信号，待产品验证",
+      "note": "12月10日上海举行的2026 RISC-V产业发展大会上，中兴通讯副总裁唐雄表示将“All in RISC-V”确立为芯片领域最主要战略，并推动现有应用提前适配。旗下砺睿微面向智算中心的RISC-V CPU“珠峰200”已于10月展示，目标场景包括Agent CPU集群、推理超节点Host和企业级混合推理，采用RVA23并支持Hypervisor、AIA和RVV 1.0，预计2026年底正式发布。战略表态属于本窗口新信息，但产品首次展示早于本期；其大模型运行能力仍属厂商宣称，缺少独立基准和量产部署证据。后续重点核验服务器适配、软件生态、内存与PCIe/CXL带宽、实际性能功耗和量产节奏。",
+      "source": {
+        "label": "IT之家",
+        "url": "https://www.ithome.com/1/039/905.htm"
+      },
+      "managementRelevance": "中国厂商开始把RISC-V CPU明确推进到智算中心Host与Agent集群场景，值得关注其能否从战略表态转化为可交付产品、软件生态和客户部署。"
     }
   ],
-  "researchNote": "本期核心分化是需求与交付并不同步：TSMC月度营收仍强，推理Kernel软件适配持续演进，但Nscale案例显示融资、土地、电力和工程进度会限制算力项目转化；Rapidus与SK hynix分别代表面板级先进封装展示和内存后段供应链多元化。中国方向：本观察窗口内未检索到达到正式新闻门槛的新增高置信度事件；MiniMax MFlashKV于12月7日发布，早于本期窗口，因此不重复收录。研发观察：把模型、Kernel、Serving Runtime、HBM/封装、网络和数据中心交付放进同一套端到端评估，区分峰值算力、可融资容量、已上架容量与稳定服务吞吐。"
+  "researchNote": "本期核心分化是需求与交付并不同步：TSMC月度营收仍强，推理Kernel软件适配持续演进，但Nscale案例显示融资、土地、电力和工程进度会限制算力项目转化；Rapidus与SK hynix分别代表面板级先进封装展示和内存后段供应链多元化。中国方向：本窗口有一项值得跟踪的战略信号——中兴通讯将RISC-V提升为芯片主战略，并把云端AI列为验证场景；珠峰200的具体规格、独立性能和部署仍待验证。MiniMax MFlashKV于12月7日发布，早于本期窗口，因此不重复收录。研发观察：把模型、Kernel、Serving Runtime、HBM/封装、网络和数据中心交付放进同一套端到端评估，区分峰值算力、可融资容量、已上架容量与稳定服务吞吐。"
 }
