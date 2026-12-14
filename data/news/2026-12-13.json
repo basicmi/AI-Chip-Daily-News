@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "timezone": "Asia/Shanghai",
+  "window": "2026-12-12 07:03:14 — 2026-12-13 07:03:14（北京时间）",
+  "title": "AI 芯片每日简报",
+  "subtitle": "国产AI加速器出货规模与供应约束",
+  "executiveSummary": "Huawei轮值董事长徐直军在公司核心供应伙伴会议相关讲话中披露，2026年Ascend AI计算产品出货量已超过100万，并称未来数年供应不足仍是主要约束。该数字来自公司管理层讲话并由Bloomberg及SCMP报道，未提供产品型号、统计单位细分、客户分布或独立审计口径。",
+  "managementBrief": {
+    "headline": "Huawei披露Ascend产品年度出货超过100万，需求与供应能力之间的矛盾仍是其扩张的关键约束。",
+    "demand": "Huawei管理层称2026年Ascend AI计算产品出货超过100万；未说明该口径对应芯片、加速卡还是整机，也未披露客户结构。",
+    "competition": "中国AI加速器供应链的规模化进展值得关注，但该出货数字不能直接与其他厂商按芯片颗数或整机出货口径比较。",
+    "capital": "本期未发现高置信度新增AI基础设施融资或Hyperscaler资本开支指引。",
+    "supplyChain": "徐直军称材料、先进制造工艺和底层设备供应不足仍限制增长，并要求供应伙伴提前准备产能及国产替代。",
+    "policy": "本期未发现高置信度新增出口管制正式生效变化；相关供应约束需与既有政策背景区分。"
+  },
+  "emptyMessage": "本期无更多高置信度重要信号。",
+  "stories": [
+    {
+      "id": "huawei-ascend-2026-shipment-million",
+      "title": "Huawei称2026年Ascend AI计算产品出货超过100万，供应仍是主要瓶颈",
+      "category": "芯片与产业竞争",
+      "confidence": "medium",
+      "publishedAt": "2026-12-12T15:19:00+08:00",
+      "imageUrl": null,
+      "imageAlt": "Huawei Ascend AI计算产品及数据中心加速器系统示意",
+      "summary": "Huawei轮值董事长徐直军在2026年全球核心供应伙伴大会相关讲话中表示，Ascend AI计算产品2026年出货量已超过100万，并称未来五年出货有望增长十倍。Bloomberg于12月12日刊载该讲话相关报道，South China Morning Post同日进一步报道，讲话文本此前已发布于Huawei内部社区。徐直军同时指出材料、先进制造工艺和底层设备供应不足仍是主要约束；公司没有披露产品型号、单位定义、客户拆分或可独立核验的出货明细。",
+      "whyItMatters": "若该管理层披露口径成立，说明Ascend产品已达到值得关注的年度交付规模；但缺少单位定义和产品结构，不能把100万直接解释为100万颗同型号AI芯片，也不能据此推算可用集群算力或市场份额。",
+      "impact": "芯片及系统研发应关注Ascend供应链中先进制造、封装、内存和关键设备的实际瓶颈，并通过公开软件适配、客户部署和可复现Benchmark验证产品成熟度。对比竞品时必须统一芯片/卡/服务器口径、型号、精度及交付状态。",
+      "managementRelevance": "管理层披露的年度出货规模值得关注，但统计单位、型号和客户结构均未公开；未来五年十倍增长是目标/展望，不应视为已签订单。关键风险仍是材料、先进制造和设备供应。",
+      "sources": [
+        {
+          "label": "Bloomberg：Huawei Says Ascend Shipments Topped 1 Million",
+          "url": "https://bloomberg.com/news/articles/2026-12-12/huawei-says-ascend-shipments-topped-1-million-beat-expectations"
+        },
+        {
+          "label": "South China Morning Post：Huawei projects tenfold surge in Ascend shipments",
+          "url": "https://www.scmp.com/tech/big-tech/article/3377825/huawei-projects-tenfold-surge-ascend-ai-chip-shipments-despite-us-export-controls"
+        }
+      ],
+      "themes": [
+        "accelerator-architecture",
+        "supply-chain",
+        "competition"
+      ],
+      "entities": [
+        "Huawei"
+      ],
+      "eventId": "huawei-ascend-2026-shipment-milestone",
+      "eventStage": "production"
+    }
+  ],
+  "signals": [
+    {
+      "title": "China Mobile 呼和浩特数据中心约2万颗AI芯片部署及Kimi-Huawei 128卡LoRA适配",
+      "status": "待核实／会议报道",
+      "note": "12月12日行业会议相关报道提及China Mobile呼和浩特数据中心约2万颗AI芯片、国产来源占比超过89%，以及Kimi与Huawei在128卡Atlas 950 SuperPOD上完成K3.1 Pro LoRA微调适配。当前可见材料未提供对应运营商/合作方完整原始公告、精度与性能指标、设备型号清单或独立测试，因此不列为正式新闻。下一步应核对China Mobile/Huawei/Kimi官方会议材料，并确认2万颗芯片的统计范围、算力精度及LoRA训练配置。",
+      "source": {
+        "label": "ComputeLabs Research：2026-12-12 AI & Compute Infrastructure digest",
+        "url": "https://www.computelabs.ai/research/2026-12-12"
+      },
+      "managementRelevance": "若部署及国产占比口径得到原始材料确认，将为中国AI算力采购和国产供应链份额提供重要案例；在核实前不据此推断市场份额或性能竞争力。"
+    }
+  ],
+  "researchNote": "本期唯一正式新闻采用medium置信度：公司管理层讲话由Bloomberg及SCMP报道，且关键出货数字没有公开审计或型号拆分。管理层应把已披露出货、未来增长目标、供应商扩产要求分开看待。另有China Mobile部署和Kimi-Huawei适配信息值得跟踪，但缺少足够原始材料及性能口径，暂列signals。"
+}
