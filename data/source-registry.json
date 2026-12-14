@@ -1991,7 +1991,7 @@
         {
           "type": "news_story",
           "recordId": "2026-12-12:nxp-vsmc-loan-guarantee",
-          "field": "sources.1",
+          "field": "sources.0",
           "label": "NXP为VSMC贷款提供担保 — SEC 8-K"
         }
       ]
