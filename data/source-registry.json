@@ -2033,7 +2033,7 @@
         {
           "type": "news_story",
           "recordId": "2026-12-13:huawei-ascend-2026-shipment-million",
-          "field": "sources.1",
+          "field": "sources.0",
           "label": "Huawei称Ascend出货超过100万 — Bloomberg"
         }
       ]
