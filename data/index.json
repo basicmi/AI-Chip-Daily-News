@@ -1,7 +1,23 @@
 {
   "schemaVersion": 1,
-  "latest": "2026-12-11",
+  "latest": "2026-12-13",
   "editions": [
+    {
+      "date": "2026-12-13",
+      "title": "AI 芯片每日简报",
+      "summary": "1条正式新闻（中等置信度），1项待核实跟踪线索。",
+      "path": "data/news/2026-12-13.json",
+      "storyCount": 1,
+      "signalCount": 1
+    },
+    {
+      "date": "2026-12-12",
+      "title": "AI 芯片每日简报",
+      "summary": "1条正式新闻（高置信度），0项跟踪线索。",
+      "path": "data/news/2026-12-12.json",
+      "storyCount": 1,
+      "signalCount": 0
+    },
     {
       "date": "2026-12-11",
       "title": "需求强劲，融资约束与先进封装并行演进",
