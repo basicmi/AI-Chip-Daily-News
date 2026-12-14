@@ -70,6 +70,7 @@
     if (/flashinfer|fp8|nvfp4|kv cache|推理内核|serving-inference/.test(text)) return "assets/images/news/inference-kernel.svg";
     if (/rapidus|chiplet|rdl|面板级/.test(text)) return "assets/images/news/chiplet-hbm-panel.svg";
     if (/sk hynix|后段封测|内存供应链/.test(text)) return "assets/images/news/memory-backend.svg";
+    if (/nxp|vsmc|晶圆制造融资|ascend|huawei|昇腾/.test(text)) return "assets/images/news/foundry-demand.svg";
     if (/tsmc|foundry|晶圆代工|营收/.test(text)) return "assets/images/news/foundry-demand.svg";
     return "";
   }
