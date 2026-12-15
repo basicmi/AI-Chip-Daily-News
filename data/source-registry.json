@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-15",
   "methodology": "统一登记日报、产品规格、架构档案、软件组件、模型适配和 Benchmark 所引用的公开来源。登记不代表来源内容已经复核，也不代表 URL 当前可访问。只有人工或受控流程实际核验后，才能填写 lastVerifiedAt 并将 verificationStatus 改为 verified。",
   "verificationPolicy": {
     "statuses": {
