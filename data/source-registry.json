@@ -2058,6 +2058,90 @@
           "label": "Huawei称Ascend出货超过100万 — SCMP"
         }
       ]
+    },
+    {
+      "id": "src-20261215-001",
+      "url": "https://www.zawya.com/en/press-release/companies-news/omantel-leads-consortium-for-an-ai-data-centre-development-in-oman-2941860",
+      "publisher": "www.zawya.com",
+      "sourceClass": "official_primary",
+      "sourceTypes": [
+        "company_announcement"
+      ],
+      "verificationStatus": "verified",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewIntervalDays": 90,
+      "nextReviewAt": "2027-03-15",
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-15:omantel-150mw-ai-data-centre",
+          "field": "sources.0",
+          "label": "Omantel 150MW AI data centre announcement"
+        }
+      ]
+    },
+    {
+      "id": "src-20261215-002",
+      "url": "https://www.reuters.com/business/energy/omantel-led-consortium-build-15-billion-ai-data-center-designed-nvidia-chips-2026-12-14/",
+      "publisher": "www.reuters.com",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [
+        "news_report"
+      ],
+      "verificationStatus": "verified",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewIntervalDays": 90,
+      "nextReviewAt": "2027-03-15",
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-15:omantel-150mw-ai-data-centre",
+          "field": "sources.1",
+          "label": "Reuters Omantel AI data centre report"
+        }
+      ]
+    },
+    {
+      "id": "src-20261215-003",
+      "url": "https://www.reuters.com/business/with-markets-reeling-investors-limbo-over-nvidia-uncertainty-shrouds-ai-buildout-2026-12-14/",
+      "publisher": "www.reuters.com",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [
+        "news_report"
+      ],
+      "verificationStatus": "verified",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewIntervalDays": 90,
+      "nextReviewAt": "2027-03-15",
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-15:ai-buildout-neocloud-financing-customer-risk",
+          "field": "sources.0",
+          "label": "Reuters AI buildout financing and customer-risk report"
+        }
+      ]
+    },
+    {
+      "id": "src-20261215-004",
+      "url": "https://www.reuters.com/business/retail-consumer/chinas-h3c-plans-1-billion-nvidia-product-purchase-credit-guarantee-down-2-2026-12-14/",
+      "publisher": "www.reuters.com",
+      "sourceClass": "independent_analysis",
+      "sourceTypes": [
+        "news_report"
+      ],
+      "verificationStatus": "verified",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewIntervalDays": 90,
+      "nextReviewAt": "2027-03-15",
+      "references": [
+        {
+          "type": "news_story",
+          "recordId": "2026-12-15:h3c-credit-guarantee-background",
+          "field": "signals.0.source",
+          "label": "Reuters H3C purchase-credit guarantee report"
+        }
+      ]
     }
   ]
 }
