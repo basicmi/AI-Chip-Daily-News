@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "latest": "2026-12-13",
+  "latest": "2026-12-15",
   "editions": [
+    {
+      "date": "2026-12-15",
+      "title": "中东主权算力投资与 AI 基础设施商业化风险",
+      "summary": "2条正式新闻（1高、1中等置信度），1项背景跟踪线索。",
+      "path": "data/news/2026-12-15.json",
+      "storyCount": 2,
+      "signalCount": 1
+    },
     {
       "date": "2026-12-13",
       "title": "国产AI加速器出货规模与供应约束",
