@@ -62,8 +62,10 @@ node tests/browser-smoke.cjs
 | `data/products.json` | GPU / TPU / ASIC 产品目录与规格事实 |
 | `data/technology.json` | 芯片架构档案和软件组件注册表 |
 | `data/model-support.json` | 模型适配、部署配方及硬件范围 |
-| `data/benchmarks.json` | Benchmark 方法、定义与公开结果 |\n| `data/source-registry.json` | 统一来源登记、核验状态、复核周期和数据引用关系 |
-| `scripts/validate.py` | 日报、产品、技术、模型和 Benchmark 数据质量门禁 |\n| `scripts/source_health.py` | 来源引用完整性检查与数据新鲜度报告 |
+| `data/benchmarks.json` | Benchmark 方法、定义与公开结果 |
+| `data/source-registry.json` | 统一来源登记、核验状态、复核周期和数据引用关系 |
+| `scripts/validate.py` | 日报、产品、技术、模型和 Benchmark 数据质量门禁 |
+| `scripts/source_health.py` | 来源引用完整性检查与数据新鲜度报告 |
 | `.github/workflows/pages.yml` | GitHub Actions 验证与 GitHub Pages 部署 |
 
 ## 技术能力档案（V1.0）
@@ -127,6 +129,23 @@ node tests/browser-smoke.cjs
 GitHub Actions 会把 `source-health-report` 作为构建工件保存。当前报告覆盖的是来源登记与复核状态，不执行外网可用性扫描。人工复核后，应更新来源的 `verificationStatus`、`lastVerifiedAt` 和必要时的 `nextReviewAt`，并确认该来源仍支持对应声明的硬件、软件版本和测试口径。
 
 网站的「证据与来源追溯」模块直接读取来源登记和产品/技术/模型/Benchmark 数据集，提供来源数量、声明引用数量、核验状态统计，以及按声明类型、核验状态和关键词筛选。产品规格声明会显示原始值、单位、精度/范围和声明类型；Benchmark 结果会显示系统规模、并发、吞吐、TTFT 和功耗口径。每条关联都可打开原始来源并查看数据记录 ID 与字段路径。前端不自行推断来源是否正确，也不将未核验记录包装成已验证事实。
+
+## 变更检测与复核队列（V1.1）
+
+PR 的 CI 使用目标分支的 commit SHA 比较产品规格快照，输出新增、删除、修改的前后记录（包括值、单位、范围、精度和来源）。报告保存为 Actions 工件 `change-review-report`，Git 历史保留原始版本，不覆盖历史事实。
+
+复核队列按来源去重，优先处理已逾期、明确待复核、内容变化的来源，再按关联记录数量排序。队列是人工审核输入，不会自动修改规格或核验状态。
+
+手动观察公开来源内容（默认不联网执行 CI）：
+
+```bash
+python3 scripts/observe_sources.py --limit 10 --output /tmp/observations-a.json
+# 在下一次观察时保存到不同文件
+python3 scripts/observe_sources.py --limit 10 --output /tmp/observations-b.json
+python3 scripts/change_review.py --previous-observations /tmp/observations-a.json --observations /tmp/observations-b.json
+```
+
+首次观察仅建立基线；HTTP 失败、重定向、超出大小限制均记录为观察失败，而非来源失效。SHA-256 比较的是原始响应字节，动态页面可能产生噪声，不能判定技术声明发生变化。仅在隔离、无敏感凭据的环境运行网络观察，遵守来源网站访问规则。当前没有自动定时采集、自动冲突裁决或事实更新；历史快照与队列报告可供后续研究流程使用。
 
 ## 产品目录规则
 

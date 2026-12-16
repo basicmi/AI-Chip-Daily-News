@@ -22,12 +22,31 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Fetch comparison base
+        if: github.event_name == 'pull_request'
+        run: git fetch --no-tags origin "${{ github.event.pull_request.base.sha }}"
       - name: Validate daily archive and company registry
         run: python3 scripts/validate.py
       - name: Generate source registry and freshness report
         run: |
           mkdir -p artifacts
           python3 scripts/source_health.py --output artifacts/source-health.md --json artifacts/source-health.json
+      - name: Test change detection
+        run: python3 -m unittest discover -s tests -p 'test_change_review.py'
+      - name: Generate change and review report
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE_SHA" ]; then
+            python3 scripts/change_review.py --base "$BASE_SHA"
+          else
+            python3 scripts/change_review.py
+          fi
+      - name: Upload change review report
+        uses: actions/upload-artifact@v4
+        with:
+          name: change-review-report
+          path: artifacts/change-review.json
       - name: Check frontend syntax
         run: |
           node --check assets/js/app.js
